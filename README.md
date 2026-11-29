@@ -6,7 +6,7 @@ Mac apps for everyday work, creative projects, and development — collected in 
 
 [![Sponsor balaji-sivasakthi](https://img.shields.io/badge/Sponsor-%E2%9D%A4-ea4aaa?logo=githubsponsors&logoColor=white&style=for-the-badge)](https://github.com/sponsors/balaji-sivasakthi)
 
-Browse **2,841 listings** across Mac apps, terminal tools, and editor plugins. I'm building this collection to make useful Mac software easier to find. Browse by what you want to do, explore a few options, and follow the official links to learn more. Free apps, open-source projects, and paid tools all have a place here.
+Browse **2,843 listings** across Mac apps, terminal tools, and editor plugins. I'm building this collection to make useful Mac software easier to find. Browse by what you want to do, explore a few options, and follow the official links to learn more. Free apps, open-source projects, and paid tools all have a place here.
 
 Built something for Mac? [Submit your app](CONTRIBUTING.md#submit-your-app). Found a broken link or an app worth adding? Open an issue or send a pull request.
 
@@ -888,6 +888,7 @@ Each category uses the same four columns: **App**, **Purpose**, **Availability**
 | [Draw.io](https://github.com/jgraph/drawio-desktop) | Drawio is a diagramming and whiteboarding desktop app | See website | [Website](https://github.com/jgraph/drawio-desktop) · [Source](https://github.com/jgraph/drawio-desktop) |
 | [Droply](https://convergencelab.gumroad.com/l/droply) | Offline batch background remover for images. | See website | [Website](https://convergencelab.gumroad.com/l/droply) |
 | [Figma](https://www.figma.com/) | The collaborative interface design tool, for vector graphics and UI prototyping. | Free option | [Website](https://www.figma.com/) |
+| [Flipic Lens](https://flipic.app/en/) | Lightweight photo viewer for culling that pages through a folder with the arrow keys, with ratings, tags, and camera RAW support. | Free + Pro | [Website](https://flipic.app/en/) · [App Store](https://apps.apple.com/app/id6829623097) · [Source](https://github.com/xmasdong/flipic) |
 | [FlowPeek](https://github.com/FlowPeek/flowpeek) | Point at Mermaid source text anywhere and see the diagram rendered in place. | See website | [Website](https://github.com/FlowPeek/flowpeek) · [Source](https://github.com/FlowPeek/flowpeek) |
 | [FontForge](https://fontforge.github.io/) | Free, open-source font editor. | Free option | [Website](https://fontforge.github.io/) · [Source](https://github.com/fontforge) |
 | [FreeCAD](https://www.freecad.org/) | FreeCAD is an open-source 3D parametric modeler | See website | [Website](https://www.freecad.org/) · [Source](https://github.com/FreeCAD/FreeCAD) |
@@ -2348,6 +2349,7 @@ Tools for backing up files, syncing preferences, and restoring data.
 | [DNS Optimizer](https://www.appecosys.com/apps/dns-optimizer/) | A DNS changer and performance‑benchmarking tool for Apple devices (macOS & iOS). | Free option | [Website](https://www.appecosys.com/apps/dns-optimizer/) · [App Store](https://apps.apple.com/us/app/dns-optimizer/id6741016224?platform=mac) |
 | [DockFinity](https://github.com/nick-friedrich/dockfinity) | Manage multiple Dock profiles with ease on macOS | See website | [Website](https://github.com/nick-friedrich/dockfinity) · [Source](https://github.com/nick-friedrich/dockfinity) |
 | [DockLift](https://github.com/jaywcjlove/dock-lift) | Brings an app's window to the current screen when you click its Dock icon, ideal for multi-display setups. | See website | [Website](https://github.com/jaywcjlove/dock-lift) · [Source](https://github.com/jaywcjlove/dock-lift) |
+| [DockMagic](https://dockmagic.app/) | Adds a second, customizable Dock with live widgets for AI usage limits, calendar, clipboard history, and screen recording. | Free + Pro | [Website](https://dockmagic.app/) |
 | [Docky](https://github.com/josejuanqm/docky) | Dock replacement with configurable layout, widgets, fullscreen Launchpad, live window switcher, and custom actions. | See website | [Website](https://github.com/josejuanqm/docky) · [Source](https://github.com/josejuanqm/docky) |
 | [DotQuit](https://github.com/nodemt/DotQuit) | Automatically quits apps when their last window closes. | See website | [Website](https://github.com/nodemt/DotQuit) · [Source](https://github.com/nodemt/DotQuit) |
 | [Drag.on](https://github.com/Assim-Genshi/drag.on) | A drag-and-drop shelf for storing files, summoning them anywhere, and converting images instantly. | See website | [Website](https://github.com/Assim-Genshi/drag.on) · [Source](https://github.com/Assim-Genshi/drag.on) |
