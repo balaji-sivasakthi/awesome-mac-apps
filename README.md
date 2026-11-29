@@ -6,7 +6,7 @@ Mac apps for everyday work, creative projects, and development — collected in 
 
 [![Sponsor balaji-sivasakthi](https://img.shields.io/badge/Sponsor-%E2%9D%A4-ea4aaa?logo=githubsponsors&logoColor=white&style=for-the-badge)](https://github.com/sponsors/balaji-sivasakthi)
 
-Browse **2,840 listings** across Mac apps, terminal tools, and editor plugins. I'm building this collection to make useful Mac software easier to find. Browse by what you want to do, explore a few options, and follow the official links to learn more. Free apps, open-source projects, and paid tools all have a place here.
+Browse **2,841 listings** across Mac apps, terminal tools, and editor plugins. I'm building this collection to make useful Mac software easier to find. Browse by what you want to do, explore a few options, and follow the official links to learn more. Free apps, open-source projects, and paid tools all have a place here.
 
 Built something for Mac? [Submit your app](CONTRIBUTING.md#submit-your-app). Found a broken link or an app worth adding? Open an issue or send a pull request.
 
@@ -2043,6 +2043,7 @@ Tools for backing up files, syncing preferences, and restoring data.
 | [cctop](https://cctop.app) | Open-source menu bar monitor that shows live status for AI coding sessions (Claude Code, Codex, opencode, pi) and jumps to the right terminal pane or editor window. | Free option | [Website](https://cctop.app) · [Source](https://github.com/st0012/cctop) |
 | [ChargeMonitor](https://github.com/CrashSystemZ/ChargeMonitor) | Menu bar battery monitor with real-time charging stats and energy impact insights. | Free option | [Website](https://github.com/CrashSystemZ/ChargeMonitor) · [Source](https://github.com/CrashSystemZ/ChargeMonitor) |
 | [ChargeWatching](https://github.com/TY-teo/ChargeWatching) | Menu bar charging monitor with real-time wattage and a battery charge cap that keeps power direct once the limit is reached. | See website | [Website](https://github.com/TY-teo/ChargeWatching) · [Source](https://github.com/TY-teo/ChargeWatching) |
+| [CineNotch](https://cinenotch.cam/) | Docks Picture in Picture video from Safari or Chrome into the MacBook notch (or a menu bar pill on Macs without one). | Paid once | [Website](https://cinenotch.cam/) · [Source](https://github.com/NikOneZ1/cinenotch) |
 | [Clamper](https://github.com/validatedev/Clamper) | Customize menu bar icon spacing. | See website | [Website](https://github.com/validatedev/Clamper) · [Source](https://github.com/validatedev/Clamper) |
 | [Claude Statistics](https://claudestatistics.vercel.app/) | Native macOS menu bar app for monitoring Claude Code session usage, token costs, and Anthropic subscription limits in real time. | See website | [Website](https://claudestatistics.vercel.app/) · [Source](https://github.com/sj719045032/claude-statistics) |
 | [ClaudeUsageBar](https://yagcioglutoprak.github.io/AIQuotaBar/) | See your Claude.ai and ChatGPT usage limits live in your macOS menu bar. | See website | [Website](https://yagcioglutoprak.github.io/AIQuotaBar/) · [Source](https://github.com/yagcioglutoprak/AIQuotaBar) |
