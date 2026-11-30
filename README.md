@@ -6,7 +6,7 @@ Mac apps for everyday work, creative projects, and development — collected in 
 
 [![Sponsor balaji-sivasakthi](https://img.shields.io/badge/Sponsor-%E2%9D%A4-ea4aaa?logo=githubsponsors&logoColor=white&style=for-the-badge)](https://github.com/sponsors/balaji-sivasakthi)
 
-Browse **2,843 listings** across Mac apps, terminal tools, and editor plugins. I'm building this collection to make useful Mac software easier to find. Browse by what you want to do, explore a few options, and follow the official links to learn more. Free apps, open-source projects, and paid tools all have a place here.
+Browse **2,844 listings** across Mac apps, terminal tools, and editor plugins. I'm building this collection to make useful Mac software easier to find. Browse by what you want to do, explore a few options, and follow the official links to learn more. Free apps, open-source projects, and paid tools all have a place here.
 
 Built something for Mac? [Submit your app](CONTRIBUTING.md#submit-your-app). Found a broken link or an app worth adding? Open an issue or send a pull request.
 
@@ -1479,6 +1479,7 @@ Each category uses the same four columns: **App**, **Purpose**, **Availability**
 | [LMMS](https://lmms.io) | Open-source digital audio workstation for music production. | Free option | [Website](https://lmms.io) · [Source](https://github.com/lmms/lmms) |
 | [LocalRadio](https://github.com/dsward2/LocalRadio) | LocalRadio is software for listening to "Software-Defined Radio" on your Mac and mobile devices. | See website | [Website](https://github.com/dsward2/LocalRadio) · [Source](https://github.com/dsward2/LocalRadio) |
 | [LosslessCut](https://github.com/mifi/lossless-cut) | Cross platform tool for quick and lossless video and audio trimming using ffmpeg. | Free option | [Website](https://github.com/mifi/lossless-cut) · [Source](https://github.com/mifi/lossless-cut) |
+| [LowEnd Forge](https://hannes-software.com/lowend-forge/) | Offline bass transcription studio with local stem separation, interactive 4/5-string TAB, chord lane, and NoBass backing. | Free + Pro | [Website](https://hannes-software.com/lowend-forge/) · [Releases](https://github.com/hannes-wan/lowend-forge-official/releases) |
 | [Lume](https://github.com/bilipp/Lume) | Native IPTV player for browsing, searching, and streaming Xtream Codes or M3U/M3U8 playlists. | See website | [Website](https://github.com/bilipp/Lume) · [Source](https://github.com/bilipp/Lume) |
 | [Lurar](https://lurar.app/) | Menu-bar parametric EQ for headphones. Loads the AutoEq catalog and applies it system-wide via Apple's Core Audio Process Tap — no virtual audio driver. | See website | [Website](https://lurar.app/) · [Source](https://github.com/lsjoberg/lurar) |
 | [LyricGlow](https://github.com/ateymoori/lyricglow) | Synced lyrics player with word-by-word glow effects. | Free option | [Website](https://github.com/ateymoori/lyricglow) · [Source](https://github.com/ateymoori/lyricglow) |
