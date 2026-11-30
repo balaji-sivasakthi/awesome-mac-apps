@@ -16,3 +16,10 @@ jobs:
         run: python3 scripts/check_docs.py
       - name: Check marketplace catalog matches the lists
         run: python3 marketplace/scripts/build-catalog.py --check
+      - name: Check marketplace site data
+        run: python3 marketplace/scripts/check-site.py
+      - name: Check whitespace in the change
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
+          git diff --check FETCH_HEAD HEAD
