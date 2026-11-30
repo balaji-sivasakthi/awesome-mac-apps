@@ -70,6 +70,17 @@ for name in CATALOGS:
     if not counts[name]:
         errors.append(f"Empty catalog: {name}")
 
+readme_path = ROOT / "README.md"
+if readme_path.is_file() and len(counts) == len(CATALOGS):
+    total = sum(counts.values())
+    stated = re.search(r"\*\*([\d,]+) listings\*\*", readme_path.read_text())
+    if not stated:
+        errors.append("README.md: missing the **N listings** count")
+    elif int(stated.group(1).replace(",", "")) != total:
+        errors.append(
+            f"README.md: listing count says {stated.group(1)} but the lists have {total:,} entries"
+        )
+
 manifest_path = ROOT / "data/consolidation.json"
 if manifest_path.is_file():
     manifest = json.loads(manifest_path.read_text())

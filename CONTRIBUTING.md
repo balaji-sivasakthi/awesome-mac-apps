@@ -39,7 +39,7 @@ I’ll use these details to review your app and prepare an entry if it fits. Ope
    git diff --check
    ```
 
-   Commit the regenerated `marketplace/dist/catalog.json` in the same pull request as the list change. Manually open the links you add.
+   Commit the regenerated `marketplace/dist/catalog.json` in the same pull request as the list change, and update the **N listings** count near the top of `README.md` to the total that `check_docs.py` reports. Manually open the links you add.
 7. Commit your change, push your branch to your fork, and open a pull request targeting this repository's `main` branch.
 8. Complete the PR template, including compatibility, pricing, sources, and affiliation. Respond to any review feedback.
 
