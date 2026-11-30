@@ -6,7 +6,7 @@ Mac apps for everyday work, creative projects, and development — collected in 
 
 [![Sponsor balaji-sivasakthi](https://img.shields.io/badge/Sponsor-%E2%9D%A4-ea4aaa?logo=githubsponsors&logoColor=white&style=for-the-badge)](https://github.com/sponsors/balaji-sivasakthi)
 
-Browse **2,844 listings** across Mac apps, terminal tools, and editor plugins. I'm building this collection to make useful Mac software easier to find. Browse by what you want to do, explore a few options, and follow the official links to learn more. Free apps, open-source projects, and paid tools all have a place here.
+Browse **2,845 listings** across Mac apps, terminal tools, and editor plugins. I'm building this collection to make useful Mac software easier to find. Browse by what you want to do, explore a few options, and follow the official links to learn more. Free apps, open-source projects, and paid tools all have a place here.
 
 Built something for Mac? [Submit your app](CONTRIBUTING.md#submit-your-app). Found a broken link or an app worth adding? Open an issue or send a pull request.
 
@@ -912,6 +912,7 @@ Each category uses the same four columns: **App**, **Purpose**, **Availability**
 | [ItsPaint](https://itspaintmac.com/) | Native paint and screenshot markup: step badges, pixelate redaction, Instant Alpha. No account or telemetry. | Free option | [Website](https://itspaintmac.com/) · [Source](https://github.com/joshlin2201/itspaint) |
 | [Katana](https://github.com/bluegill/katana) | Katana is a simple screenshot utility for macOS that lives in your menubar. | See website | [Website](https://github.com/bluegill/katana) · [Source](https://github.com/bluegill/katana) |
 | [Keeper](https://github.com/HMDRAMS-DEV/keeper) | Keyboard-driven photo culling tool for selecting keepers and sending them to Photos. | See website | [Website](https://github.com/HMDRAMS-DEV/keeper) · [Source](https://github.com/HMDRAMS-DEV/keeper) |
+| [Kite](https://kite.new) | Design canvas you and your AI agents share: Claude Code, Codex or Cursor draw editable frames, text and components in the same file your team edits. | Free + Pro | [Website](https://kite.new) · [Download](https://kite.new/download) |
 | [Krita](https://krita.org/en/) | Open-source digital painting software for concept artists, digital painters, and illustrators. | Free option | [Website](https://krita.org/en/) · [Source](https://github.com/KDE/krita) |
 | [LibreCAD](https://librecad.org) | LibreCAD is a free Open Source CAD application for Windows, Apple and Linux. Support and documentation are free from our large, dedicated community of users, contributors and developers. | See website | [Website](https://librecad.org) · [Source](https://github.com/LibreCAD/LibreCAD) |
 | [Linger](https://withlinger.com/) | Local-first design reference library that keeps images, screenshots, source links, and notes together on a project canvas. | Paid once | [Website](https://withlinger.com/) |
