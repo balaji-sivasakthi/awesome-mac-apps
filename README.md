@@ -6,7 +6,7 @@ Mac apps for everyday work, creative projects, and development — collected in 
 
 [![Sponsor balaji-sivasakthi](https://img.shields.io/badge/Sponsor-%E2%9D%A4-ea4aaa?logo=githubsponsors&logoColor=white&style=for-the-badge)](https://github.com/sponsors/balaji-sivasakthi)
 
-Browse **2,850 listings** across Mac apps, terminal tools, and editor plugins. I'm building this collection to make useful Mac software easier to find. Browse by what you want to do, explore a few options, and follow the official links to learn more. Free apps, open-source projects, and paid tools all have a place here.
+Browse **2,851 listings** across Mac apps, terminal tools, and editor plugins. I'm building this collection to make useful Mac software easier to find. Browse by what you want to do, explore a few options, and follow the official links to learn more. Free apps, open-source projects, and paid tools all have a place here.
 
 Built something for Mac? [Submit your app](CONTRIBUTING.md#submit-your-app). Found a broken link or an app worth adding? Open an issue or send a pull request.
 
@@ -2105,6 +2105,7 @@ Tools for backing up files, syncing preferences, and restoring data.
 | [KeyMinder](https://github.com/dvdweyer/KeyMinder) | Instantly shows the keyboard shortcuts of whichever app you're currently using, grouped by menu. | See website | [Website](https://github.com/dvdweyer/KeyMinder) · [Source](https://github.com/dvdweyer/KeyMinder) |
 | [KeyStats](https://keystats.vercel.app) | Menu bar tracker for daily keystrokes, clicks, movement, and scrolling. | Free option | [Website](https://keystats.vercel.app) · [Source](https://github.com/debugtheworldbot/keyStats) |
 | [Kilobat](https://kilobat.app/) | Menu bar app that shows network activity and helps diagnose connection problems. | Free + Pro | [Website](https://kilobat.app/) |
+| [Klakk](https://tryklakk.com/en/) | Menu bar app that plays mechanical keyboard sounds as you type, with 14 sound packs and adjustable volume. | Trial | [Website](https://tryklakk.com/en/) · [Download](https://tryklakk.com/en/download/) |
 | [Konechi](https://github.com/piro0919/konechi) | Shows whether you are connected over Ethernet or Wi-Fi. | See website | [Website](https://github.com/piro0919/konechi) · [Source](https://github.com/piro0919/konechi) |
 | [KubeContext](https://github.com/turkenh/KubeContext) | import, manage and switch between your Kubernetes contexts on Mac. | See website | [Website](https://github.com/turkenh/KubeContext) · [Source](https://github.com/turkenh/KubeContext) |
 | [Later](https://getlater.app/) | Save all your Mac apps for later with one click. | Free option | [Website](https://getlater.app/) · [Source](https://github.com/alyssaxuu/later/) |
