@@ -53,9 +53,10 @@ for app in apps:
  data_bytes=icon.read_bytes()
  assert hashlib.sha256(data_bytes).hexdigest()==record['sha256'],('icon checksum mismatch',app['name'])
  assert data_bytes.startswith(b'\x89PNG\r\n\x1a\n') or data_bytes.startswith(b'\xff\xd8\xff') or (data_bytes.startswith(b'RIFF') and data_bytes[8:12]==b'WEBP') or data_bytes.startswith(b'\x00\x00\x01\x00'),('invalid icon image',app['name'])
- if record.get('method')=='website-site-logo':
+ if record.get('method') in {'website-site-logo','website-site-image'}:
   dimensions=logo_dimensions(data_bytes)
-  assert dimensions and min(dimensions)>=128,('site logo must be high resolution',app['name'])
+  max_ratio=2.0 if record.get('method')=='website-site-logo' else 1.35
+  assert dimensions and min(dimensions)>=128 and max(dimensions)/min(dimensions)<=max_ratio,('site image must be high resolution and app-like',app['name'])
 for app in apps:
  assert app['name'] and app['description'] and app['category']
  assert urlsplit(app['url']).scheme in ('https','http')

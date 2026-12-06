@@ -6071,10 +6071,10 @@
     "435d6f857bc8": {
       "path": "app-icons/435d6f857bc8.png",
       "source": "https://coteditor.com",
-      "iconUrl": "https://coteditor.com/img/appicon/512@2x.png",
+      "iconUrl": "https://coteditor.com/img/appicon/128@2x.png",
       "method": "website-site-logo",
       "pageTitle": "CotEditor -Text Editor for macOS",
-      "sha256": "6e4f04efdde8ca7cb2c1a69cf283258cc22e52c8efd5f3787c127087a34ef476"
+      "sha256": "a5ef85e7cb7942a0cf0f75233ba66bf72a646294923d083fe3f6795e3436ddbe"
     },
     "62b494c83d78": {
       "path": "app-icons/62b494c83d78.png",
@@ -6127,10 +6127,10 @@
     "d7ec378e2b34": {
       "path": "app-icons/d7ec378e2b34.webp",
       "source": "https://imazing.com/colorset",
-      "iconUrl": "https://imazing.com/img/navigation/app-hot.png",
-      "method": "website-site-logo",
+      "iconUrl": "https://imazing.com/img/colorset/colorset-screenshot.png",
+      "method": "website-site-image",
       "pageTitle": "ColorSet - Open Source Framework",
-      "sha256": "c3be099c7d2874ee5c803bbcbf7f7573157d07e254d16b93d1e6cc3465c0ffcd"
+      "sha256": "7d3934a37a0a6af002583bfd9dcda4118f0c0302ed633072f4b4648b9ab7aabd"
     },
     "4996782e14cd": {
       "path": "app-icons/4996782e14cd.png",
@@ -6143,34 +6143,34 @@
     "7d0194c1a4d7": {
       "path": "app-icons/7d0194c1a4d7.png",
       "source": "https://www.getbidbar.com",
-      "iconUrl": "https://www.getbidbar.com/assets/logo.png",
-      "method": "website-site-logo",
+      "iconUrl": "https://www.getbidbar.com/assets/bidbar_output.png",
+      "method": "website-site-image",
       "pageTitle": "Bidbar - Save and run Terminal commands from the menu bar",
-      "sha256": "9ba072da0fb09385352b5d4494673c4c9c9d8d40317bfa1f20c0b7b27a7e7579"
+      "sha256": "19497234a3ac4a707fa33062388ec2c2751515457509a64a05584ec4e9e0ee80"
     },
     "4f941a726893": {
       "path": "app-icons/4f941a726893.webp",
       "source": "https://extiri.com/codemenu.html",
-      "iconUrl": "https://extiri.com/images/codemenu/codemenu-dashboard-window.webp",
-      "method": "website-site-logo",
+      "iconUrl": "https://extiri.com/images/codemenu-icon.webp",
+      "method": "website-site-image",
       "pageTitle": "CodeMenu — Developer Knowledge Base for Mac",
-      "sha256": "8d6085bae3839db1cc30ca9f5dc823ff9bffa7c2977af9afa14078903a5b5b07"
+      "sha256": "a140ea057f9d2bf53d2c9cf3b359f6c50e13260320719aacddb9245ea13654ce"
     },
     "7f6b0d2cc2f5": {
       "path": "app-icons/7f6b0d2cc2f5.png",
       "source": "https://process-spy.app/",
-      "iconUrl": "https://process-spy.app/assets/logo.png",
-      "method": "website-site-logo",
+      "iconUrl": "https://process-spy.app/assets/inspect-process-resources.png",
+      "method": "website-site-image",
       "pageTitle": "ProcessSpy – The macOS Process Explorer & Advanced Monitor",
-      "sha256": "c27b497bdeac29665261b4ab25dbc35fa93b0be2009daaf6ddef2db715a4e6f2"
+      "sha256": "8364511a91e3eb9b6631a8141ce61731225c5ec4caffafbd6d5baa3cddb3489a"
     },
     "a86949ff35e6": {
       "path": "app-icons/a86949ff35e6.png",
       "source": "https://openmtp.ganeshrvel.com/",
-      "iconUrl": "https://openmtp.ganeshrvel.com/images/logo-small.png",
-      "method": "website-site-logo",
+      "iconUrl": "https://openmtp.ganeshrvel.com/images/file-explorer.png",
+      "method": "website-site-image",
       "pageTitle": "[Official] OpenMTP | Android File Transfer for macOS - Samsung, Garmin, FujiFilm, Kindle, Meta Quest VR, Apple Silicon and Intel support",
-      "sha256": "27f8538b33ed2afa48b07416a25cfe5a4c6a5c35a6077007c9ed90bd8316ed4f"
+      "sha256": "de0d90c0b634239eecc8083990999785f2fe35310106f18e65c9fffe3a267ca9"
     },
     "2ffcbffbb710": {
       "path": "app-icons/2ffcbffbb710.png",
@@ -6200,7 +6200,7 @@
       "path": "app-icons/df0836d36dd9.png",
       "source": "https://developer.apple.com/sf-symbols/",
       "iconUrl": "https://developer.apple.com/assets/elements/icons/sf-symbols/sf-symbols-96x96_2x.png",
-      "method": "website-site-logo",
+      "method": "website-site-image",
       "pageTitle": "SF Symbols - Apple Developer",
       "sha256": "200df459301a295aa4c8c248c44ae7e31da3a16a6d321591f6754149a50b9344"
     },
@@ -6248,7 +6248,7 @@
       "path": "app-icons/5bf7a42c3664.webp",
       "source": "https://www.flyenv.com",
       "iconUrl": "https://flyenv.com/assets/home/newhome/FlyEnv-Icon.webp",
-      "method": "website-site-logo",
+      "method": "website-site-image",
       "pageTitle": "FlyEnv - Open Source Native Local Development Environment",
       "sha256": "77cebf77db8a65db8f5e308e67221568f39db82918b98fc0d3b4ee58c281bf2f"
     },
@@ -6263,10 +6263,10 @@
     "f9aa5b77bf46": {
       "path": "app-icons/f9aa5b77bf46.png",
       "source": "https://www.sourcetreeapp.com/",
-      "iconUrl": "https://wac-cdn.atlassian.com/dam/jcr:675dce52-7d60-42c2-aa49-93afafde8eb8/Software-ALL-41.png?cdnVersion=3035",
-      "method": "website-site-logo",
+      "iconUrl": "https://wac-cdn.atlassian.com/dam/jcr:56b31aa7-894b-44e3-8050-4b901664d404/bitbucket-pull-highlighted.png?cdnVersion=3035",
+      "method": "website-site-image",
       "pageTitle": "Sourcetreeapp",
-      "sha256": "f4c2772abfdc5c1a3bd91af52cbab99199f89eca7f85cbf01645956bf124179b"
+      "sha256": "2c14de91cfb9e875f2e39a109b9483735907840b1ffcccf04e228773d11ac5bc"
     },
     "e8d7af58d660": {
       "path": "app-icons/e8d7af58d660.png",
@@ -6301,12 +6301,12 @@
       "sha256": "5ec7a460faf2de350218393371a7e5899d2dec6a990d58c512a99799541ef9f8"
     },
     "7e2f7e91f7a0": {
-      "path": "app-icons/7e2f7e91f7a0.png",
+      "path": "app-icons/7e2f7e91f7a0.jpg",
       "source": "https://www.usebruno.com/",
-      "iconUrl": "https://www.usebruno.com/partners/cisco.png",
-      "method": "website-site-logo",
+      "iconUrl": "https://www.usebruno.com/testimonials-wall/t012_bruno-ziie.jpg",
+      "method": "website-site-image",
       "pageTitle": "Bruno - The Git-Native API Client",
-      "sha256": "85c5378299fdf843d0305991648104e81b335bf7780a2241d9b470e18309e97b"
+      "sha256": "7be0184e05c3036be8bbfa0db88015530b37c732e126a4ad6d1cba12dda1153c"
     },
     "35d8105e2d02": {
       "path": "app-icons/35d8105e2d02.png",
@@ -6360,7 +6360,7 @@
       "path": "app-icons/ea4e482cf9ef.png",
       "source": "https://www.imagetasks.com/pixea/",
       "iconUrl": "https://www.imagetasks.com/i/pixea-11.png",
-      "method": "website-site-logo",
+      "method": "website-site-image",
       "pageTitle": "Pixea - Modern Image Editor and Viewer for macOS",
       "sha256": "aa96750ff6d7f250cd9a125222ed93f520dff4e9989d8e52f6a885240632412d"
     },
@@ -6392,7 +6392,7 @@
       "path": "app-icons/10717d2d0416.png",
       "source": "https://wangchujiang.com/scap/",
       "iconUrl": "https://wangchujiang.com/scap/assets/logo.png",
-      "method": "website-site-logo",
+      "method": "website-site-image",
       "pageTitle": "服务条款 Scap v1.14.0",
       "sha256": "d2e2be6f88c52c36d12bb2e7ac5cab9ca374a090fc3e08e39dddf6a7699f43bc"
     },
@@ -6429,12 +6429,12 @@
       "sha256": "5b631d8f9ee7569727cfd4b94304d730f3848f4b0460857c7d248a5e5da8cb72"
     },
     "90adabe861e2": {
-      "path": "app-icons/90adabe861e2.webp",
+      "path": "app-icons/90adabe861e2.jpg",
       "source": "https://zipic.app/",
-      "iconUrl": "https://zipic.app/_astro/icon.DBgYscOp.webp",
-      "method": "website-site-logo",
+      "iconUrl": "https://zipic.app/_astro/compressed.mWwP_vQq.jpeg",
+      "method": "website-site-image",
       "pageTitle": "Zipic — Image Compression App for Mac & Windows",
-      "sha256": "842e7bb23456e1c6267a24c82aad5a42eb2ae1ccaf10fe7c91498303abaa5ef5"
+      "sha256": "b1f82a85a461dd24fa1446c73b982240048f0eb8b0a9367752ae8a218d275909"
     },
     "96287f9d5fd8": {
       "path": "app-icons/96287f9d5fd8.jpg",
@@ -6447,10 +6447,10 @@
     "01b2fa34767b": {
       "path": "app-icons/01b2fa34767b.png",
       "source": "https://www.dropbox.com/",
-      "iconUrl": "https://fjord.dropboxstatic.com/warp/conversion/dropbox/warp/icons/spark_4c.png?id=5b7f7ede-04b7-4334-82ec-79a857769f83&output_type=png",
-      "method": "website-site-logo",
+      "iconUrl": "https://fjord.dropboxstatic.com/warp/conversion/dropbox/warp/en-us/index/october-2025-launch/security-plank/productvisual-security-pv-2496x2120.png?id=89241799-4d32-49b1-953b-6274d7b22c1f&output_type=png",
+      "method": "website-site-image",
       "pageTitle": "Dropbox: Secure cloud storage, file sharing, and more",
-      "sha256": "70a1a0ea0ef0abfab2a1aa81ede83f6cfb70a136e2ec374de5b6c9c7d4ba25d9"
+      "sha256": "162d53d0cb9a70d6f6d756a534ea4c05af27383b8d2b23080d677b6641d54696"
     },
     "d028246a53c4": {
       "path": "app-icons/d028246a53c4.png",
@@ -6479,10 +6479,10 @@
     "a69e0b075805": {
       "path": "app-icons/a69e0b075805.png",
       "source": "https://clawdhome.app/",
-      "iconUrl": "https://clawdhome.app/assets/logo.png?v=2026031502",
-      "method": "website-site-logo",
+      "iconUrl": "https://clawdhome.app/assets/hero-banner.png?v=2026031502",
+      "method": "website-site-image",
       "pageTitle": "ClawdHome.app — MacOS Exclusive AI Workstation | Manage multiple OpenClaw instances with ease",
-      "sha256": "488f0799e2943394e0ff682911329a117e86e7db3ed9b21705fcc36640e1b220"
+      "sha256": "a02d28e92a73138863bbe94f2a7ae267400d200658e966b28a49bce75c37a7e8"
     },
     "b5af19227c29": {
       "path": "app-icons/b5af19227c29.png",
@@ -6535,10 +6535,10 @@
     "59c75bfb095b": {
       "path": "app-icons/59c75bfb095b.png",
       "source": "https://dropshare.app",
-      "iconUrl": "https://dropshare.app/annotate/img/annotate-app-icon-256.png",
-      "method": "website-site-logo",
+      "iconUrl": "https://dropshare.app/assets/img/founder.png",
+      "method": "website-site-image",
       "pageTitle": "Dropshare Apps - upload anything anywhere on macOS and iOS",
-      "sha256": "ba9d28ba650dbec38dd18af6fe262c21599d0be0614294ef2b92ed3179c88f82"
+      "sha256": "276166d29f3fe3482b7fd723cc686cecb6e99051938f9bdc81c9c27ea1638ce1"
     },
     "51199a1f5950": {
       "path": "app-icons/51199a1f5950.png",
@@ -6607,10 +6607,10 @@
     "a0d9dc3eca0f": {
       "path": "app-icons/a0d9dc3eca0f.png",
       "source": "https://matthewpalmer.net/rocket/",
-      "iconUrl": "https://matthewpalmer.net/rocket/icon-1024.png",
-      "method": "website-site-logo",
+      "iconUrl": "https://matthewpalmer.net/rocket/fastfolderfinder-icon.png",
+      "method": "website-site-image",
       "pageTitle": "Rocket – the best emoji app for Mac",
-      "sha256": "acfce0c4d045506f681aa6650f8b7e2c79f20803f2242b41003e028d8f0abe4c"
+      "sha256": "ba687f1f798ef981ee1ebce4ac6faeba4c566e902780fe52c07ed201b7ca80d5"
     },
     "f5a69bf40a76": {
       "path": "app-icons/f5a69bf40a76.png",
@@ -6621,28 +6621,28 @@
       "sha256": "95ee2c5e4eef4c6fe9b87bf1b92265837ec98cbae035e5c07eafe2ec10b823ec"
     },
     "ddbf533f251f": {
-      "path": "app-icons/ddbf533f251f.jpg",
+      "path": "app-icons/ddbf533f251f.png",
       "source": "https://www.apple.com/safari/",
-      "iconUrl": "https://www.apple.com/v/safari/u/images/overview/developers_icon_sdk__fwthas5jqmi6_large_2x.jpg",
-      "method": "website-site-logo",
+      "iconUrl": "https://www.apple.com/v/safari/u/images/overview/customization_profiles__cjv86k82hvo2_large_2x.png",
+      "method": "website-site-image",
       "pageTitle": "Safari - Apple",
-      "sha256": "e2e30f77667a5d39b70b67bfc28748d8bf1bb9f84aedd11aff0646f0ef6fe636"
+      "sha256": "0db60a3824b17bbb5f75b789ec60edd61716a79258ef58a571471df7c6ae9f73"
     },
     "8d68f8d30593": {
-      "path": "app-icons/8d68f8d30593.webp",
+      "path": "app-icons/8d68f8d30593.jpg",
       "source": "https://software.charliemonroe.net/downie.php",
-      "iconUrl": "https://software.charliemonroe.net/assets/img/downie/icon.webp",
-      "method": "website-site-logo",
+      "iconUrl": "https://software.charliemonroe.net/assets/img/downie/downie_mini_1.jpg",
+      "method": "website-site-image",
       "pageTitle": "Downie - YouTube Video Downloader for macOS - Charlie Monroe Software",
-      "sha256": "06fd7206d1d6b599bba7c68dbacba1d49717dbe49d30b2807770e1a8667f6df6"
+      "sha256": "2c235dd74ff101488e1b0a5610d48f10231287f131dfe8a6e49dac2381dc2af1"
     },
     "c4def8572c54": {
       "path": "app-icons/c4def8572c54.png",
       "source": "https://windscribe.com",
-      "iconUrl": "https://windscribe.com/images/default-social-proof-awards/app-store.png",
-      "method": "website-site-logo",
+      "iconUrl": "https://windscribe.com/images/homepage/star-2.png",
+      "method": "website-site-image",
       "pageTitle": "VPN service that's fast, reliable, & effective | Windscribe",
-      "sha256": "63dbde4ebcaa59dae62d2889b97d0e160b45ccc69ba9ea5b5f966c76b02beb44"
+      "sha256": "6f0a59cd19af29e75470c30e30c72c59d0701d1ba207c484410079edf7ce32f2"
     },
     "994c264e6cae": {
       "path": "app-icons/994c264e6cae.png",
@@ -6656,7 +6656,7 @@
       "path": "app-icons/377fd429dd02.png",
       "source": "https://samirpatil2000.github.io/products/buffer/",
       "iconUrl": "https://raw.githubusercontent.com/samirpatil2000/Buffer/main/Assets/Buffer-Logo.png",
-      "method": "website-site-logo",
+      "method": "website-site-image",
       "pageTitle": "Buffer — Clipboard Manager for macOS",
       "sha256": "6492098289b6d28ac75168648168b7acda6cab199da76e8343151e619a74a0ea"
     },
@@ -6677,12 +6677,12 @@
       "sha256": "9cf132b09b77b41475293a48d1823b30be1fb67c3c33f73f840b79fcc7b3961e"
     },
     "25291de4e982": {
-      "path": "app-icons/25291de4e982.png",
+      "path": "app-icons/25291de4e982.jpg",
       "source": "https://tapbots.com/pastebot/",
-      "iconUrl": "https://tapbots.com/pastebot/assets/icon_pastebot.png",
-      "method": "website-site-logo",
+      "iconUrl": "https://tapbots.com/pastebot/assets/clipboard_history/metadata.jpg",
+      "method": "website-site-image",
       "pageTitle": "Pastebot 3 for Mac",
-      "sha256": "5aa70212baf325840f0a0951b998afa4878be0b18aead12377d95aabd3a228c4"
+      "sha256": "166d07178ac7bb519ff38893efb10452eb46958383cc7587c637393ef8300f3e"
     },
     "3a5d57348cc5": {
       "path": "app-icons/3a5d57348cc5.png",
@@ -6696,7 +6696,7 @@
       "path": "app-icons/218ab992e58f.png",
       "source": "https://wangchujiang.com/daybar/",
       "iconUrl": "https://wangchujiang.com/daybar/assets/logo.png",
-      "method": "website-site-logo",
+      "method": "website-site-image",
       "pageTitle": "DayBar 服务条款 DayBar v4.2.0",
       "sha256": "389080a0a1753280ce08a6a32cb5f34e5218da01cbcd7eeafce5044c0028b891"
     },
@@ -6776,7 +6776,7 @@
       "path": "app-icons/76cf80acbae2.png",
       "source": "https://gitlares.github.io/fs-pdf-compressor/",
       "iconUrl": "https://raw.githubusercontent.com/gitlares/fs-pdf-compressor/main/assets/PDFCompresor.png",
-      "method": "website-site-logo",
+      "method": "website-site-image",
       "pageTitle": "Free PDF Compressor for Mac, Windows & Linux — Offline & Private | FS PDF Compressor",
       "sha256": "5be59e2df191f93b1cac164485db2cda15bedb25c25a72a59771f224fa06ac23"
     },
@@ -6784,7 +6784,7 @@
       "path": "app-icons/d53cbd4912e2.png",
       "source": "https://dortania.github.io/OpenCore-Legacy-Patcher/",
       "iconUrl": "https://dortania.github.io/OpenCore-Legacy-Patcher/homepage.png",
-      "method": "website-site-logo",
+      "method": "website-site-image",
       "pageTitle": "OpenCore Legacy Patcher",
       "sha256": "7fcc34e411e3cd380a55d180bdb4115e3a0c2ff4487841b4ec4b39572fdf4fc7"
     },
@@ -6792,7 +6792,7 @@
       "path": "app-icons/4c298d1e74e0.png",
       "source": "https://daisydiskapp.com/",
       "iconUrl": "https://daisydiskapp.com/img/product.png",
-      "method": "website-site-logo",
+      "method": "website-site-image",
       "pageTitle": "DaisyDisk | Home",
       "sha256": "47e8ef6f165106879de0b4a693244d541386b180dfa237a26c3d2ad4da0d85e9"
     },
@@ -6807,10 +6807,10 @@
     "02cbdb6632ed": {
       "path": "app-icons/02cbdb6632ed.png",
       "source": "https://hyperkey.app/",
-      "iconUrl": "https://hyperkey.app/assets/images/charmstone128.png",
-      "method": "website-site-logo",
+      "iconUrl": "https://hyperkey.app/assets/images/hyperkeyStarsTemplate.png",
+      "method": "website-site-image",
       "pageTitle": "Hyperkey",
-      "sha256": "0704aa3ee5d388fe4555c584c344bdbf9321d121e92744eed80806e18e869028"
+      "sha256": "bc33e1e731a413c3a5224510397b6d715c4a05b64d3764cd55967e2c819a869f"
     },
     "c098f64ce3b9": {
       "path": "app-icons/c098f64ce3b9.webp",
@@ -6847,18 +6847,18 @@
     "59df242ef4d6": {
       "path": "app-icons/59df242ef4d6.png",
       "source": "https://rustcast.app",
-      "iconUrl": "https://sxitch.app/sxitch_icon_nobg_white.png",
-      "method": "website-site-logo",
+      "iconUrl": "https://rustcast.app/rustcast-latest-demo.png",
+      "method": "website-site-image",
       "pageTitle": "RustCast",
-      "sha256": "4f7652a931619e49de4cf5dde194249a1bb6d13a059b7e9f05c68dfe3f87956b"
+      "sha256": "af33065aa1312f3ae7bce7bce5149104643402f1eb795358c4250f7c848b6824"
     },
     "67cf85928bb6": {
-      "path": "app-icons/67cf85928bb6.webp",
+      "path": "app-icons/67cf85928bb6.jpg",
       "source": "https://raycast.com",
-      "iconUrl": "https://www.raycast.com/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fnotion.3w9opi3qbx14w.png&w=128&q=70",
-      "method": "website-site-logo",
+      "iconUrl": "https://i.ytimg.com/vi/4Hi21ZpdrOc/hqdefault.jpg",
+      "method": "website-site-image",
       "pageTitle": "Raycast - Your shortcut to everything",
-      "sha256": "434519701c283f18d83972c3cffde0f9f9de2f20e9bb777cfee4f0bc4290a8c7"
+      "sha256": "e5ddc2cb93b192b2889b4d3af28413afeb33abb703932292c5bcde0936fa5275"
     },
     "ccec234d3b1c": {
       "path": "app-icons/ccec234d3b1c.png",
@@ -6903,10 +6903,10 @@
     "25103d4fa002": {
       "path": "app-icons/25103d4fa002.webp",
       "source": "https://www.dashlane.com",
-      "iconUrl": "https://www.dashlane.com/_next/image?url=https%3A%2F%2Fripleyprd.wpenginepowered.com%2Fwp-content%2Fuploads%2F2026%2F07%2FJFK-header-image.webp&w=3840&q=75",
-      "method": "website-site-logo",
+      "iconUrl": "https://www.dashlane.com/_next/image?url=https%3A%2F%2Fripleyprd.wpenginepowered.com%2Fwp-content%2Fuploads%2F2026%2F07%2FAI-advisor-1.webp&w=3840&q=75",
+      "method": "website-site-image",
       "pageTitle": "Dashlane | Credential security and password managementRedditYouTube",
-      "sha256": "5eeac275f73844ad70fbc100b6409f76d1ca4a2e6584cc349b14a7fc837b5112"
+      "sha256": "1d6eaee1d61e8c3e1bce2c9a9ebb5ee32edc459785639d943c24dc3de2efba1b"
     },
     "ea3dc981506a": {
       "path": "app-icons/ea3dc981506a.png",
@@ -6927,10 +6927,10 @@
     "f7b1dc087d59": {
       "path": "app-icons/f7b1dc087d59.png",
       "source": "https://gethopp.app/",
-      "iconUrl": "https://www.gethopp.app/images/stargazers/tellonym.png",
-      "method": "website-site-logo",
+      "iconUrl": "https://www.gethopp.app/_next/static/media/Hopp.87ca3056.png",
+      "method": "website-site-image",
       "pageTitle": "Hopp: The best OSS remote pair programming app",
-      "sha256": "8425e9308fbbb95fbcfcfbf79c272171985e6e8a96c9f5c5dc66d6e80cdd9929"
+      "sha256": "45235440d71022d103537f849da07a9b2ffd8f355fe3ee45cf7c3592ef481a0d"
     },
     "fa4a2b7f3e55": {
       "path": "app-icons/fa4a2b7f3e55.webp",
@@ -6967,10 +6967,10 @@
     "1c24e338a968": {
       "path": "app-icons/1c24e338a968.png",
       "source": "https://qotoqot.com/qbserve/",
-      "iconUrl": "https://qotoqot.com/qbserve/img/qbserve-icon_2x.png",
-      "method": "website-site-logo",
+      "iconUrl": "https://qotoqot.com/qbserve/img/badges/functionality_2x.png",
+      "method": "website-site-image",
       "pageTitle": "Mac Time Tracking and Productivity Improvement - Qbserve app",
-      "sha256": "aab085e5bbad7431bce3a182af4a5d2855544980e595aad6a2772940cf34afdd"
+      "sha256": "8f0484125ad8e11165c01a3fc16de8a8d24d8cf6d869617ee83239b9ee90474f"
     },
     "c65454352601": {
       "path": "app-icons/c65454352601.png",
@@ -7023,10 +7023,10 @@
     "0273b88a8080": {
       "path": "app-icons/0273b88a8080.jpg",
       "source": "https://www.apple.com/pixelmator-pro/",
-      "iconUrl": "https://www.apple.com/v/pixelmator-pro/a/images/overview/design/warp__dni6pshj5282_large.jpg",
-      "method": "website-site-logo",
+      "iconUrl": "https://www.apple.com/v/pixelmator-pro/a/images/overview/creative_imaging/colors__b7v1faj081yu_large.jpg",
+      "method": "website-site-image",
       "pageTitle": "Pixelmator Pro - Apple",
-      "sha256": "5e8de8fb2f58a1d9a6a1503a9a18eea55f6d88f31992489a0e43ee291a449899"
+      "sha256": "0e3350baa3852ca585d201da0947cd5659d40bd074be20b7f59160a19e91b5ea"
     },
     "4989c0fd7507": {
       "path": "app-icons/4989c0fd7507.png",
@@ -7043,6 +7043,1022 @@
       "method": "website-site-logo",
       "pageTitle": "Wins 4.0 | Trackpad window management for Mac",
       "sha256": "4c2282069dfcf48498dcc896029926e8cf4a2552612414f8cbe764c60f8fd5ad"
+    },
+    "7bc61b749431": {
+      "path": "app-icons/7bc61b749431.jpg",
+      "source": "https://www.onlyoffice.com/",
+      "iconUrl": "https://download.onlyoffice.com/assets/fb/fb_icon_325x325.jpg",
+      "method": "website-site-image",
+      "pageTitle": "Private AI-powered office infrastructure | ONLYOFFICE",
+      "sha256": "296703123402373fc54c59caaea10b878eb50deac529962b0094cc23f35ddd09"
+    },
+    "0ee23d74de3e": {
+      "path": "app-icons/0ee23d74de3e.jpg",
+      "source": "https://vorojar.github.io/md-preview/",
+      "iconUrl": "https://vorojar.github.io/md-preview/hero.jpg",
+      "method": "website-site-image",
+      "pageTitle": "MD Preview — Lightweight Local Markdown Workbench",
+      "sha256": "47207a00f3affd46a2e81d1cd465591eb4d3ff2176a76d4b5c7c91aa48d5e7c7"
+    },
+    "c152d617a67e": {
+      "path": "app-icons/c152d617a67e.png",
+      "source": "https://www.zoho.com/notebook/notebook-for-mac.html",
+      "iconUrl": "https://www.zohowebstatic.com/sites/zweb/images/ogimage/notebook-logo.png",
+      "method": "website-site-image",
+      "pageTitle": "Best Note-Taking App for Mac | Zoho Notebook",
+      "sha256": "d3aa07be18549f7d7dae7dbfe1e17eeb695b3e04491faf2bf3b8a65e75cf911a"
+    },
+    "c00f7fc8a45a": {
+      "path": "app-icons/c00f7fc8a45a.png",
+      "source": "https://notesnook.com",
+      "iconUrl": "https://notesnook.com/assets/static/code-dark.B4QLfj7b.png",
+      "method": "website-site-image",
+      "pageTitle": "Notesnook | Open source & zero knowledge private note taking appClose menuOpen menu",
+      "sha256": "2dea78533afc550cc1bbeae220d117ff603cd58953ac146694ddbae30908b266"
+    },
+    "088c57702c77": {
+      "path": "app-icons/088c57702c77.png",
+      "source": "https://masscode.io/",
+      "iconUrl": "https://masscode.io/timefall-logo.png",
+      "method": "website-site-image",
+      "pageTitle": "massCode | A free and open source developer workspace",
+      "sha256": "51bf14cd94e1c59109e978a453ea2aa5f714a7f74ca1c194aaf712cfaea9f760"
+    },
+    "9520f7223337": {
+      "path": "app-icons/9520f7223337.png",
+      "source": "https://zettelkasten.de/the-archive/",
+      "iconUrl": "https://zettelkasten.de/the-archive/img/elegant-editor.png",
+      "method": "website-site-image",
+      "pageTitle": "The Archive (macOS) – Note Taking: Nimble, Calm, Plain.txt • Zettelkasten Method",
+      "sha256": "b3022102f149a0ccf9f4bfe6b94c366236256a8b5b73edf2cffd7ef69f607189"
+    },
+    "1d8befb7b498": {
+      "path": "app-icons/1d8befb7b498.webp",
+      "source": "https://www.swifdoo.com/",
+      "iconUrl": "https://www.swifdoo.com/static/img/v3/index/swifdoo-pdf-home-banner.webp",
+      "method": "website-site-image",
+      "pageTitle": "SwifDoo PDF – PDF Editor to Edit, Convert & Sign PDF Files",
+      "sha256": "4c98f7c5d595daa53a43b1c372ea0bbf888bc31f661b5555372bc0193cc2b844"
+    },
+    "20d107d9a860": {
+      "path": "app-icons/20d107d9a860.png",
+      "source": "https://pdfpals.com",
+      "iconUrl": "https://pdfpals.com/assets/app-icon-128.png",
+      "method": "website-site-image",
+      "pageTitle": "PDF Pals — Native AI PDF Assistant for Mac",
+      "sha256": "ad6e9b2c3c764158d3252b2f4e66bd4eb42f4fe0e2642b720da30d54c9db8f75"
+    },
+    "3105adc51c53": {
+      "path": "app-icons/3105adc51c53.jpg",
+      "source": "https://chmox.sourceforge.net/",
+      "iconUrl": "https://chmox.sourceforge.net/bigicon.jpg",
+      "method": "website-site-image",
+      "pageTitle": "Chmox - a Mac OS X CHM viewer",
+      "sha256": "5a8b56bbe1a6260008fe5c8c9e27ae2f758ec65c3c1321302a24bdc74588d923"
+    },
+    "683e02f7917d": {
+      "path": "app-icons/683e02f7917d.jpg",
+      "source": "https://www.libreoffice.org",
+      "iconUrl": "https://www.libreoffice.org/media/community_conference_photo.jpg",
+      "method": "website-site-image",
+      "pageTitle": "Free and private office suite, no forced AI — LibreOffice",
+      "sha256": "684d388d03bf2b13aa597c8e953d459ca96ddcc262b57afa3985cc38892c2c5e"
+    },
+    "a543b6314262": {
+      "path": "app-icons/a543b6314262.png",
+      "source": "https://www.geany.org/",
+      "iconUrl": "https://www.geany.org/media/uploads/screenshots/homepage/.thumbnails/geany_dark_2019-05-20.png/geany_dark_2019-05-20-500x0.png",
+      "method": "website-site-image",
+      "pageTitle": "Home\n | Geany",
+      "sha256": "ce5393f5a9ed98b34045f4b3fddbd326bdaad9ab2fde0123706350b21e53495d"
+    },
+    "7048901ac286": {
+      "path": "app-icons/7048901ac286.png",
+      "source": "https://www.scootersoftware.com/",
+      "iconUrl": "https://www.scootersoftware.com/chuckie_peeking.png",
+      "method": "website-site-image",
+      "pageTitle": "Scooter Software - Home of Beyond Compare",
+      "sha256": "8aac93ed188ffb6ceeec38628e8b14f8de73ff4601bb7e56e346cd9ef92dd7c0"
+    },
+    "59217db78c4f": {
+      "path": "app-icons/59217db78c4f.png",
+      "source": "https://gitahead.github.io/gitahead.com/",
+      "iconUrl": "https://gitahead.github.io/gitahead.com/images/dark.png",
+      "method": "website-site-image",
+      "pageTitle": "gitahead.com | Understand your Git history!",
+      "sha256": "dd557e0dcf8e4fe906b669fcd7d4d9cfe294b7cb933796df6db0affeb47e2d60"
+    },
+    "837e497e35c0": {
+      "path": "app-icons/837e497e35c0.png",
+      "source": "https://coronatracker.samabox.com/",
+      "iconUrl": "https://coronatracker.samabox.com/images/screenshot-3.png",
+      "method": "website-site-image",
+      "pageTitle": "Corona Tracker for iOS & macOS",
+      "sha256": "c893ce03fe7109307175b9960d891547fb3d6dd73f92e4cc5426b6108af3b25e"
+    },
+    "d84bd6e0e862": {
+      "path": "app-icons/d84bd6e0e862.png",
+      "source": "https://cutter.re/",
+      "iconUrl": "https://cutter.re/assets/images/blog/authors/emad_sohail.png",
+      "method": "website-site-image",
+      "pageTitle": "Cutter",
+      "sha256": "3036508b551f0a4eecfd39502bdadbe736634227ecdaf0d4955917678b8eab29"
+    },
+    "167eb50c24ad": {
+      "path": "app-icons/167eb50c24ad.png",
+      "source": "https://macsmith.app/",
+      "iconUrl": "https://macsmith.app/assets/macsmith-icon-256.png",
+      "method": "website-site-image",
+      "pageTitle": "Mac Developer Tools in One Native App | Macsmith",
+      "sha256": "2f3ba1e804f5d7e35dc5594ca527c34c069cbf1e1467d7a9753a7caf11b64a7a"
+    },
+    "a56fc1633d0f": {
+      "path": "app-icons/a56fc1633d0f.png",
+      "source": "https://mjmlio.github.io/mjml-app/",
+      "iconUrl": "https://mjmlio.github.io/mjml-app/assets/faces/arnaud.png",
+      "method": "website-site-image",
+      "pageTitle": "MJML App - The desktop app for MJML",
+      "sha256": "c53b1e557768a434ba5e19b1871637fcbb5f59201dc827d298c3dcb06065f6f9"
+    },
+    "da3fe2b3dda0": {
+      "path": "app-icons/da3fe2b3dda0.png",
+      "source": "https://joplinapp.org/",
+      "iconUrl": "https://avatars2.githubusercontent.com/u/1177810?s=96&v=4",
+      "method": "website-site-image",
+      "pageTitle": "Joplin",
+      "sha256": "04fce36bc2b58954585378774f8998284e27446167a34d439c026218efbe5dc4"
+    },
+    "2ccbff900adb": {
+      "path": "app-icons/2ccbff900adb.png",
+      "source": "https://graphcode.app",
+      "iconUrl": "https://graphcode.app/assets/icon.png",
+      "method": "website-site-image",
+      "pageTitle": "Graph Engineering, simplified — with GraphCode | GraphCode",
+      "sha256": "4aa2e43cddc749f1c35a61bb06b4dd80d4ac9a63096584da038247436a5a7acb"
+    },
+    "f2ed26ac2c7b": {
+      "path": "app-icons/f2ed26ac2c7b.png",
+      "source": "https://jazzyalex.github.io/stargazer-bar/",
+      "iconUrl": "https://jazzyalex.github.io/stargazer-bar/assets/hero-stage.png",
+      "method": "website-site-image",
+      "pageTitle": "Stargazer Bar — GitHub Stars in Your Menu Bar",
+      "sha256": "cbeffc685bdef851853fa52ed2eff29b2f31a52691462af34a85b3f01d72edf0"
+    },
+    "d2eaa86e7784": {
+      "path": "app-icons/d2eaa86e7784.webp",
+      "source": "https://notegen.top/",
+      "iconUrl": "https://files.seeusercontent.com/2026/09/14/qWi0/pasted-image-1789372842907.webp",
+      "method": "website-site-image",
+      "pageTitle": "NoteGen - Open Source AI Markdown Notes",
+      "sha256": "f930b5842386b8f45ba2dc88902ddebc8a8c40ee5b90ef5a758e6c370b4cafad"
+    },
+    "e1369689afdd": {
+      "path": "app-icons/e1369689afdd.png",
+      "source": "https://furnacecreek.org/archimedes/",
+      "iconUrl": "https://furnacecreek.org/archimedes/static/library.png",
+      "method": "website-site-image",
+      "pageTitle": "Archimedes | Markdown editor and LaTeX editor for Mac and macOS",
+      "sha256": "9fa7d56696c4967da8073bb55fc97ffd2b8c4320866f8c80fc145794c1cbd18b"
+    },
+    "ab3e14b40c45": {
+      "path": "app-icons/ab3e14b40c45.png",
+      "source": "https://www.linqpad.net/",
+      "iconUrl": "https://www.linqpad.net/images/LINQPad.png",
+      "method": "website-site-image",
+      "pageTitle": "LINQPad - The .NET Programmer's Playground",
+      "sha256": "842a08648d1b013a7e1faea61828a23ec58e39ba993e2278d039f3d25bc4ee0f"
+    },
+    "b8ec07ae30c3": {
+      "path": "app-icons/b8ec07ae30c3.png",
+      "source": "https://ethanschoonover.com/solarized",
+      "iconUrl": "https://github.com/altercation/solarized/raw/master/img/screen-c-dark-th.png",
+      "method": "website-site-image",
+      "pageTitle": "Solarized",
+      "sha256": "54abf6b234b353610e9096343a7a242952b73aaf010a75fd925a9b14d6be1409"
+    },
+    "411f5ff173db": {
+      "path": "app-icons/411f5ff173db.png",
+      "source": "https://mitmproxy.org/",
+      "iconUrl": "https://www.mitmproxy.org/sponsors/llc.org.png",
+      "method": "website-site-image",
+      "pageTitle": "mitmproxy - an interactive HTTPS proxy",
+      "sha256": "36d7460963cc877131263d0fddf3f42300e7a6d1baec7da7cd3360792857fe93"
+    },
+    "b8b32c3ded8d": {
+      "path": "app-icons/b8b32c3ded8d.webp",
+      "source": "https://reqresapp.com/",
+      "iconUrl": "https://reqresapp.com/_next/image/?url=%2F_next%2Fstatic%2Fmedia%2Fagent-answered-dark%402x.0ugz6r0xptn58.png&w=3840&q=75",
+      "method": "website-site-image",
+      "pageTitle": "ReqRes: HTTP debugging proxy for Mac with an MCP server",
+      "sha256": "97f2b84fa4ab6578fde8ce2dc6a9283e6ce4cd18ed892ea6cb52112302468110"
+    },
+    "0121b4017f50": {
+      "path": "app-icons/0121b4017f50.png",
+      "source": "https://www.vandyke.com/products/securecrt/",
+      "iconUrl": "https://www.vandyke.com/images/screenshots/securecrt/SCRT_9.7_Main_Tabbed_Sessions.png",
+      "method": "website-site-image",
+      "pageTitle": "SecureCRT - The rock-solid Telnet and SSH client for Windows, macOS, and Linux",
+      "sha256": "5ffb483e40e8ed265b2dd710a8d3fae9f6e7cc110c0627b595c1720ec033ab8e"
+    },
+    "03de06d75aa4": {
+      "path": "app-icons/03de06d75aa4.png",
+      "source": "https://www.charlesproxy.com/",
+      "iconUrl": "https://www.charlesproxy.com/assets/sm/upload/ze/ob/56/d0/charles-macosx.png?k=2d5b966811",
+      "method": "website-site-image",
+      "pageTitle": "Charles Web Debugging Proxy • HTTP Monitor / HTTP Proxy / HTTPS & SSL Proxy / Reverse Proxy",
+      "sha256": "347784a30290de13fdae6435519d3686514b3e4e46c4cba06330927185da356b"
+    },
+    "f5aae061d045": {
+      "path": "app-icons/f5aae061d045.jpg",
+      "source": "https://www.renfei.org/snippets-lab/",
+      "iconUrl": "https://www.renfei.org/snippets-lab/images/Landing/markdown2.jpg",
+      "method": "website-site-image",
+      "pageTitle": "SnippetsLab - Keep Your Code At Your Fingertips",
+      "sha256": "2a140f3f77fa1f8c02efbe014cc12add04971b563e18bb48b46bda80065b6df6"
+    },
+    "99ed3ec82892": {
+      "path": "app-icons/99ed3ec82892.jpg",
+      "source": "https://reqable.com",
+      "iconUrl": "https://reqable.com/en-US/assets/images/aditya-20480f3a5300d6a4eee38e8f62fe367b.jpg",
+      "method": "website-site-image",
+      "pageTitle": "Reqable · API Debugging Proxy & REST Clientic_work_captureic_work_apiicon",
+      "sha256": "10321d89573e33c9208e8b16d657de61825d2e96066680772058c4fd4876917f"
+    },
+    "d4e075a2cd6b": {
+      "path": "app-icons/d4e075a2cd6b.png",
+      "source": "https://rela.dev/",
+      "iconUrl": "https://avatars.githubusercontent.com/u/109488630?v=4",
+      "method": "website-site-image",
+      "pageTitle": "RelaGit",
+      "sha256": "e54de7fcbcce9c8e40b1c59d7fac4f3b4c23965152760af7442b024396bacb9b"
+    },
+    "7f8a5b6c8e83": {
+      "path": "app-icons/7f8a5b6c8e83.jpg",
+      "source": "https://podman-desktop.io/",
+      "iconUrl": "https://pbs.twimg.com/profile_images/1774956557161115648/Y_GLSoGT_400x400.jpg",
+      "method": "website-site-image",
+      "pageTitle": "Podman Desktop - Containers and Kubernetes | Podman Desktop",
+      "sha256": "1565508bdcdd2a62714d174b83e802b4729e5ccdf7b0beab9244640ed4e89418"
+    },
+    "a3d94a51e6c1": {
+      "path": "app-icons/a3d94a51e6c1.png",
+      "source": "https://guillim.github.io/products/paul",
+      "iconUrl": "https://guillim.github.io/assets/img/paul-5-split-view.png",
+      "method": "website-site-image",
+      "pageTitle": "Paul - The Simple PostgreSQL Client for Mac | 📕 Learn 💻 Build 🚀 Ship",
+      "sha256": "664959a285bc29a9a3f9279aea607fea33be49e44b95c1dcbaff41f847dacc18"
+    },
+    "667b74635c3b": {
+      "path": "app-icons/667b74635c3b.png",
+      "source": "https://fastonosql.com/",
+      "iconUrl": "https://fastonosql.com/images/common/linux/autocomplete_linux.png",
+      "method": "website-site-image",
+      "pageTitle": "FastoNoSQL - cross-platform GUI Manager for Redis, Memcached, SSDB, LevelDB, RocksDB, LMDB, Unqlite, ForestDB, Pika, Dynomite and KeyDB databases.",
+      "sha256": "dd09a11113079d937fcba744918c1ae45faa0a780308948ec4ee120065a01b8b"
+    },
+    "325e7966ed0b": {
+      "path": "app-icons/325e7966ed0b.png",
+      "source": "https://sqlectron.github.io/",
+      "iconUrl": "https://sqlectron.github.io/logos/logo-square-180px.png",
+      "method": "website-site-image",
+      "pageTitle": "Sqlectron - One single DB client for any relational DB",
+      "sha256": "b7b6ee389991caf75f917fcdcbd5a518bc4bd9f2e0d0ef22a0306940d90c7bed"
+    },
+    "3006f6ba0fa7": {
+      "path": "app-icons/3006f6ba0fa7.webp",
+      "source": "https://trailbase.io",
+      "iconUrl": "https://trailbase.io/_astro/logo_512.DetQ83ZF_Z1L8UF3.webp",
+      "method": "website-site-image",
+      "pageTitle": "Welcome to TrailBase | TrailBase",
+      "sha256": "e1d8ff800e19d50713ee3219c4a61d338ab870e34ec0ad10b2d2c7bbb934ae3c"
+    },
+    "928d13ff62f7": {
+      "path": "app-icons/928d13ff62f7.png",
+      "source": "https://commandbookapp.com",
+      "iconUrl": "https://commandbookapp.com/static/img/screenshot-new-command.png?v=8b6a6b",
+      "method": "website-site-image",
+      "pageTitle": "Command Book - Manage Long-Running Terminal Commands",
+      "sha256": "1d7a470a3ccc58b177620fd6fa12c9c7c9532f367a3b23a1b1863f3a82fc9324"
+    },
+    "fc5da10ea56d": {
+      "path": "app-icons/fc5da10ea56d.png",
+      "source": "https://inkscape.org/en/",
+      "iconUrl": "https://media.inkscape.org/media/news/uploads/Titans_of_Growth_CC-By-SA_Rafael_Cundari_Roland_Taylor-Inkscape_1.5_Alpha_S_Q8Ip5tj.png",
+      "method": "website-site-image",
+      "pageTitle": "Inkscape - Draw Freely. | Inkscape",
+      "sha256": "da5adc0932fb70b04b07657267b2508074dc66b7b7833b7411c191eb3d752ab3"
+    },
+    "03362c5f37bb": {
+      "path": "app-icons/03362c5f37bb.png",
+      "source": "https://tenonedesign.com/inklet.php",
+      "iconUrl": "https://tenonedesign.com/assets/products/t1-inkl-200/inklet.png",
+      "method": "website-site-image",
+      "pageTitle": "Inklet - trackpad creativity anywhere",
+      "sha256": "cf6f266a5c046af1e0d4270d9ea8b9d65d8796cd0c4a615c808afc32cc91f271"
+    },
+    "21b175eda4e2": {
+      "path": "app-icons/21b175eda4e2.png",
+      "source": "https://www.sqlprostudio.com/",
+      "iconUrl": "https://d2l12rras3pyz.cloudfront.net/hero@2x.png",
+      "method": "website-site-image",
+      "pageTitle": "SQLPro Studio — Database Manager for macOS, iOS, Android & Windows",
+      "sha256": "f8c4d237abba5d296f5884a64592fe5fae995812b74dd643d88d920463056f21"
+    },
+    "315783c44def": {
+      "path": "app-icons/315783c44def.png",
+      "source": "https://www.navicat.com/en/products/navicat-data-modeler",
+      "iconUrl": "https://www.navicat.com/images/product_screenshot/Screenshot_Navicat_Data_Modeler_4_Windows_Compare_Model.png",
+      "method": "website-site-image",
+      "pageTitle": "Navicat Data Modeler | Supreme Database Modeling and Design Tool",
+      "sha256": "07e4019eccac83cfb6f979085f7d9926fdb25b5e25ec6d7e6b21ee452944eb96"
+    },
+    "d11491074f0a": {
+      "path": "app-icons/d11491074f0a.webp",
+      "source": "https://www.sketchbook.com/?locale=en-US",
+      "iconUrl": "https://images.squarespace-cdn.com/content/v1/5fb0aea913eba3050d739796/1605414815712-1NCQFW8FON7JSSG9AWFE/sb_icon.c56b2ca.png?format=1500w",
+      "method": "website-site-image",
+      "pageTitle": "Sketchbook - For everyone who loves to draw",
+      "sha256": "fabe64c81cf522ed1d74f417175ed6183ed92e503554f0eb45e556cc7ae85029"
+    },
+    "deb3b5c7554e": {
+      "path": "app-icons/deb3b5c7554e.png",
+      "source": "https://tethershot.apoorvdarshan.com",
+      "iconUrl": "https://tethershot.apoorvdarshan.com/assets/app-window.png",
+      "method": "website-site-image",
+      "pageTitle": "TetherShot — iPhone screenshots, delivered to your Mac",
+      "sha256": "0d8f07b903a07f8b871242c61b7d6ae90c7945ab5d553fd599ff56e2bf795637"
+    },
+    "589e0c869d0a": {
+      "path": "app-icons/589e0c869d0a.jpg",
+      "source": "https://directory.apache.org/studio/",
+      "iconUrl": "https://directory.apache.org/studio/static/images/screen_ldap_browser.jpg",
+      "method": "website-site-image",
+      "pageTitle": "Welcome to Apache Directory Studio — Apache Directory",
+      "sha256": "96575bd147b318264ff8d1876e300d1f85d247f70d2d545c280ff367101efc8c"
+    },
+    "bd65b700b097": {
+      "path": "app-icons/bd65b700b097.png",
+      "source": "https://www.flinto.com/",
+      "iconUrl": "https://www.flinto.com/assets/twitter_summary_card-0b9bc42dda7f15dbe1e73fdcc22ca253c7f34a21ba60e992d76164a9c592378a.png",
+      "method": "website-site-image",
+      "pageTitle": "Flinto – The App Design App",
+      "sha256": "61eb2e7e742bc1c08f9686af29d511f6ef25025530e8aece2fa2bcccc4740dbc"
+    },
+    "2e602157ca7e": {
+      "path": "app-icons/2e602157ca7e.png",
+      "source": "https://origami.design/",
+      "iconUrl": "https://origami.design/public/images/homepage/figma.png",
+      "method": "website-site-image",
+      "pageTitle": "Origami Studio — Origami Studio 3",
+      "sha256": "ab8f8020f848b9b21f06ac760ece09e7e90a182186df0e3c5bee76a1d2910ec2"
+    },
+    "f287e12f6c80": {
+      "path": "app-icons/f287e12f6c80.png",
+      "source": "https://capcap.skyrin.fun",
+      "iconUrl": "https://capcap.skyrin.fun/assets/editor.png",
+      "method": "website-site-image",
+      "pageTitle": "capcap - 免费开源 macOS 截图、标注、长截图工具",
+      "sha256": "163361dbf186da56eaea62c3f9a3e40fa7362a8069e53abeaa111977979bd1c6"
+    },
+    "e0aa5f3a1b73": {
+      "path": "app-icons/e0aa5f3a1b73.jpg",
+      "source": "https://marvelapp.com/",
+      "iconUrl": "https://marvelapp.com/static/00-hero-new@2x-f6a65160e5b1177c269e9e1b7e0cf7d2-64b37.jpg",
+      "method": "website-site-image",
+      "pageTitle": "Marvel - The design platform for digital products. Get started for free.",
+      "sha256": "8bdac2c2706491730ef9d60a835569450675bf157c2f3b479a232c8141b4f3dd"
+    },
+    "4208751c1dd0": {
+      "path": "app-icons/4208751c1dd0.png",
+      "source": "https://www.snipaste.com",
+      "iconUrl": "https://i.v2ex.co/54QM64O3.png",
+      "method": "website-site-image",
+      "pageTitle": "Snipaste",
+      "sha256": "51ddd7c814ff9cdf270c3ffede97126d9d8c166b974e93b4ef5f3197934eda4a"
+    },
+    "eaf4fc35ed69": {
+      "path": "app-icons/eaf4fc35ed69.webp",
+      "source": "https://www.jpegmini.com/",
+      "iconUrl": "https://framerusercontent.com/images/2ULHKt3EpVNMwFupk8yGFOQEl2c.png",
+      "method": "website-site-image",
+      "pageTitle": "JPEGmini 5 Pro | JPEG Compressor for Mac & Windows",
+      "sha256": "858ab0e9804b05a2bd70fb07562d8fd9ba141d104e3f0963ab734e63b33a132a"
+    },
+    "d006eca4881d": {
+      "path": "app-icons/d006eca4881d.png",
+      "source": "https://aspect.bildhuus.com",
+      "iconUrl": "https://aspect.bildhuus.com/img/home/organization_example.png",
+      "method": "website-site-image",
+      "pageTitle": "Bildhuus Aspect",
+      "sha256": "625bdc5e120d4b9ef20b106d529b7dd20fa5d4768d94209d8f3a64e4e9fe5982"
+    },
+    "cec9b8018d55": {
+      "path": "app-icons/cec9b8018d55.png",
+      "source": "https://tropy.org/",
+      "iconUrl": "https://tropy.org/assets/images/twitter-icon-1.1.png",
+      "method": "website-site-image",
+      "pageTitle": "Explore your research photos | Tropy",
+      "sha256": "c77d0fde57359fff421021aed11ab94a051b246a5a92fd925d964199337d35ed"
+    },
+    "a30332ce5316": {
+      "path": "app-icons/a30332ce5316.png",
+      "source": "https://luoyuctl.github.io/agenttrace/",
+      "iconUrl": "https://luoyuctl.github.io/agenttrace/assets/logo-icon.png",
+      "method": "website-site-image",
+      "pageTitle": "agenttrace - local AI coding agent observability",
+      "sha256": "603a0b730bc7ca4764eb95ecf8831ae00a56db62601ae218dc2930fc1c5a5cef"
+    },
+    "83552e82af5b": {
+      "path": "app-icons/83552e82af5b.png",
+      "source": "https://couleursapp.com",
+      "iconUrl": "https://couleursapp.com/icon.png",
+      "method": "website-site-image",
+      "pageTitle": "Couleurs",
+      "sha256": "0af3c2f9dc793eeb59ab3ab433a44a7aea7988ed30f04de3d827a64456275756"
+    },
+    "d252899892e3": {
+      "path": "app-icons/d252899892e3.png",
+      "source": "https://pngmini.com/",
+      "iconUrl": "https://pngmini.com/split.png",
+      "method": "website-site-image",
+      "pageTitle": "ImageAlpha — image minifier (like JPEG with transparency!)",
+      "sha256": "4f9e677c0aebf3c9aa2a30de9c013d8817e655c81830595fd55cb908520c8762"
+    },
+    "c545a6747d94": {
+      "path": "app-icons/c545a6747d94.png",
+      "source": "https://www.mockplus.com",
+      "iconUrl": "https://www.mockplus.com/enUS/images/home/pic15.png",
+      "method": "website-site-image",
+      "pageTitle": "Mockplus - Design, Prototype & Collaborate Better and Faster",
+      "sha256": "116a8e214fd9fef0486b5134b60c889c3fc9941f837b6442310c1ffa58702fef"
+    },
+    "0a8e2283e583": {
+      "path": "app-icons/0a8e2283e583.png",
+      "source": "https://imageoptim.com/mac",
+      "iconUrl": "https://imageoptim.com/ImageOptimIcon.png",
+      "method": "website-site-image",
+      "pageTitle": "ImageOptim — better Save for Web",
+      "sha256": "a50c93c1eccabefbaed493b710a82f2b0e6af39db4e8e5e05363a941b9edddae"
+    },
+    "6a6355cfd793": {
+      "path": "app-icons/6a6355cfd793.png",
+      "source": "https://recurse.chat",
+      "iconUrl": "https://recurse.chat/assets/inkstone-icon.png",
+      "method": "website-site-image",
+      "pageTitle": "RecurseChat",
+      "sha256": "6d645a744709fc920536edd40b2a96b47bf0a8197cf1d71f35729f1ec0736be7"
+    },
+    "229264f06f66": {
+      "path": "app-icons/229264f06f66.png",
+      "source": "https://beagle.im/",
+      "iconUrl": "https://beagle.im/img/beagle-logo.png",
+      "method": "website-site-image",
+      "pageTitle": "Beagle IM",
+      "sha256": "bf99d52e00283df7c564aab8909f8c440bedc06b7d2472c3c3de6816801887e2"
+    },
+    "91abbd8569f9": {
+      "path": "app-icons/91abbd8569f9.png",
+      "source": "https://turaai.net/",
+      "iconUrl": "https://turaai.net/og/home.png",
+      "method": "website-site-image",
+      "pageTitle": "Tura — Cut LLM Costs by 80%",
+      "sha256": "5b4eca0d6d6c9675f59684f97e263ac8c45f8c73403c2ba2bb9538a966711fdf"
+    },
+    "0a591dbc0c22": {
+      "path": "app-icons/0a591dbc0c22.jpg",
+      "source": "https://gitter.im",
+      "iconUrl": "https://gitter.im/images/testimonials/testimonial-chrisvnicholson.jpg",
+      "method": "website-site-image",
+      "pageTitle": "Gitter — Where developers come to talk.",
+      "sha256": "465b96f81d5a0349ab30a71320256dc55992922056c0e8a64e4ba92c6ca95c2e"
+    },
+    "06045ac2ec41": {
+      "path": "app-icons/06045ac2ec41.png",
+      "source": "https://epaxpax.github.io/transmission-remote-gui/",
+      "iconUrl": "https://epaxpax.github.io/transmission-remote-gui/peers.png",
+      "method": "website-site-image",
+      "pageTitle": "Transmission Remote GUI — native macOS torrent client (transgui alternative)",
+      "sha256": "4ada9eb84ad9f9b0d3c44911e562bd5ea1fe2a89d751a8033942b499f990ee66"
+    },
+    "d95c52a77758": {
+      "path": "app-icons/d95c52a77758.png",
+      "source": "https://freron.com/",
+      "iconUrl": "https://freron.com/images/MailMate_128.png",
+      "method": "website-site-image",
+      "pageTitle": "MailMate",
+      "sha256": "f7c0025c0a70ac813564fee7a958796d09864212ce6f5f807e7b3aa857a28107"
+    },
+    "4061b33b72c7": {
+      "path": "app-icons/4061b33b72c7.png",
+      "source": "https://cyberduck.io",
+      "iconUrl": "https://cdn.cyberduck.io/img/cyberduck-icon-384.png",
+      "method": "website-site-image",
+      "pageTitle": "Cyberduck | Libre server and cloud storage browser for Mac and\n            Windows with support for FTP, SFTP, WebDAV, Amazon S3, OpenStack Swift, Backblaze B2, Microsoft Azure &\n            OneDrive, Google Drive and DropboxCyberduck | Libre server and cloud storage browser for Mac and\n            Windows with support for FTP, SFTP, WebDAV, Amazon S3, OpenStack Swift, Backblaze B2, Microsoft Azure &\n            OneDrive, Google Drive and Dropbox",
+      "sha256": "1a2d5ac938eb328c3c94e15b727bd17a2c8e0ea37e8dddd58c67980c7d1673db"
+    },
+    "2cfa4dfb6d9f": {
+      "path": "app-icons/2cfa4dfb6d9f.png",
+      "source": "https://www.bemyears.cn/",
+      "iconUrl": "https://www.bemyears.cn/BeMyEars.png",
+      "method": "website-site-image",
+      "pageTitle": "BeMyEars",
+      "sha256": "e4a04c65b1594af8277ac1bed9fdb085a52d42537e3b53b85f118c1e8003153e"
+    },
+    "5c4758e370eb": {
+      "path": "app-icons/5c4758e370eb.webp",
+      "source": "https://www.alsoft.com/DiskWarrior/",
+      "iconUrl": "https://images.squarespace-cdn.com/content/v1/5ad6666345776e48c58629d5/1566320282092-053QBTBDTJ7M31HVBN50/DiskWarrior+app+icon_128x128.png?format=2500w",
+      "method": "website-site-image",
+      "pageTitle": "ALSOFT - Makers of DiskWarrior.",
+      "sha256": "09472edd971f2a276b51902ce8f1425252b11272cb48903a49d1a487fef3bc07"
+    },
+    "9677e0bb3acb": {
+      "path": "app-icons/9677e0bb3acb.png",
+      "source": "https://slack.com/downloads/mac",
+      "iconUrl": "https://a.slack-edge.com/ec3a92a/marketing/img/downloads/refreshed/slack-ia4-mobile-ios-and-android.IN.png",
+      "method": "website-site-image",
+      "pageTitle": "Download Slack desktop and mobile app for Mac\n | SlackClose navigationClose navigation",
+      "sha256": "fe166e0635cdee50f928d9d4876640324fcdfaa2bb39f5ab742726d9f4b502e5"
+    },
+    "1fe7744aa07a": {
+      "path": "app-icons/1fe7744aa07a.png",
+      "source": "https://fivedetails.com/flow/",
+      "iconUrl": "https://fivedetails.com/img/designaward.png",
+      "method": "website-site-image",
+      "pageTitle": "Flow — The Mac's Best FTP + SFTP Client",
+      "sha256": "a4e60fd11382b2319e8c7cfa808c62dd2177e453e0526ce53f165a00882052ac"
+    },
+    "a628f70469f7": {
+      "path": "app-icons/a628f70469f7.webp",
+      "source": "https://macroplant.com/adapter",
+      "iconUrl": "https://assets.macroplant.com/assets/home/redesign/adapter-6c4e9f31ec0d36b305470cd88bf0479a47adbf1e94120f34804c55478834eb55.webp",
+      "method": "website-site-image",
+      "pageTitle": "Free Video, Audio & Image Converter for Mac and Windows · Adapter",
+      "sha256": "2b95b3e440b828a85a30a12729450d69b59cabd00390e0d72e43cd6186ab65b6"
+    },
+    "b9cdeea01ff1": {
+      "path": "app-icons/b9cdeea01ff1.png",
+      "source": "https://gpodder.github.io/",
+      "iconUrl": "https://gpodder.github.io/gpodder.png",
+      "method": "website-site-image",
+      "pageTitle": "gPodder:\n      Media aggregator and podcast client",
+      "sha256": "6dc04306a77c1687f40aefb19b724e9e9639ad11f437f48111f29bbdea7e580a"
+    },
+    "1ec6fbee4f8d": {
+      "path": "app-icons/1ec6fbee4f8d.png",
+      "source": "https://lurar.app/",
+      "iconUrl": "https://lurar.app/screenshots/menu-bar.png",
+      "method": "website-site-image",
+      "pageTitle": "Lurar — system-wide audio EQ for macOS",
+      "sha256": "b5c373c4dceeb4564244e2d0888138e8cb5b202d65a08a1431abfc7dbe54f0c3"
+    },
+    "f1e537ae5f69": {
+      "path": "app-icons/f1e537ae5f69.png",
+      "source": "https://mooziac.pages.dev",
+      "iconUrl": "https://mooziac.pages.dev/assets/MOOZIAC.png",
+      "method": "website-site-image",
+      "pageTitle": "YouTube Music for Mac — Mooziac Native Desktop Player",
+      "sha256": "69d405f8e29c7eacbc83d98b4cbc1a5ffb38c30f6dae9e8923117c3221362fd9"
+    },
+    "a0abee4bcbd3": {
+      "path": "app-icons/a0abee4bcbd3.png",
+      "source": "https://natrongithub.github.io/",
+      "iconUrl": "https://natrongithub.github.io/img/natron-screenshot.png",
+      "method": "website-site-image",
+      "pageTitle": "Natron",
+      "sha256": "e0a20069e46b7b266bf6c565dc7edee8bb6bd587936d81d53ddb21dc6b15dd32"
+    },
+    "bd8ba3b71f95": {
+      "path": "app-icons/bd8ba3b71f95.png",
+      "source": "https://www.stremio.com/",
+      "iconUrl": "https://www.stremio.com/assets/desktop-app-mockup-BxefV8jA.png",
+      "method": "website-site-image",
+      "pageTitle": "Stremio - Freedom to Stream",
+      "sha256": "0a06ffa099309a0deb6b4b67b2d9709c986ce601d12278eed4f89a17d8622d9e"
+    },
+    "d20652a466c0": {
+      "path": "app-icons/d20652a466c0.png",
+      "source": "https://billthefarmer.github.io/ctuner/",
+      "iconUrl": "https://billthefarmer.github.io/ctuner/images/Tuner-preferences.png",
+      "method": "website-site-image",
+      "pageTitle": "Tuner",
+      "sha256": "653432034ff2b52359dbeb4a94a334d20754616500b7c87c8ce9bb5dcd638bfb"
+    },
+    "fa28904a7389": {
+      "path": "app-icons/fa28904a7389.png",
+      "source": "https://denzam.github.io/SystemEQ-for-Mac/",
+      "iconUrl": "https://denzam.github.io/SystemEQ-for-Mac/screenshots/02-calibration-mode.png",
+      "method": "website-site-image",
+      "pageTitle": "SystemEQ for Mac — System-wide Parametric Equalizer",
+      "sha256": "18aae29b4f04f69983463668c634bd529eb6fe9601930ede83cd1eaca25fdcd2"
+    },
+    "2f2a83136872": {
+      "path": "app-icons/2f2a83136872.png",
+      "source": "https://www.teambition.com",
+      "iconUrl": "https://g.alicdn.com/teambition-site/site/gatsby/static/image8-af6ad06aef6c59e0e497d11d7b353df0.png",
+      "method": "website-site-image",
+      "pageTitle": "钉钉 Teambition · 阿里巴巴旗下团队协作工具",
+      "sha256": "67cfcd8f996f09e8b0013bfaaa524249f58bcabd5b21499d69ad1f5ffeb44ade"
+    },
+    "3223add39cd9": {
+      "path": "app-icons/3223add39cd9.png",
+      "source": "https://jdownloader.org/",
+      "iconUrl": "https://jdownloader.org/_media/knowledge/wiki/jdownloader.png?w=150",
+      "method": "website-site-image",
+      "pageTitle": "JDownloader.org - Official Homepage",
+      "sha256": "27f77c557b0293f8fa298b4aa469734d5bc5b8784dd0ac3b5c3c3a5d26f277e7"
+    },
+    "2d485640115f": {
+      "path": "app-icons/2d485640115f.png",
+      "source": "https://mega.nz",
+      "iconUrl": "https://cms2.mega.nz/b41537c0eae056cfe5ab05902fca322b.png",
+      "method": "website-site-image",
+      "pageTitle": "MEGA",
+      "sha256": "ce7368c5e70b308bdad11579a93137f9e1a9c79f01c3fece7776c956598af5b5"
+    },
+    "14183517e2f7": {
+      "path": "app-icons/14183517e2f7.png",
+      "source": "https://yovoice.leemysw.com",
+      "iconUrl": "https://yovoice.leemysw.com/assets/qrcode_of_gzh.png",
+      "method": "website-site-image",
+      "pageTitle": "yovoice — 开源本地 AI 语音工作台与音乐生成 | 离线配音、声音克隆与多轨编曲",
+      "sha256": "f4e4f21c6cd228ec7da2186a732b1cf6e38f5531eb564903b5f5354e045e49f2"
+    },
+    "491c573d4152": {
+      "path": "app-icons/491c573d4152.png",
+      "source": "https://you-get.org/",
+      "iconUrl": "https://you-get.org/images/background.png",
+      "method": "website-site-image",
+      "pageTitle": "You-Get",
+      "sha256": "e8788e35fedf8562f61bc9f716267ac1adda0875deaf9ded4817bcf259b7ebcf"
+    },
+    "1d4756bfb55e": {
+      "path": "app-icons/1d4756bfb55e.png",
+      "source": "https://www.seafile.com/",
+      "iconUrl": "https://www.seafile.com/media/img/home-new/seafile-features-01.png",
+      "method": "website-site-image",
+      "pageTitle": "Seafile - Open Source File Sync and Share Software",
+      "sha256": "7e0d8157ef250900954bea4bebb806071491630a7d7e66f08b728a851028c111"
+    },
+    "0fdf863ee86b": {
+      "path": "app-icons/0fdf863ee86b.png",
+      "source": "https://www.mothersruin.com/software/SuspiciousPackage/",
+      "iconUrl": "https://www.mothersruin.com/software/SuspiciousPackage/images/feature-files.png",
+      "method": "website-site-image",
+      "pageTitle": "Mothers Ruin Software | Suspicious Package",
+      "sha256": "fd93fc9daa1114721a7865bf1d0cb5f29cc529391be6a84748f28c04c682cce4"
+    },
+    "79e949698e5a": {
+      "path": "app-icons/79e949698e5a.png",
+      "source": "https://hluk.github.io/CopyQ",
+      "iconUrl": "https://hluk.github.io/CopyQ/images/screenshot-action.png",
+      "method": "website-site-image",
+      "pageTitle": "CopyQ",
+      "sha256": "127ed2542046df8b503d0d86b79b35069a5b0e2ef0a33ab70df8e9972cc466c4"
+    },
+    "e14f98ac689f": {
+      "path": "app-icons/e14f98ac689f.png",
+      "source": "https://clipy-app.com/",
+      "iconUrl": "https://clipy-app.com/img/1-ItrYqaaL.png",
+      "method": "website-site-image",
+      "pageTitle": "Clipy - Clipboard Manager for macOS",
+      "sha256": "ae76e8af268b6b9991ac8b7ad18d416e9b37f164d40bbc1326f197920743cd0f"
+    },
+    "49564317ab4f": {
+      "path": "app-icons/49564317ab4f.webp",
+      "source": "https://candela.fyi",
+      "iconUrl": "https://candela.fyi/assets/setup-flow-poster-wWl5Awee.webp",
+      "method": "website-site-image",
+      "pageTitle": "Candela: Display Health and OLED Protection for Mac",
+      "sha256": "a2a1ed5df26e2583c946c7eb3ff6e71a12c870ef330f92b20f81553f726762a0"
+    },
+    "850df4d00cf3": {
+      "path": "app-icons/850df4d00cf3.webp",
+      "source": "https://getlater.app/",
+      "iconUrl": "https://getlater.app/assets/calendar.webp",
+      "method": "website-site-image",
+      "pageTitle": "Later - Save your Mac apps for later",
+      "sha256": "b99d6d19d5b88c0ff10d6a0f6a9f7d70acc8aa08ba630a590cdde8a2084be4c2"
+    },
+    "5fe8a63b18ba": {
+      "path": "app-icons/5fe8a63b18ba.webp",
+      "source": "https://www.minisim.app/",
+      "iconUrl": "https://www.minisim.app/_next/image?url=%2Fapp_screenshot.png&w=384&q=75",
+      "method": "website-site-image",
+      "pageTitle": "MiniSim",
+      "sha256": "8b741c32fd7d6f75974b711c67799de14d56fd85cc01de190338d57e6a6f3d9f"
+    },
+    "7658d4f68ebc": {
+      "path": "app-icons/7658d4f68ebc.webp",
+      "source": "https://cookiebridge.apoorvdarshan.com",
+      "iconUrl": "https://cookiebridge.apoorvdarshan.com/assets/app-screenshot.webp",
+      "method": "website-site-image",
+      "pageTitle": "Browser Cookie Bridge — Local session transfer for macOS",
+      "sha256": "1a916b1997e781de27935e7f4e3741177906902f0c529f11cf0126e1809a712f"
+    },
+    "5a07478a7957": {
+      "path": "app-icons/5a07478a7957.png",
+      "source": "https://freemacsoft.net/appcleaner/",
+      "iconUrl": "https://freemacsoft.net/img/appcleaner.png",
+      "method": "website-site-image",
+      "pageTitle": "AppCleaner",
+      "sha256": "cf738be5535cef5dc1dfa56e8800ef8fcba61df29e9e00e4dd3d0ff7e71f5de9"
+    },
+    "f51f9a710d94": {
+      "path": "app-icons/f51f9a710d94.png",
+      "source": "https://roketrp.github.io/QuotaBar/",
+      "iconUrl": "https://roketrp.github.io/QuotaBar/assets/quotabar-icon.png",
+      "method": "website-site-image",
+      "pageTitle": "QuotaBar - 免费开源的 Codex 用量监控与 macOS 菜单栏工具",
+      "sha256": "2cc12a6be544f23f9192ac4421ee9f6815b2a5759df5db73356c59736d635ae9"
+    },
+    "64e0f11a71bf": {
+      "path": "app-icons/64e0f11a71bf.png",
+      "source": "https://matthewpalmer.net/vanilla/",
+      "iconUrl": "https://matthewpalmer.net/vanilla/fastfolderfinder-icon.png",
+      "method": "website-site-image",
+      "pageTitle": "Vanilla - hide Mac menu bar icons for free",
+      "sha256": "ba687f1f798ef981ee1ebce4ac6faeba4c566e902780fe52c07ed201b7ca80d5"
+    },
+    "9f62d9e6b555": {
+      "path": "app-icons/9f62d9e6b555.webp",
+      "source": "https://www.assemblyai.com/blurt",
+      "iconUrl": "https://www.assemblyai.com/_astro/hero-main.ge8WzAhx.webp",
+      "method": "website-site-image",
+      "pageTitle": "Blurt by AssemblyAI: open source dictation to fork",
+      "sha256": "e00835642ed2fd75aa8d69bbb9c0105b229bf913b6a5de213696e10002dbe598"
+    },
+    "d6ca74436c1f": {
+      "path": "app-icons/d6ca74436c1f.webp",
+      "source": "https://calmmouse.malikzhang.com/",
+      "iconUrl": "https://calmmouse.malikzhang.com/devices/controller.webp",
+      "method": "website-site-image",
+      "pageTitle": "CalmMouse — Magic Mouse fixes for macOS",
+      "sha256": "b7f16ac620b1a69f1b1fe3413c6b825dc72f6ca5a5195a69d041e38dca5215c1"
+    },
+    "c6f7a4cf51de": {
+      "path": "app-icons/c6f7a4cf51de.png",
+      "source": "https://radiosilenceapp.com",
+      "iconUrl": "https://radiosilenceapp.com/img/radiosilence/firewall-monterey-2x.png",
+      "method": "website-site-image",
+      "pageTitle": "Radio Silence | Network monitor and firewall for Mac",
+      "sha256": "3d287db0f21a1f5a1747e6678b0491c316595ea617c99cedec4ae1649269340b"
+    },
+    "4ad3ec007446": {
+      "path": "app-icons/4ad3ec007446.png",
+      "source": "https://getjuicy.app",
+      "iconUrl": "https://getjuicy.app/_nuxt/juicy-app-icon.DLv9yFs3.png",
+      "method": "website-site-image",
+      "pageTitle": "Juicy - Custom Mac Battery Alerts & Health Monitoring",
+      "sha256": "07cdd4239b4decad6900948afacd097a6b1315b0b474479854d6beef988f7fd7"
+    },
+    "122342c7b583": {
+      "path": "app-icons/122342c7b583.png",
+      "source": "https://espanso.org",
+      "iconUrl": "https://espanso.org/img/federico.png",
+      "method": "website-site-image",
+      "pageTitle": "Espanso - A Privacy-first, Cross-platform Text Expander",
+      "sha256": "2a3eb0f5e9db047868ea007703967d8132f87225d0797752d455d9f6a6ceda5b"
+    },
+    "c1f35942c116": {
+      "path": "app-icons/c1f35942c116.png",
+      "source": "https://www.plentycom.jp/en/cursorsense/index.html",
+      "iconUrl": "https://www.plentycom.jp/en/images/product/cursorsense/win_main_small.png",
+      "method": "website-site-image",
+      "pageTitle": "CursorSense",
+      "sha256": "0627a656173ac98d4dc9cc81912e11ef7855903a5625c435455a3004c074a8a0"
+    },
+    "60925ebd5bd7": {
+      "path": "app-icons/60925ebd5bd7.jpg",
+      "source": "https://freeter.io/",
+      "iconUrl": "https://freeter.io/img/-B8tx9sdE4-246.jpeg",
+      "method": "website-site-image",
+      "pageTitle": "The Organizer for Those Who Do — Freeter",
+      "sha256": "5e6713819af64563f97841b232b3e24e5964690c7925dcafc566597339c2cef6"
+    },
+    "3ac727ef0796": {
+      "path": "app-icons/3ac727ef0796.png",
+      "source": "https://zhengying.github.io/hungrymark",
+      "iconUrl": "https://zhengying.github.io/hungrymark/256.png",
+      "method": "website-site-image",
+      "pageTitle": "Hungrymark | hungrymark",
+      "sha256": "25b3945090343caa05eaaa465996f686eadc29d8a5ed4d858c6b6d505033a190"
+    },
+    "9ae0a274afdc": {
+      "path": "app-icons/9ae0a274afdc.png",
+      "source": "https://www.hammerspoon.org/",
+      "iconUrl": "https://www.hammerspoon.org/images/hammerspoon.png",
+      "method": "website-site-image",
+      "pageTitle": "Hammerspoon",
+      "sha256": "a032fe33615afb5373dacfa0abea6724a2ff024c6b104a6a1d8fd24614baa45a"
+    },
+    "0e102817d23f": {
+      "path": "app-icons/0e102817d23f.png",
+      "source": "https://bahoom.com/hyperdock/",
+      "iconUrl": "https://bahoom.com/media/ical_147.png?1367476456",
+      "method": "website-site-image",
+      "pageTitle": "HyperDock",
+      "sha256": "4cb98dc1895d57a53c7ecf0e112fce1511d51470bae23fcc690c890be15bcdc4"
+    },
+    "3c9e16ec019c": {
+      "path": "app-icons/3c9e16ec019c.png",
+      "source": "https://mindmac.app/",
+      "iconUrl": "https://mindmac.app/img/image-top-450.png",
+      "method": "website-site-image",
+      "pageTitle": "MindMac — Elegant and Fullfil ChatGPT Client for macOS",
+      "sha256": "a1e101bfe32577827ec6aae0f331398d6663120887c10cd21dff0f344c10afd7"
+    },
+    "da98cfee2d05": {
+      "path": "app-icons/da98cfee2d05.png",
+      "source": "https://filearchitect.com",
+      "iconUrl": "https://filearchitect.com/images/hero/floating/img_floating_docx.png",
+      "method": "website-site-image",
+      "pageTitle": "File Architect - Create File and Folder Structures From Plain Text",
+      "sha256": "ad944ba50de907994c8bda4d866341c9efcbb2391dc387d3ffebd446e64df75d"
+    },
+    "e0fd8f3dddb7": {
+      "path": "app-icons/e0fd8f3dddb7.png",
+      "source": "https://www.lazy-app.com/",
+      "iconUrl": "https://www.lazy-app.com/assets/images/lazy-ifttt-zapier.png",
+      "method": "website-site-image",
+      "pageTitle": "LazyLazy | Lazy App",
+      "sha256": "f006a63b24743f99b1a0a1443281ece67b74663ef2497d2c878a10ef74b4f0e2"
+    },
+    "df81c5182918": {
+      "path": "app-icons/df81c5182918.png",
+      "source": "https://xscopeapp.com/",
+      "iconUrl": "https://xscopeapp.com/images/xscope/promo.png",
+      "method": "website-site-image",
+      "pageTitle": "xScope • Measure. Inspect. Test.",
+      "sha256": "21110166dec88bef3c19d5b3b9036041442c4627688767de4f233a040eb6c148"
+    },
+    "0c3515d11cd9": {
+      "path": "app-icons/0c3515d11cd9.png",
+      "source": "https://manytricks.com/moom/",
+      "iconUrl": "https://manytricks.com/moom/images/v4/anywindows_new.png",
+      "method": "website-site-image",
+      "pageTitle": "Moom · Many Tricks",
+      "sha256": "1c0873d6a891084bcd213947387b5f2d60223541c4ed16e368e622b2bfc6315c"
+    },
+    "5e2e044652f9": {
+      "path": "app-icons/5e2e044652f9.png",
+      "source": "https://synappser.github.io/apps/finderfix/",
+      "iconUrl": "https://synappser.github.io/images/apps/finderfix.png",
+      "method": "website-site-image",
+      "pageTitle": "FinderFix",
+      "sha256": "21dcbc807cb39efb8856aa0ceb8ddb074a9c162b2e65f8e6272c91b852069f3b"
+    },
+    "8150605be012": {
+      "path": "app-icons/8150605be012.webp",
+      "source": "https://www.fileminutes.com/",
+      "iconUrl": "https://www.fileminutes.com/_astro/app-icon.C6yx6PF3_Z15JUni.webp",
+      "method": "website-site-image",
+      "pageTitle": "FileMinutes — Everyday File Search for Mac",
+      "sha256": "22bd3f1f3c8338025b314437b807c7b4bd90b044a45fd1b28b6ca93931d0e6e8"
+    },
+    "9203fb55e55e": {
+      "path": "app-icons/9203fb55e55e.png",
+      "source": "https://cavoco.github.io/Preview3MF/",
+      "iconUrl": "https://cavoco.github.io/Preview3MF/preview.png",
+      "method": "website-site-image",
+      "pageTitle": "Preview3MF — 3MF Quick Look & Finder Thumbnails on macOS",
+      "sha256": "06d5b183ddeb5d6d0a40287e11cc01b98f2c5a434730e75e61634d249ec5de8f"
+    },
+    "efc16b7d4d92": {
+      "path": "app-icons/efc16b7d4d92.png",
+      "source": "https://www.trankynam.com/xtrafinder/",
+      "iconUrl": "https://www.trankynam.com/xtrafinder/screenshots/XtraFinderDualPanel.png",
+      "method": "website-site-image",
+      "pageTitle": "XtraFinder add Tabs, Dual Panel, and numerous features to Mac's native Finder",
+      "sha256": "7b26e6069e9f771a92da0c9a0281135c2217746e94e57f67c66174ecae80e8e3"
+    },
+    "ecced2123ae6": {
+      "path": "app-icons/ecced2123ae6.png",
+      "source": "https://fman.io",
+      "iconUrl": "https://fman.io/static/public/img/icon-1024.png",
+      "method": "website-site-image",
+      "pageTitle": "Dual-pane file manager for Mac, Windows and Linux - fman",
+      "sha256": "cfa770860e72afa90991892a298c7df666b5ae5c1bf0cc4f84800838ea0fcbbe"
+    },
+    "319b92548cbc": {
+      "path": "app-icons/319b92548cbc.png",
+      "source": "https://www.stclairsoft.com/DefaultFolderX/index.html",
+      "iconUrl": "https://www.stclairsoft.com/DefaultFolderX/images/dfx_menu_circle.png",
+      "method": "website-site-image",
+      "pageTitle": "Default Folder X",
+      "sha256": "2dce1c26f3ae7702182ee4ddee642f2f93e46059f286ec21cc5d9a41a2971521"
+    },
+    "98b41ec94447": {
+      "path": "app-icons/98b41ec94447.png",
+      "source": "https://www.coconut-flavour.com/coconutbattery/",
+      "iconUrl": "https://www.coconut-flavour.com/coconutbattery/assets/img/Icon_512x512.png",
+      "method": "website-site-image",
+      "pageTitle": "coconutBattery 4 - by coconut-flavour.com",
+      "sha256": "812c0aa79fc821b43e983c7e37e26d3942d0cb8350357a86da13faaf76795fd6"
+    },
+    "82befcb4d4bc": {
+      "path": "app-icons/82befcb4d4bc.png",
+      "source": "https://mattiarossini.github.io/MinimalClock/",
+      "iconUrl": "https://mattiarossini.github.io/MinimalClock/pic/pic2.png",
+      "method": "website-site-image",
+      "pageTitle": "MinimalClock - Mattia Rossini",
+      "sha256": "87c95a5233b9050f5ef2f48798c4281315158e367c9962d8b907df57fc4541ee"
+    },
+    "59a66f1e3dee": {
+      "path": "app-icons/59a66f1e3dee.jpg",
+      "source": "https://justgetflux.com/",
+      "iconUrl": "https://images-na.ssl-images-amazon.com/images/I/41HCZ4IRHmL._SL250_.jpg",
+      "method": "website-site-image",
+      "pageTitle": "f.lux: software to make your life better",
+      "sha256": "8f9a9430d7f1e7c41e148a62fcdee4adab1a9df507ec402237f2a1b42c4632da"
+    },
+    "7e40ffc1c36b": {
+      "path": "app-icons/7e40ffc1c36b.jpg",
+      "source": "https://parsec.app",
+      "iconUrl": "https://parsec.app/_next/static/media/brian-walker.f36b8a22.jpg",
+      "method": "website-site-image",
+      "pageTitle": "Connect to Work or Games from Anywhere | ParsecFacebook Logo IconTwitter Logo IconYoutube Logo IconDiscord Icon",
+      "sha256": "08a97c48b1d4f93588a27f517ebc43ab4ff5f162cc514b4d205406c668a88e5a"
+    },
+    "c6072e8abfcc": {
+      "path": "app-icons/c6072e8abfcc.png",
+      "source": "https://plentycom.jp/en/steermouse/",
+      "iconUrl": "https://plentycom.jp/en/images/product/steermouse/win_chording_small.png",
+      "method": "website-site-image",
+      "pageTitle": "SteerMouse",
+      "sha256": "5c57f614ed32a94ec2a8da700e959a0f85989d0add15089c27ada5866a21e156"
+    },
+    "d2e4d1cc9eea": {
+      "path": "app-icons/d2e4d1cc9eea.png",
+      "source": "https://openemu.org/",
+      "iconUrl": "https://openemu.org/img/controls-nes.png",
+      "method": "website-site-image",
+      "pageTitle": "OpenEmu - Multiple Video Game System",
+      "sha256": "667472cfd0b373c2d9bd710484c4ad507e4ff80363e271614233baeb2e750d0c"
+    },
+    "fb13d814a14f": {
+      "path": "app-icons/fb13d814a14f.png",
+      "source": "https://www.macports.org/",
+      "iconUrl": "https://www.macports.org/img/gsoc.png",
+      "method": "website-site-image",
+      "pageTitle": "The MacPorts Project -- Home",
+      "sha256": "1646dd03d9a4fa6717729920c3fe31fff9fb0b60dddcc908e8a7e34cae16ef0a"
+    },
+    "ae111e013fef": {
+      "path": "app-icons/ae111e013fef.png",
+      "source": "https://www.pgcli.com",
+      "iconUrl": "https://www.pgcli.com/images/image01.png",
+      "method": "website-site-image",
+      "pageTitle": "pgcli",
+      "sha256": "417ddb4d3ccdbed72e7d0a037371dd3aee3181348eb6c18f9518058b67fe7317"
+    },
+    "da79aebc2945": {
+      "path": "app-icons/da79aebc2945.png",
+      "source": "https://corkmac.app",
+      "iconUrl": "https://corkmac.app/Assets/Images/Homepage.png",
+      "method": "website-site-image",
+      "pageTitle": "Cork: The Homebrew GUI for macOS free of AI",
+      "sha256": "214ffd853c8e1231c14c69bd5beb66e9cffe0e1b80b61db98352020aacff0a31"
+    },
+    "42f2b6146b2b": {
+      "path": "app-icons/42f2b6146b2b.png",
+      "source": "https://pixenapp.com/mac/",
+      "iconUrl": "https://pixenapp.com/static/mac-images/icon-2x.png",
+      "method": "website-site-image",
+      "pageTitle": "Pixen — pixel art editor for Mac",
+      "sha256": "bdf7e0fa51695e5c7041ca445c40c450c4dbb0e522bb670508e3ab48162a95ac"
+    },
+    "de7d27d7bf73": {
+      "path": "app-icons/de7d27d7bf73.png",
+      "source": "https://www.widelands.org",
+      "iconUrl": "https://www.widelands.org/static/img/socialmedia/discord.png",
+      "method": "website-site-image",
+      "pageTitle": "Widelands.org",
+      "sha256": "e5fb487863e8848a9c0786ccb68e95e4bf2f37fc449b72f8c9c05547d8e35f6b"
+    },
+    "44427cb75bf8": {
+      "path": "app-icons/44427cb75bf8.png",
+      "source": "https://packagecontrol.io/packages/Babel",
+      "iconUrl": "https://packagecontrol.io/readmes/img/10da070617517c0b46c956a6f1f56877ef78cccf.png",
+      "method": "website-site-image",
+      "pageTitle": "Babel - Packages - Package Control",
+      "sha256": "6a64e7f33f233df3190f9d05ccae42bac3feb2b4bcdad8b5b03dc115c9819b20"
+    },
+    "c46c5b3ca6e1": {
+      "path": "app-icons/c46c5b3ca6e1.png",
+      "source": "https://packagecontrol.io/packages/WakaTime",
+      "iconUrl": "https://packagecontrol.io/readmes/img/832c8c784c2e59804f75df0f904f9cbb3713c8c5.png",
+      "method": "website-site-image",
+      "pageTitle": "WakaTime - Packages - Package Control",
+      "sha256": "d8c10b420553f094c3f5c4ee5ad8eef48d3fdf699ca36d548be62be84d68e39c"
+    },
+    "afee6bfe8011": {
+      "path": "app-icons/afee6bfe8011.png",
+      "source": "http://lnav.org",
+      "iconUrl": "https://lnav.org/assets/images/lnav-front-page.png",
+      "method": "website-site-image",
+      "pageTitle": "The Logfile Navigator | The Logfile Navigator, lnav for short, is an advanced log file viewer for the small-scale.",
+      "sha256": "945267a3beea69d8bb39ed6bf66cd2ed935f93eb3cc5eed6ac01e370c0fb7255"
     }
   },
   "websiteScanned": [
@@ -10631,6 +11647,7 @@
     "4208751c1dd0",
     "4266d4905cd8",
     "42f2b6146b2b",
+    "435d6f857bc8",
     "43cfcb4be74e",
     "4435ca6fd716",
     "44427cb75bf8",

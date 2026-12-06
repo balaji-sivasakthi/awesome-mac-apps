@@ -63,6 +63,7 @@ class PageMetadata(HTMLParser):
         self.in_title = False
         self.links = []
         self.images = []
+        self.meta_images = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -88,6 +89,11 @@ class PageMetadata(HTMLParser):
         if tag == 'img' and attrs.get('src'):
             label = ' '.join(str(attrs.get(key) or '') for key in ('alt', 'class', 'id'))
             self.images.append((attrs.get('src'), attrs.get('srcset', ''), label))
+        if tag == 'meta':
+            key = (attrs.get('property') or attrs.get('name') or '').lower()
+            value = attrs.get('content')
+            if value and key in {'og:image', 'og:image:url', 'twitter:image', 'twitter:image:src'}:
+                self.meta_images.append((value, key))
 
     def handle_endtag(self, tag):
         if tag == 'title':
@@ -180,7 +186,7 @@ def page_icon_candidates(page_url, metadata, allow_favicons=False):
 
 
 def fetch_icon(url):
-    data, content_type, _ = polite_request(url, 'image/png, image/jpeg, image/webp, image/x-icon, image/vnd.microsoft.icon', timeout=15, limit=MAX_ICON_BYTES)
+    data, content_type, _ = polite_request(url, 'image/png, image/jpeg, image/webp, image/x-icon, image/vnd.microsoft.icon', timeout=4, limit=MAX_ICON_BYTES)
     if content_type == 'image/png' and data.startswith(b'\x89PNG\r\n\x1a\n'):
         return data, 'png'
     if content_type in {'image/jpeg', 'image/jpg'} and data.startswith(b'\xff\xd8\xff'):
@@ -210,15 +216,14 @@ def image_dimensions(data, extension):
     return None
 
 
-def large_logo_candidates(page_url, metadata, app_name):
-    """Prioritize explicitly named app icons and logos; never use generic favicons."""
+def large_logo_candidates(page_url, metadata, app_name, broad=False):
+    """Find named logos/icons first, then app-like images and social metadata."""
     app_key = title_key(app_name)
     candidates = []
     for src, srcset, label in metadata.images:
         label_key = title_key(label)
-        if not any(word in label_key for word in ('logo', 'icon', 'appicon', 'appicon')):
-            continue
-        if label_key and app_key not in label_key and not any(word in label_key for word in ('logo', 'icon', 'appicon')):
+        named_logo = any(word in label_key for word in ('logo', 'icon', 'appicon'))
+        if not named_logo and not broad:
             continue
         choices = [(src, 0)]
         for item in srcset.split(','):
@@ -229,10 +234,17 @@ def large_logo_candidates(page_url, metadata, app_name):
         for url, size in choices:
             absolute = urljoin(page_url, url)
             if urlsplit(absolute).scheme == 'https':
-                candidates.append((0 if app_key in label_key or 'appicon' in label_key else 1, -size, absolute, 'site-logo'))
+                named_app = app_key in label_key or app_key in title_key(urlsplit(absolute).path)
+                priority = 0 if named_app or 'appicon' in label_key else 1 if named_logo else 5
+                candidates.append((priority, -size, absolute, 'site-logo' if named_logo else 'site-image'))
+    if broad:
+        for index, (url, key) in enumerate(metadata.meta_images):
+            absolute = urljoin(page_url, url)
+            if urlsplit(absolute).scheme == 'https':
+                candidates.append((2 + index, 0, absolute, 'site-image'))
     for priority, absolute, method in page_icon_candidates(page_url, metadata):
         candidates.append((2 + priority, 0, absolute, method))
-    return [(url, method) for _, _, url, method in sorted(set(candidates))]
+    return [(url, method) for _, _, url, method in sorted(set(candidates))[:8]]
 
 
 def save_manifest(icons, scanned=None, favicon_scanned=None, logo_scanned=None):
@@ -255,13 +267,16 @@ def main():
     icons = manifest.get('icons', {})
     allow_favicons = '--favicons' in sys.argv
     allow_logos = '--logos' in sys.argv
+    allow_smart = '--smart' in sys.argv
     scanned = set(manifest.get('websiteScanned', []))
     favicon_scanned = set(manifest.get('websiteFaviconScanned', []))
     logo_scanned = set(manifest.get('websiteLogoScanned', []))
-    page_scanned = favicon_scanned if allow_favicons else logo_scanned if allow_logos else scanned
+    page_scanned = favicon_scanned if allow_favicons else logo_scanned if (allow_logos or allow_smart) else scanned
     candidates = [
         app for app in apps
-        if (app['id'] not in icons or (allow_logos and icons[app['id']].get('method') == 'website-favicon'))
+        if (app['id'] not in icons or
+            (allow_logos and icons[app['id']].get('method') == 'website-favicon') or
+            (allow_smart and icons[app['id']].get('method') in {'website-site-logo', 'website-site-image'}))
         and app['id'] not in page_scanned and not ignored_host(urlsplit(app.get('url') or '').hostname)
     ]
     total_existing_bytes = sum(
@@ -277,7 +292,7 @@ def main():
         nonlocal new_bytes
         page_url = app.get('url') or ''
         parsed_url = urlsplit(page_url)
-        if allow_favicons and parsed_url.scheme == 'http':
+        if (allow_favicons or allow_logos or allow_smart) and parsed_url.scheme == 'http':
             page_url = parsed_url._replace(scheme='https').geturl()
             parsed_url = urlsplit(page_url)
         if parsed_url.scheme != 'https' or ignored_host(parsed_url.hostname):
@@ -297,16 +312,18 @@ def main():
             if not allow_favicons and not title_matches(app['name'], metadata.title.strip()):
                 return ('skip', app['name'], f'page title not verified: {metadata.title.strip()[:80]!r}', app['id'])
             icon_candidates = (
-                large_logo_candidates(final_url, metadata, app['name']) if allow_logos else
+                large_logo_candidates(final_url, metadata, app['name'], broad=allow_smart) if (allow_logos or allow_smart) else
                 page_icon_candidates(final_url, metadata, allow_favicons)
             )
             for candidate in icon_candidates:
-                image_url, method = candidate if allow_logos else (candidate[1], candidate[2])
+                image_url, method = candidate if (allow_logos or allow_smart) else (candidate[1], candidate[2])
                 try:
                     image, extension = fetch_icon(image_url)
-                    if allow_logos:
+                    if allow_logos or allow_smart:
                         dimensions = image_dimensions(image, extension)
                         if not dimensions or min(dimensions) < 128 or max(dimensions) / min(dimensions) > 2.0:
+                            continue
+                        if allow_smart and method == 'site-image' and max(dimensions) / min(dimensions) > 1.35:
                             continue
                 except (HTTPError, URLError, TimeoutError, OSError, ValueError, RuntimeError):
                     continue
@@ -316,6 +333,11 @@ def main():
                     relative = f'app-icons/{app["id"]}.{extension}'
                     ICON_DIR.mkdir(parents=True, exist_ok=True)
                     (DIST / relative).write_bytes(image)
+                    previous_entry = icons.get(app['id'])
+                    if previous_entry and previous_entry.get('path') != relative:
+                        previous_path = DIST / previous_entry.get('path', '')
+                        if previous_path.is_file():
+                            previous_path.unlink()
                     record = {
                         'path': relative,
                         'source': app['url'],
@@ -329,7 +351,7 @@ def main():
                     with manifest_lock:
                         if allow_favicons:
                             save_manifest(icons, favicon_scanned=favicon_scanned)
-                        elif allow_logos:
+                        elif allow_logos or allow_smart:
                             save_manifest(icons, logo_scanned=logo_scanned)
                         else:
                             save_manifest(icons, scanned)
@@ -363,7 +385,7 @@ def main():
                 with budget_lock, manifest_lock:
                     if allow_favicons:
                         save_manifest(icons, favicon_scanned=favicon_scanned)
-                    elif allow_logos:
+                    elif allow_logos or allow_smart:
                         save_manifest(icons, logo_scanned=logo_scanned)
                     else:
                         save_manifest(icons, scanned)
@@ -372,7 +394,7 @@ def main():
     with budget_lock, manifest_lock:
         if allow_favicons:
             save_manifest(icons, favicon_scanned=favicon_scanned)
-        elif allow_logos:
+        elif allow_logos or allow_smart:
             save_manifest(icons, logo_scanned=logo_scanned)
         else:
             save_manifest(icons, scanned)
