@@ -32,3 +32,5 @@
 .doc a,.ad-rules a{color:var(--purple)}
 .doc .updated{font-size:12px;color:var(--muted)}
 .doc-title{font:800 clamp(28px,4.5vw,40px)/1.1 'Manrope',sans-serif;letter-spacing:-1.3px;margin:10px 0 6px}
+.ad-note{font-size:13px;line-height:1.7;color:#6f7283;margin:18px 0 0;max-width:720px}
+.ad-note a{color:var(--purple)}

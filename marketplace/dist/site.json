@@ -16,8 +16,8 @@
           "Labelled Sponsored",
           "One week"
         ],
-        "price": "",
-        "checkout": ""
+        "price": "$49",
+        "checkout": "https://checkout.dodopayments.com/buy/pdt_0NtURRiEpLVI0XGAqeuEL?quantity=1"
       },
       {
         "id": "featured",
@@ -28,8 +28,8 @@
           "Labelled Sponsored",
           "Two weeks"
         ],
-        "price": "",
-        "checkout": ""
+        "price": "$29",
+        "checkout": "https://checkout.dodopayments.com/buy/pdt_0NtURaE7KNzaWrfT0xIGL?quantity=1"
       },
       {
         "id": "launch",
@@ -40,8 +40,8 @@
           "Shown in New this week",
           "Labelled Sponsored"
         ],
-        "price": "",
-        "checkout": ""
+        "price": "$19",
+        "checkout": "https://checkout.dodopayments.com/buy/pdt_0NtURhcKq4DyLrEA8W3Iz?quantity=1"
       }
     ]
   }
