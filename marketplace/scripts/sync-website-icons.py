@@ -1,0 +1,290 @@
+#!/usr/bin/env python3
+"""Find app icons explicitly published by each app's official website.
+
+Only high-resolution app-touch icons, or icons explicitly listed in a web-app
+manifest, are accepted. Generic favicons, social preview images, and repository
+pages are deliberately ignored.
+"""
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from difflib import SequenceMatcher
+from html.parser import HTMLParser
+from pathlib import Path
+from threading import Lock
+from urllib.error import HTTPError, URLError
+from urllib.parse import urljoin, urlsplit
+from urllib.request import Request, urlopen
+import hashlib
+import json
+import re
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[2]
+DIST = ROOT / 'marketplace' / 'dist'
+CATALOG = DIST / 'catalog.json'
+MANIFEST = ROOT / 'marketplace' / 'icon-manifest.json'
+ICON_DIR = DIST / 'app-icons'
+USER_AGENT = 'CuratedMacAppsIconSync/1.0 (+https://github.com/balaji-sivasakthi/curated-mac-apps)'
+MAX_PAGE_BYTES = 2_000_000
+MAX_ICON_BYTES = 2_000_000
+MAX_NEW_ASSET_BYTES = 100_000_000
+WORKERS = 16
+
+manifest_lock = Lock()
+host_lock_guard = Lock()
+host_locks = {}
+last_request_by_host = {}
+
+
+def title_key(value):
+    return re.sub(r'[^a-z0-9]+', '', value.casefold())
+
+
+def title_matches(app_name, page_title):
+    app = title_key(app_name)
+    page = title_key(page_title)
+    return len(app) >= 4 and (app in page or SequenceMatcher(None, app, page).ratio() >= 0.76)
+
+
+def ignored_host(host):
+    host = (host or '').lower()
+    return (
+        host == 'github.com' or host.endswith('.github.com') or
+        host == 'gitlab.com' or host.endswith('.gitlab.com') or
+        host == 'apps.apple.com' or host.endswith('.apps.apple.com') or
+        host == 'itunes.apple.com' or host.endswith('.itunes.apple.com')
+    )
+
+
+class PageMetadata(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.title = ''
+        self.in_title = False
+        self.links = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == 'title':
+            self.in_title = True
+        if tag == 'link':
+            rel = set((attrs.get('rel') or '').lower().split())
+            href = attrs.get('href')
+            if not href:
+                return
+            sizes = []
+            for size in (attrs.get('sizes') or '').lower().split():
+                match = re.fullmatch(r'(\d+)x(\d+)', size)
+                if match:
+                    sizes.append(min(int(match.group(1)), int(match.group(2))))
+            if 'apple-touch-icon' in rel:
+                self.links.append((0, href, 'apple-touch-icon'))
+            elif 'manifest' in rel:
+                self.links.append((1, href, 'manifest'))
+            elif 'icon' in rel and max(sizes or [0]) >= 128 and 'svg' not in (attrs.get('type') or '').lower():
+                self.links.append((2, href, 'large-site-icon'))
+
+    def handle_endtag(self, tag):
+        if tag == 'title':
+            self.in_title = False
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.title += data
+
+
+def polite_request(url, accept, timeout=8, limit=MAX_PAGE_BYTES):
+    current_url = url
+    for redirect in range(4):
+        parsed = urlsplit(current_url)
+        if parsed.scheme != 'https' or not parsed.hostname:
+            raise ValueError('Only HTTPS sources are accepted')
+        host = parsed.hostname.lower()
+        with host_lock_guard:
+            lock = host_locks.setdefault(host, Lock())
+        try:
+            with lock:
+                wait = 0.35 - (time.monotonic() - last_request_by_host.get(host, 0))
+                if wait > 0:
+                    time.sleep(wait)
+                last_request_by_host[host] = time.monotonic()
+                request = Request(current_url, headers={'User-Agent': USER_AGENT, 'Accept': accept})
+                with urlopen(request, timeout=timeout) as response:
+                    if response.status != 200:
+                        raise RuntimeError(f'HTTP {response.status}')
+                    final_url = response.geturl()
+                    data = response.read(limit + 1)
+                    content_type = response.headers.get_content_type()
+        except HTTPError as exc:
+            location = exc.headers.get('Location') if exc.code == 308 else None
+            if not location or redirect == 3:
+                raise
+            destination = urljoin(current_url, location)
+            destination_parts = urlsplit(destination)
+            if destination_parts.scheme != 'https':
+                raise ValueError('Permanent redirect targeted a non-HTTPS source')
+            current_url = destination
+            continue
+        break
+    else:
+        raise ValueError('Too many permanent redirects')
+    if len(data) > limit:
+        raise ValueError('Response exceeds size limit')
+    if urlsplit(final_url).scheme != 'https':
+        raise ValueError('Redirected to a non-HTTPS source')
+    return data, content_type, final_url
+
+
+def page_icon_candidates(page_url, metadata):
+    candidates = []
+    for priority, href, method in sorted(metadata.links, key=lambda item: item[0]):
+        absolute = urljoin(page_url, href)
+        if urlsplit(absolute).scheme == 'https':
+            candidates.append((priority, absolute, method))
+    for _, manifest_url, _ in [item for item in candidates if item[2] == 'manifest']:
+        try:
+            data, content_type, final_url = polite_request(
+                manifest_url, 'application/manifest+json, application/json', limit=MAX_PAGE_BYTES
+            )
+            if 'json' not in content_type:
+                continue
+            webmanifest = json.loads(data)
+            for icon in webmanifest.get('icons', []):
+                if icon.get('purpose', 'any') not in {'any', 'any maskable', 'maskable any'}:
+                    continue
+                sizes = []
+                for size in (icon.get('sizes') or '').lower().split():
+                    match = re.fullmatch(r'(\d+)x(\d+)', size)
+                    if match:
+                        sizes.append(min(int(match.group(1)), int(match.group(2))))
+                if max(sizes or [0]) >= 128:
+                    absolute = urljoin(final_url, icon.get('src', ''))
+                    if urlsplit(absolute).scheme == 'https':
+                        candidates.append((1, absolute, 'web-manifest-icon'))
+        except (HTTPError, URLError, TimeoutError, OSError, ValueError, RuntimeError, json.JSONDecodeError):
+            continue
+    # A manifest reference is metadata, not an image candidate.
+    return [item for item in sorted(candidates, key=lambda item: item[0]) if item[2] != 'manifest']
+
+
+def fetch_icon(url):
+    data, content_type, _ = polite_request(url, 'image/png, image/jpeg, image/webp', timeout=15, limit=MAX_ICON_BYTES)
+    if content_type == 'image/png' and data.startswith(b'\x89PNG\r\n\x1a\n'):
+        return data, 'png'
+    if content_type in {'image/jpeg', 'image/jpg'} and data.startswith(b'\xff\xd8\xff'):
+        return data, 'jpg'
+    if content_type == 'image/webp' and data.startswith(b'RIFF') and data[8:12] == b'WEBP':
+        return data, 'webp'
+    raise ValueError(f'Unsupported or invalid app icon format: {content_type}')
+
+
+def save_manifest(icons, scanned):
+    temporary = MANIFEST.with_suffix('.json.tmp')
+    temporary.write_text(json.dumps({'schemaVersion': 1, 'icons': icons, 'websiteScanned': sorted(scanned)}, ensure_ascii=False, indent=2) + '\n')
+    temporary.replace(MANIFEST)
+
+
+def main():
+    apps = json.loads(CATALOG.read_text()).get('apps', [])
+    manifest = json.loads(MANIFEST.read_text())
+    icons = manifest.get('icons', {})
+    scanned = set(manifest.get('websiteScanned', []))
+    candidates = [
+        app for app in apps
+        if app['id'] not in icons and app['id'] not in scanned and not ignored_host(urlsplit(app.get('url') or '').hostname)
+    ]
+    total_existing_bytes = sum(
+        (DIST / entry['path']).stat().st_size
+        for entry in icons.values()
+        if entry.get('path') and (DIST / entry['path']).is_file()
+    )
+    budget_lock = Lock()
+    new_bytes = 0
+    downloaded = skipped = failed = completed = 0
+
+    def process(app):
+        nonlocal new_bytes
+        page_url = app.get('url') or ''
+        parsed_url = urlsplit(page_url)
+        if parsed_url.scheme != 'https' or ignored_host(parsed_url.hostname):
+            return ('skip', app['name'], 'not an app website', app['id'])
+        try:
+            html, content_type, final_url = polite_request(
+                page_url, 'text/html,application/xhtml+xml', limit=MAX_PAGE_BYTES
+            )
+            if content_type not in {'text/html', 'application/xhtml+xml'}:
+                return ('skip', app['name'], 'website did not return HTML', app['id'])
+            final_host = (urlsplit(final_url).hostname or '').lower()
+            initial_host = (parsed_url.hostname or '').lower()
+            if final_host != initial_host and final_host.removeprefix('www.') != initial_host.removeprefix('www.'):
+                return ('skip', app['name'], 'website redirected to another organization', app['id'])
+            metadata = PageMetadata()
+            metadata.feed(html.decode('utf-8', 'replace'))
+            if not title_matches(app['name'], metadata.title.strip()):
+                return ('skip', app['name'], f'page title not verified: {metadata.title.strip()[:80]!r}', app['id'])
+            for _, image_url, method in page_icon_candidates(final_url, metadata):
+                try:
+                    image, extension = fetch_icon(image_url)
+                except (HTTPError, URLError, TimeoutError, OSError, ValueError, RuntimeError):
+                    continue
+                with budget_lock:
+                    if new_bytes + len(image) > MAX_NEW_ASSET_BYTES:
+                        return ('skip', app['name'], 'website icon asset budget reached', app['id'])
+                    relative = f'app-icons/{app["id"]}.{extension}'
+                    ICON_DIR.mkdir(parents=True, exist_ok=True)
+                    (DIST / relative).write_bytes(image)
+                    record = {
+                        'path': relative,
+                        'source': app['url'],
+                        'iconUrl': image_url,
+                        'method': 'website-' + method,
+                        'pageTitle': metadata.title.strip(),
+                        'sha256': hashlib.sha256(image).hexdigest(),
+                    }
+                    icons[app['id']] = record
+                    new_bytes += len(image)
+                    with manifest_lock:
+                        save_manifest(icons, scanned)
+                return ('added', app['name'], method, app['id'])
+            return ('skip', app['name'], 'no verified app icon', app['id'])
+        except (HTTPError, URLError, TimeoutError, OSError, ValueError, RuntimeError) as exc:
+            return ('failed', app['name'], str(exc)[:120], app['id'])
+
+    print(f'Checking {len(candidates)} remaining official website pages…', flush=True)
+    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        futures = {pool.submit(process, app): app for app in candidates}
+        for future in as_completed(futures):
+            app = futures[future]
+            try:
+                status, name, detail, app_id = future.result()
+            except Exception as exc:
+                status, name, detail, app_id = 'failed', app['name'], str(exc)[:120], app['id']
+            if status == 'added':
+                downloaded += 1
+                print(f'Added {name} ({detail})', flush=True)
+            elif status == 'failed':
+                failed += 1
+                print(f'Failed {name}: {detail}', file=sys.stderr, flush=True)
+            else:
+                skipped += 1
+            if status != 'failed':
+                with manifest_lock:
+                    scanned.add(app_id)
+            completed += 1
+            if completed % 20 == 0:
+                with budget_lock, manifest_lock:
+                    save_manifest(icons, scanned)
+                print(f'Progress: {downloaded} website icons cached; {completed}/{len(candidates)} pages reviewed.', flush=True)
+
+    with budget_lock, manifest_lock:
+        save_manifest(icons, scanned)
+    print(
+        f'Website icon sync complete: {downloaded} added, {len(icons)} total cached, '
+        f'{len(candidates) - downloaded} kept on fallback, {failed} pages failed, {new_bytes:,} bytes added '
+        f'(existing icon data {total_existing_bytes:,} bytes).',
+        flush=True,
+    )
+
+
+if __name__ == '__main__':
+    main()

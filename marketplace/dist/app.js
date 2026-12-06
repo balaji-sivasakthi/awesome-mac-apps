@@ -76,9 +76,23 @@ function rank(a,b){const ap=priorities.indexOf(a.name),bp=priorities.indexOf(b.n
 // ---------- icons and app rows ----------
 function appearance(app){if(specialIcons[app.name])return specialIcons[app.name];let sum=0;for(const c of app.name)sum+=c.codePointAt(0);return [app.name.replace(/[^\p{L}\p{N}]/gu,'').slice(0,1).toUpperCase()||'⌘',...palettes[sum%palettes.length]]}
 function appIcon(app){
+  if(app.icon){
+    const img=el('img','app-icon');img.src=app.icon;img.alt='';img.loading='lazy';
+    img.onerror=()=>{img.replaceWith(fallbackAppIcon(app))};
+    return img
+  }
   if(app.name==='NotchDude'){const img=el('img','app-icon');img.src='notchdude-logo.webp';img.alt='';return img}
+  return fallbackAppIcon(app)
+}
+function fallbackAppIcon(app){
   const [glyph,top,bottom]=appearance(app);const node=el('span','app-icon',glyph);
   node.style.setProperty('--icon-top',top);node.style.setProperty('--icon-bottom',bottom);node.setAttribute('aria-hidden','true');return node
+}
+function fallbackIconUrl(app){
+  const [glyph,top,bottom]=appearance(app);
+  const label=String(glyph).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="'+top+'"/><stop offset="1" stop-color="'+bottom+'"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#g)"/><text x="32" y="43" text-anchor="middle" font-family="system-ui,sans-serif" font-size="29" font-weight="700" fill="white">'+label+'</text></svg>';
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
 }
 function lockup(app,{sponsored=false}={}){
   const row=el('article','lockup');
@@ -211,7 +225,10 @@ function renderSpotlight(){
   $('feature-tagline').textContent=spot.tagline||app.description;$('feature-chip').textContent=displayPrice(app);
   $('hero').setAttribute('aria-label','Open '+app.name);
   if(spot.image){$('feature-shot').src=spot.image;$('feature-shot').alt=spot.imageAlt||''}
-  if(spot.icon)$('feature-icon').src=spot.icon;$('hero').dataset.app=app.name
+  const featureIcon=$('feature-icon');
+  featureIcon.onerror=()=>{featureIcon.onerror=null;featureIcon.src=fallbackIconUrl(app)};
+  featureIcon.src=spot.icon||app.icon||(app.name==='NotchDude'?'notchdude-logo.webp':fallbackIconUrl(app));
+  $('hero').dataset.app=app.name
 }
 
 // ---------- events ----------

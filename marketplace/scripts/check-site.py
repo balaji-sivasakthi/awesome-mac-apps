@@ -1,5 +1,6 @@
 from pathlib import Path
 import json,re
+import hashlib
 from urllib.parse import urlsplit
 root=Path(__file__).resolve().parents[1]
 data=json.loads((root/'dist/catalog.json').read_text())
@@ -11,6 +12,26 @@ assert next(a for a in apps if a['name']=='Obsidian')['category']=='Writing & no
 assert next(a for a in apps if a['name']=='Bitwarden')['category']=='Security & privacy'
 excluded={'NotchMuse','Sonar','Agent Island','Atoll','CodexIsland','Boring Notch','DynamicHorizon','HeyMate','ILoveNotch','NotchNook','Notchly','Peninsula','Brink','Metrune'}
 assert not excluded.intersection(a['name'] for a in apps)
+icon_manifest=json.loads((root/'icon-manifest.json').read_text())
+assert icon_manifest.get('schemaVersion')==1
+icon_records=icon_manifest.get('icons',{})
+assert len({a['id'] for a in apps if a.get('icon')})==sum(bool(a.get('icon')) for a in apps)
+for app in apps:
+ if not app.get('icon'):continue
+ record=icon_records.get(app['id'])
+ assert record and record.get('path')==app['icon'] and record.get('sha256'),('missing icon provenance',app['name'])
+ if record.get('method')=='app-store' or (record.get('appleId') and record.get('appleTitle')):
+  assert record.get('appleId') and record.get('appleTitle'),('incomplete App Store provenance',app['name'])
+  assert (record.get('source') or '').startswith('https://apps.apple.com/'),('icon source must be an App Store listing',app['name'])
+ elif (record.get('method') or '').startswith('website-'):
+  assert record.get('iconUrl') and record.get('pageTitle'),('incomplete website icon provenance',app['name'])
+  assert record.get('source')==app['url'],('website icon must come from the listed official site',app['name'])
+ else:raise AssertionError(('unknown icon source',app['name'],record.get('method')))
+ icon=(root/'dist'/app['icon']).resolve()
+ assert icon.is_relative_to((root/'dist').resolve()) and icon.is_file(),('missing or unsafe icon path',app['name'])
+ data_bytes=icon.read_bytes()
+ assert hashlib.sha256(data_bytes).hexdigest()==record['sha256'],('icon checksum mismatch',app['name'])
+ assert data_bytes.startswith(b'\x89PNG\r\n\x1a\n') or data_bytes.startswith(b'\xff\xd8\xff') or (data_bytes.startswith(b'RIFF') and data_bytes[8:12]==b'WEBP'),('invalid icon image',app['name'])
 for app in apps:
  assert app['name'] and app['description'] and app['category']
  assert urlsplit(app['url']).scheme in ('https','http')

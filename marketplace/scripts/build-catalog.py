@@ -52,6 +52,12 @@ for filename,kind in [('README.md','App'),('command-line-apps.md','CLI'),('edito
   added=added_by_id.get(item['id']) or added_by_name.get(name) or (None if previous==[] else today)
   if added:item['added']=added
   apps.append(item);by_name[norm]=item;by_url[canonical(url)]=item
+icon_manifest_path=ROOT/'marketplace/icon-manifest.json'
+try:icon_manifest=json.loads(icon_manifest_path.read_text()).get('icons',{})
+except (OSError,ValueError):icon_manifest={}
+for app in apps:
+ icon=icon_manifest.get(app['id'])
+ if icon and (OUT/icon.get('path','')).is_file():app['icon']=icon['path']
 payload={'apps':apps,'updated':date.today().strftime('%B %-d, %Y'),'listings':listings}
 catalog_path=OUT/'catalog.json'
 if '--check' in sys.argv:
