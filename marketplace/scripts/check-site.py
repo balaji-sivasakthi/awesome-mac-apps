@@ -32,10 +32,12 @@ assert isinstance(sponsors.get('featured'),list),'sponsors.featured must be a li
 for entry in sponsors['featured']:check_entry(entry,'featured')
 site=json.loads((root/'dist/site.json').read_text())
 assert re.fullmatch(r'[a-z0-9-]*',site['analytics'].get('goatcounter','')),'goatcounter must be a site code like "mysite"'
+assert site['advertise'].get('email','').endswith('@junglebirds.in') or not site['advertise'].get('email'),'advertise.email must be a junglebirds.in address'
 assert not site['advertise'].get('email') or re.fullmatch(r'[^\s@<>"]+@[^\s@<>"]+\.[A-Za-z]{2,}',site['advertise']['email']),'advertise.email must be an email address'
 for plan in site['advertise']['plans']:
  assert plan['id'] and plan['name'] and plan['summary'],plan
- assert not plan.get('checkout') or plan['checkout'].startswith('https://'),('checkout must be https',plan['id'])
+ # Only Dodo Payments product links are accepted, so a pull request can't swap in someone else's checkout.
+ assert not plan.get('checkout') or re.fullmatch(r'https://checkout\.dodopayments\.com/buy/pdt_[A-Za-z0-9]+(\?quantity=1)?',plan['checkout']),('checkout must be a https://checkout.dodopayments.com/buy/pdt_… link',plan['id'])
 for asset in ['index.html','styles.css','app.js','logo.svg','notchdude-logo.webp','notchdude-app.jpg','advertise.html','advertise.js','sponsors.json','site.json','pages.css','privacy.html','vercel.json']:
  assert (root/'dist'/asset).is_file(),asset
 for page in ['index.html','advertise.html','privacy.html']:

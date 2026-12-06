@@ -1,0 +1,7 @@
+# Changes to payment links, sponsor placements, site security headers, and
+# the checks that guard them need the maintainer's review.
+/marketplace/dist/site.json      @balaji-sivasakthi
+/marketplace/dist/sponsors.json  @balaji-sivasakthi
+/marketplace/dist/vercel.json    @balaji-sivasakthi
+/marketplace/scripts/            @balaji-sivasakthi
+/.github/                        @balaji-sivasakthi
