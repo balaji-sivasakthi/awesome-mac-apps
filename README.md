@@ -6,7 +6,7 @@ Mac apps for everyday work, creative projects, and development — collected in 
 
 [![Sponsor balaji-sivasakthi](https://img.shields.io/badge/Sponsor-%E2%9D%A4-ea4aaa?logo=githubsponsors&logoColor=white&style=for-the-badge)](https://github.com/sponsors/balaji-sivasakthi)
 
-Browse **2,848 listings** across Mac apps, terminal tools, and editor plugins. I'm building this collection to make useful Mac software easier to find. Browse by what you want to do, explore a few options, and follow the official links to learn more. Free apps, open-source projects, and paid tools all have a place here.
+Browse **2,849 listings** across Mac apps, terminal tools, and editor plugins. I'm building this collection to make useful Mac software easier to find. Browse by what you want to do, explore a few options, and follow the official links to learn more. Free apps, open-source projects, and paid tools all have a place here.
 
 Built something for Mac? [Submit your app](CONTRIBUTING.md#submit-your-app). Found a broken link or an app worth adding? Open an issue or send a pull request.
 
@@ -1004,6 +1004,7 @@ Each category uses the same four columns: **App**, **Purpose**, **Availability**
 | --- | --- | --- | --- |
 | [capcap](https://capcap.skyrin.fun) | Native menu bar screenshot tool with double-tap Command capture, annotation, scrolling capture, beautify, pinning, and image-host upload. | Free option | [Website](https://capcap.skyrin.fun) · [Source](https://github.com/realskyrin/capcap) |
 | [CleanShot X](https://cleanshot.com/) | Discover a superior way to capture your Mac's screen. | See website | [Website](https://cleanshot.com/) |
+| [Cleanss](https://cleanss.app/) | Screenshot app with backgrounds, window frames, 3D tilt, annotations and on-device auto-blur of passwords and API keys. | Paid once | [Website](https://cleanss.app/) · [Download](https://cleanss.app/download) |
 | [CloudApp](https://www.getcloudapp.com/) | Work at the speed of sight. | Free option | [Website](https://www.getcloudapp.com/) |
 | [Dropbox](https://www.dropbox.com/) | Dropbox app offers easy screenshot capturing and sharing | Free option | [Website](https://www.dropbox.com/) |
 | [Flameshot](https://github.com/flameshot-org/flameshot) | Powerful yet simple to use screenshot software. | Free option | [Website](https://github.com/flameshot-org/flameshot) · Open source · [Source](https://github.com/flameshot-org/flameshot) |
