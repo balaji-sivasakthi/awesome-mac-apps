@@ -1,4 +1,4 @@
-# Awesome Mac marketplace
+# Curated Mac Apps marketplace
 
 A local app-discovery site built from this repository's catalog, with search, categories, filters, saved favorites, app details, and developer submissions through GitHub.
 

@@ -1,4 +1,4 @@
-# Awesome Mac Apps
+# Curated Mac Apps
 
 Mac apps for everyday work, creative projects, and development — collected in one place by [Balaji Sivasakthi](https://github.com/balaji-sivasakthi).
 
@@ -24,7 +24,7 @@ Each category uses the same four columns: **App**, **Purpose**, **Availability**
 
 ## Contents
 
-- [Awesome Mac Apps](#awesome-mac-apps)
+- [Curated Mac Apps](#curated-mac-apps)
 - [Contents](#contents)
 - [Reading and Writing Tools](#reading-and-writing-tools)
     - [Text Editors](#text-editors)

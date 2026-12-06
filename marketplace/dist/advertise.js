@@ -9,7 +9,7 @@ if(catalog&&Array.isArray(catalog.apps)){$('stat-apps').textContent=catalog.apps
 const ad=site?.advertise||{};const email=/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(ad.email||'')?ad.email:'';
 const contact=/^https:\/\//.test(ad.contact||'')?ad.contact:fallback;
 // With an email set, requests open the visitor's mail app with the plan prefilled; otherwise they use the GitHub form.
-const mail=plan=>'mailto:'+email+'?subject='+encodeURIComponent('Sponsorship: '+(plan?plan.name:'Awesome Mac'))+'&body='+encodeURIComponent((plan?'Option: '+plan.name+'\n':'')+'App name:\nOfficial website:\nPreferred start date:\nTagline (under 60 characters):\n');
+const mail=plan=>'mailto:'+email+'?subject='+encodeURIComponent('Sponsorship: '+(plan?plan.name:'Curated Mac Apps'))+'&body='+encodeURIComponent((plan?'Option: '+plan.name+'\n':'')+'App name:\nOfficial website:\nPreferred start date:\nTagline (under 60 characters):\n');
 const request=plan=>email?mail(plan):contact+(contact.includes('?')?'&':'?')+(plan?'plan='+encodeURIComponent(plan.id||''):'');
 $('contact-link').href=request(null);if(email){$('contact-link').textContent='Email '+email;$('contact-link').removeAttribute('target')}
 const code=site?.analytics?.goatcounter;
