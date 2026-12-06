@@ -26,6 +26,10 @@ for app in apps:
  elif (record.get('method') or '').startswith('website-'):
   assert record.get('iconUrl') and record.get('pageTitle'),('incomplete website icon provenance',app['name'])
   assert record.get('source')==app['url'],('website icon must come from the listed official site',app['name'])
+ elif record.get('method')=='github-readme-icon':
+  assert record.get('iconUrl') and record.get('pageTitle'),('incomplete repository icon provenance',app['name'])
+  assert record.get('source')==app.get('source'),('repository icon must come from the listed source',app['name'])
+  assert urlsplit(record['source']).hostname=='github.com',('repository icon source must be GitHub',app['name'])
  else:raise AssertionError(('unknown icon source',app['name'],record.get('method')))
  icon=(root/'dist'/app['icon']).resolve()
  assert icon.is_relative_to((root/'dist').resolve()) and icon.is_file(),('missing or unsafe icon path',app['name'])
