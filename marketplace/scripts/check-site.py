@@ -15,6 +15,31 @@ for app in apps:
  assert app['name'] and app['description'] and app['category']
  assert urlsplit(app['url']).scheme in ('https','http')
  assert not re.search(r'[?&](?:via|ref|utm_\w+)=',app['url'])
-for asset in ['index.html','styles.css','app.js','logo.svg','notchdude-logo.webp','notchdude-app.jpg']:
+names={a['name'] for a in apps}
+for app in apps:
+ assert re.fullmatch(r'\d{4}-\d{2}-\d{2}',app.get('added') or ''),('missing added date',app['name'])
+sponsors=json.loads((root/'dist/sponsors.json').read_text())
+def check_entry(entry,where):
+ assert entry['app'] in names,(where,'app not in catalog',entry['app'])
+ assert entry.get('until') is None or re.fullmatch(r'\d{4}-\d{2}-\d{2}',entry['until']),(where,'until must be YYYY-MM-DD or null')
+spot=sponsors.get('spotlight')
+if spot:
+ check_entry(spot,'spotlight')
+ assert spot.get('disclosure') in ('house','sponsored'),'spotlight disclosure must be house or sponsored'
+ for key in ('image','icon'):
+  if spot.get(key):assert (root/'dist'/spot[key]).is_file(),('spotlight '+key,spot[key])
+assert isinstance(sponsors.get('featured'),list),'sponsors.featured must be a list'
+for entry in sponsors['featured']:check_entry(entry,'featured')
+site=json.loads((root/'dist/site.json').read_text())
+assert re.fullmatch(r'[a-z0-9-]*',site['analytics'].get('goatcounter','')),'goatcounter must be a site code like "mysite"'
+assert not site['advertise'].get('email') or re.fullmatch(r'[^\s@<>"]+@[^\s@<>"]+\.[A-Za-z]{2,}',site['advertise']['email']),'advertise.email must be an email address'
+for plan in site['advertise']['plans']:
+ assert plan['id'] and plan['name'] and plan['summary'],plan
+ assert not plan.get('checkout') or plan['checkout'].startswith('https://'),('checkout must be https',plan['id'])
+for asset in ['index.html','styles.css','app.js','logo.svg','notchdude-logo.webp','notchdude-app.jpg','advertise.html','advertise.js','sponsors.json','site.json','pages.css','privacy.html','vercel.json']:
  assert (root/'dist'/asset).is_file(),asset
-print(f'Site checks passed: {len(apps)} records, unique IDs, preserved exclusions, clean URLs, and complete assets.')
+for page in ['index.html','advertise.html','privacy.html']:
+ html=(root/'dist'/page).read_text()
+ assert 'Content-Security-Policy' in html,(page,'missing CSP meta')
+ assert '<style' not in html and ' style="' not in html and not re.search(r'<script(?![^>]*\bsrc=)',html),(page,'inline style or script would break the CSP')
+print(f'Site checks passed: {len(apps)} records, unique IDs, added dates, preserved exclusions, clean URLs, sponsor and site config, and complete assets.')

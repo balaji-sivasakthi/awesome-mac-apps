@@ -5,6 +5,11 @@ import re,json,hashlib,html,sys
 ROOT=Path(__file__).resolve().parents[2]
 OUT=Path(__file__).resolve().parents[1]/'dist'
 apps=[];by_name={};by_url={};listings=0
+# Keep each record's first-seen date across rebuilds; new records get today's date.
+try:previous=json.loads((OUT/'catalog.json').read_text()).get('apps',[])
+except (OSError,ValueError):previous=[]
+added_by_id={a['id']:a['added'] for a in previous if a.get('added')};added_by_name={a['name']:a['added'] for a in previous if a.get('added')}
+today=date.today().isoformat()
 def clean_url(url):
  p=urlsplit(url)
  tracking={'via','ref','referrer','aff','affiliate','affid','pt','ct','mt','campaign','cid','ls'}
@@ -44,6 +49,8 @@ for filename,kind in [('README.md','App'),('command-line-apps.md','CLI'),('edito
    if source and not exists['source']:exists['source']=source[1]
    continue
   item={'id':hashlib.sha1((name+url).encode()).hexdigest()[:12],'name':name,'url':url,'description':plain(cols[1]),'availability':plain(cols[2]),'source':source[1] if source else None,'store':store[1] if store else None,'native':'Native' in cols[3],'category':group,'categories':[section],'kind':kind}
+  added=added_by_id.get(item['id']) or added_by_name.get(name) or (None if previous==[] else today)
+  if added:item['added']=added
   apps.append(item);by_name[norm]=item;by_url[canonical(url)]=item
 payload={'apps':apps,'updated':date.today().strftime('%B %-d, %Y'),'listings':listings}
 catalog_path=OUT/'catalog.json'

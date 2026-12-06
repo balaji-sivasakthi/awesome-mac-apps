@@ -1,0 +1,52 @@
+name: Sponsorship request
+description: Ask about a sponsored spot for your Mac app on the marketplace site.
+title: "Sponsor: "
+labels: ["sponsorship"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Sponsored spots appear only on the marketplace site and are always labelled **Sponsored**. Sponsorship never changes the open lists in this repository. See the [Advertise page](../../blob/main/marketplace/dist/advertise.html) for what each option includes.
+  - type: input
+    id: app
+    attributes:
+      label: App name
+      description: The app should already be listed, or meet CONTRIBUTING.md so it can be listed.
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Official website
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: plan
+    attributes:
+      label: Option you're interested in
+      placeholder: spotlight, featured, or launch
+    validations:
+      required: true
+  - type: input
+    id: dates
+    attributes:
+      label: Preferred start date
+      placeholder: e.g. week of January 12
+  - type: textarea
+    id: tagline
+    attributes:
+      label: Tagline and image
+      description: A short factual tagline (under 60 characters). For the spotlight, link a screenshot at least 900 px wide.
+  - type: input
+    id: contact
+    attributes:
+      label: How should we reach you?
+      description: Optional. Leave blank to continue here on GitHub. Anything you write is public.
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Before submitting
+      options:
+        - label: I understand the placement is labelled Sponsored and does not change the open lists.
+          required: true
