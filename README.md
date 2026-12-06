@@ -6,7 +6,7 @@ Mac apps for everyday work, creative projects, and development — collected in 
 
 [![Sponsor balaji-sivasakthi](https://img.shields.io/badge/Sponsor-%E2%9D%A4-ea4aaa?logo=githubsponsors&logoColor=white&style=for-the-badge)](https://github.com/sponsors/balaji-sivasakthi)
 
-Browse **2,847 listings** across Mac apps, terminal tools, and editor plugins. I'm building this collection to make useful Mac software easier to find. Browse by what you want to do, explore a few options, and follow the official links to learn more. Free apps, open-source projects, and paid tools all have a place here.
+Browse **2,848 listings** across Mac apps, terminal tools, and editor plugins. I'm building this collection to make useful Mac software easier to find. Browse by what you want to do, explore a few options, and follow the official links to learn more. Free apps, open-source projects, and paid tools all have a place here.
 
 Built something for Mac? [Submit your app](CONTRIBUTING.md#submit-your-app). Found a broken link or an app worth adding? Open an issue or send a pull request.
 
@@ -1027,6 +1027,7 @@ Each category uses the same four columns: **App**, **Purpose**, **Availability**
 
 | App | Purpose | Availability | Resources |
 | --- | --- | --- | --- |
+| [AutoZoom](https://autozoom.app/) | Screen recorder that follows the cursor and zooms in on every click automatically, then adds motion blur and AI captions. | Subscription | [Website](https://autozoom.app/) · [Download](https://autozoom.app/download) |
 | [Azayaka](https://github.com/Mnpn/Azayaka) | Menu bar screen and system-audio recorder that captures any screen or app with its audio, regardless of your output device or volume. | See website | [Website](https://github.com/Mnpn/Azayaka) · [Source](https://github.com/Mnpn/Azayaka) |
 | [BetterCapture](https://jsattler.github.io/BetterCapture/) | Free and open source screen recorder with professional encoding support. | Free option | [Website](https://jsattler.github.io/BetterCapture/) · [Source](https://github.com/jsattler/BetterCapture) |
 | [Caplo](https://github.com/icloudza/caplo) | Screen recorder and editor with automatic camera moves, cursor effects, canvas, and captions. | See website | [Website](https://github.com/icloudza/caplo) |
