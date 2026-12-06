@@ -32,6 +32,7 @@ assert isinstance(sponsors.get('featured'),list),'sponsors.featured must be a li
 for entry in sponsors['featured']:check_entry(entry,'featured')
 site=json.loads((root/'dist/site.json').read_text())
 assert re.fullmatch(r'[a-z0-9-]*',site['analytics'].get('goatcounter','')),'goatcounter must be a site code like "mysite"'
+assert not site['advertise'].get('email') or re.fullmatch(r'[^\s@<>"]+@[^\s@<>"]+\.[A-Za-z]{2,}',site['advertise']['email']),'advertise.email must be an email address'
 for plan in site['advertise']['plans']:
  assert plan['id'] and plan['name'] and plan['summary'],plan
  assert not plan.get('checkout') or plan['checkout'].startswith('https://'),('checkout must be https',plan['id'])

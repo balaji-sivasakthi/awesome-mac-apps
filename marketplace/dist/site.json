@@ -4,13 +4,18 @@
   },
   "newWindowDays": 14,
   "advertise": {
+    "email": "",
     "contact": "https://github.com/balaji-sivasakthi/awesome-mac-apps/issues/new?template=sponsorship.yml",
     "plans": [
       {
         "id": "spotlight",
         "name": "Spotlight",
         "summary": "The large card at the top of the home page, seen by every visitor.",
-        "includes": ["Hero card with your screenshot and tagline", "Labelled Sponsored", "One week"],
+        "includes": [
+          "Hero card with your screenshot and tagline",
+          "Labelled Sponsored",
+          "One week"
+        ],
         "price": "",
         "checkout": ""
       },
@@ -18,7 +23,11 @@
         "id": "featured",
         "name": "Featured listing",
         "summary": "Your app pinned at the top of Discover and of its category.",
-        "includes": ["Pinned card in Discover and your category", "Labelled Sponsored", "Two weeks"],
+        "includes": [
+          "Pinned card in Discover and your category",
+          "Labelled Sponsored",
+          "Two weeks"
+        ],
         "price": "",
         "checkout": ""
       },
@@ -26,7 +35,11 @@
         "id": "launch",
         "name": "Launch week",
         "summary": "For new apps: a featured listing in the week you launch.",
-        "includes": ["Featured listing for one week", "Shown in New this week", "Labelled Sponsored"],
+        "includes": [
+          "Featured listing for one week",
+          "Shown in New this week",
+          "Labelled Sponsored"
+        ],
         "price": "",
         "checkout": ""
       }

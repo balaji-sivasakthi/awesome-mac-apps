@@ -34,7 +34,7 @@ Paid placements live in `marketplace/dist/sponsors.json` and only affect this si
 - `featured` is a list of `{"app": "Name", "until": "YYYY-MM-DD"}` entries pinned to the top of Discover and of the app's category, each labelled "Sponsored".
 - `until` is the last day shown. Expired entries drop off automatically; `null` means no end date.
 
-Plans, prices, and checkout links for the [Advertise page](dist/advertise.html) are in `site.json` under `advertise.plans`. A plan without a `checkout` URL (for example a Stripe Payment Link) sends people to the sponsorship request form instead. Prices are left blank until you set them.
+Plans, prices, and checkout links for the [Advertise page](dist/advertise.html) are in `site.json` under `advertise.plans`. A plan without a `checkout` URL (for example a Stripe Payment Link) opens an email to `advertise.email` with the plan and the details needed prefilled; if no email is set, it opens the sponsorship request form on GitHub instead. The address is public on the page and in this repository. Prices are left blank until you set them.
 
 ## Analytics
 
