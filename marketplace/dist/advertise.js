@@ -13,7 +13,7 @@ const mail=plan=>'mailto:'+email+'?subject='+encodeURIComponent('Sponsorship: '+
 const request=plan=>email?mail(plan):contact+(contact.includes('?')?'&':'?')+(plan?'plan='+encodeURIComponent(plan.id||''):'');
 $('contact-link').href=request(null);if(email){$('contact-link').textContent='Email '+email;$('contact-link').removeAttribute('target')}
 const code=site?.analytics?.goatcounter;
-if(code&&/^[a-z0-9-]+$/.test(code)){window.goatcounter={path:()=>location.pathname||'/'};const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://'+code+'.goatcounter.com/count';document.head.append(s)}
+if(code&&/^[a-z0-9-]+$/.test(code)){window.goatcounter={path:()=>location.pathname||'/'};const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.v4.js';s.integrity='sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+';s.crossOrigin='anonymous';s.dataset.goatcounter='https://'+code+'.goatcounter.com/count';document.head.append(s)}
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
 const plans=(Array.isArray(ad.plans)?ad.plans:[]).map(plan=>{
  const card=el('article','ad-plan');card.append(el('h2','',plan.name),el('p','',plan.summary));

@@ -38,7 +38,15 @@ Plans, prices, and checkout links for the [Advertise page](dist/advertise.html) 
 
 ## Analytics
 
-Analytics is off by default. To turn it on, create a site on [GoatCounter](https://www.goatcounter.com/) and put its code (the `mysite` in `mysite.goatcounter.com`) in `site.json` under `analytics.goatcounter`. GoatCounter uses no cookies. The site then counts page views by path only (search terms are not sent), clicks to developer websites as `click/<app>`, sponsored clicks as `sponsored-click/<app>`, and Advertise plan clicks as `advertise/<plan>`.
+Analytics is off by default. GoatCounter doesn't count visits from localhost, so check it on the live site. To turn it on, create a site on [GoatCounter](https://www.goatcounter.com/) and put its code (the `mysite` in `mysite.goatcounter.com`) in `site.json` under `analytics.goatcounter`. GoatCounter uses no cookies. The site then counts page views by path only (search terms are not sent), clicks to developer websites as `click/<app>`, sponsored clicks as `sponsored-click/<app>`, and Advertise plan clicks as `advertise/<plan>`.
+
+## Security headers
+
+Each page carries a Content Security Policy in a `<meta>` tag, and `dist/vercel.json` sends the same policy as a header along with `frame-ancestors 'none'`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, and `Permissions-Policy`. The policy allows scripts only from this site and GoatCounter, styles from this site and Google Fonts, and no inline scripts or styles; `check-site.py` fails if a page adds either. The GoatCounter script is pinned to `count.v4.js` with a Subresource Integrity hash, so a changed copy will not run. To add another external service, update the policy in all three HTML pages and `vercel.json`.
+
+## Privacy and sponsor terms
+
+`dist/privacy.html` describes what the site collects. Sponsor terms are on the Advertise page under `#terms`. Update both if you change analytics, hosting, or how sponsorship is sold.
 
 ## New apps
 

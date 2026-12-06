@@ -2,38 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.goatcounter.com; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Advertise — Awesome Mac</title>
 <meta name="description" content="Put your Mac app in front of people looking for their next favorite app. Sponsored spots on the Awesome Mac app collection.">
 <meta name="theme-color" content="#f7f8fc">
-<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
-<style>
-.ad-page{max-width:980px;margin:0 auto;padding:36px 16px 60px}
-.ad-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:48px}
-.ad-top .brand{padding:0;font-size:19px}
-.ad-top .brandmark{width:36px;height:36px;border-radius:11px}
-.ad-top .brandmark svg{width:23px;height:23px}
-.ad-hero h1{font:800 clamp(30px,5vw,46px)/1.08 'Manrope',sans-serif;letter-spacing:-1.6px;margin:12px 0 16px}
-.ad-hero h1 span{color:var(--purple)}
-.ad-hero p{font-size:15px;line-height:1.7;color:#6f7283;max-width:620px;margin:0}
-.ad-stats{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 46px}
-.ad-stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;min-width:150px}
-.ad-stat strong{display:block;font:750 22px 'Manrope',sans-serif;letter-spacing:-.6px}
-.ad-stat span{font-size:12px;color:var(--muted)}
-.ad-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.ad-plan{background:#fff;border:1px solid #e8e9f0;border-radius:14px;padding:22px 20px;display:flex;flex-direction:column}
-.ad-plan h2{font:750 18px 'Manrope',sans-serif;letter-spacing:-.5px;margin:0 0 8px}
-.ad-plan>p{font-size:13px;line-height:1.6;color:#6f7283;margin:0 0 14px}
-.ad-plan ul{list-style:none;padding:0;margin:0 0 20px;font-size:13px;color:#4c4f60;display:grid;gap:8px}
-.ad-plan li::before{content:"✓";color:var(--purple);font-weight:700;margin-right:8px}
-.ad-price{font:750 24px 'Manrope',sans-serif;letter-spacing:-.6px;margin:auto 0 14px}
-.ad-price small{font:500 12px 'DM Sans',sans-serif;color:var(--muted);letter-spacing:0}
-.ad-plan .button{width:100%;font-size:13px}
-.ad-rules{margin-top:46px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 22px 8px}
-.ad-rules h2{font:750 17px 'Manrope',sans-serif;margin:0 0 12px}
-.ad-rules li{font-size:13px;line-height:1.7;color:#5c5f70;margin-bottom:8px}
-.ad-foot{margin-top:30px;font-size:12px;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
-.ad-foot a{color:var(--purple)}
-</style>
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css">
 </head>
 <body>
 <div class="ad-page">
@@ -48,7 +22,17 @@
 <li>Click counts are cookie-free and contain no personal data. Sponsors can ask for the numbers for their placement.</li>
 <li>Misleading, unsafe, or off-topic apps aren't accepted.</li>
 </ul></section>
-<p class="ad-foot"><span>Questions? <a id="contact-link" href="https://github.com/balaji-sivasakthi/awesome-mac-apps/issues/new?template=sponsorship.yml">Open a sponsorship request</a></span><a href="./">Browse the apps</a></p>
+<section class="ad-rules" id="terms"><h2>Sponsor terms</h2><ul>
+<li><strong>Booking.</strong> A placement is confirmed once its dates are agreed by email and payment is received. It runs from the start date to the end date shown in sponsors.json.</li>
+<li><strong>What you get.</strong> The placement described for your option, for the agreed dates. Traffic, clicks, installs, and sales are not guaranteed.</li>
+<li><strong>Cancellations and refunds.</strong> Cancel before the start date for a full refund. Once a placement has started it is not refundable, except as described below.</li>
+<li><strong>Removal.</strong> We may decline any booking, and may remove a running placement if the app becomes unavailable, misleading, unsafe, or breaks these terms. If we remove it for a reason that isn't your fault, you get a refund for the unused days.</li>
+<li><strong>Your materials.</strong> You confirm you have the right to the name, logo, screenshot, and tagline you send, and you let us show them on this site for the placement. Taglines must be factual.</li>
+<li><strong>Labelling.</strong> Every placement is shown as Sponsored. Sponsorship does not change the open lists on GitHub or how other apps are described.</li>
+<li><strong>Taxes and invoices.</strong> Prices exclude any applicable taxes. Invoices are available on request.</li>
+<li><strong>Changes.</strong> These terms may be updated; the version in place when you book applies to that booking.</li>
+</ul></section>
+<p class="ad-foot"><span>Questions? <a id="contact-link" href="https://github.com/balaji-sivasakthi/awesome-mac-apps/issues/new?template=sponsorship.yml">Open a sponsorship request</a></span><a href="#terms">Sponsor terms</a><a href="privacy.html">Privacy</a><a href="./">Browse the apps</a></p>
 </div>
 <script src="advertise.js" defer></script>
 </body></html>

@@ -36,6 +36,10 @@ assert not site['advertise'].get('email') or re.fullmatch(r'[^\s@<>"]+@[^\s@<>"]
 for plan in site['advertise']['plans']:
  assert plan['id'] and plan['name'] and plan['summary'],plan
  assert not plan.get('checkout') or plan['checkout'].startswith('https://'),('checkout must be https',plan['id'])
-for asset in ['index.html','styles.css','app.js','logo.svg','notchdude-logo.webp','notchdude-app.jpg','advertise.html','advertise.js','sponsors.json','site.json']:
+for asset in ['index.html','styles.css','app.js','logo.svg','notchdude-logo.webp','notchdude-app.jpg','advertise.html','advertise.js','sponsors.json','site.json','pages.css','privacy.html','vercel.json']:
  assert (root/'dist'/asset).is_file(),asset
+for page in ['index.html','advertise.html','privacy.html']:
+ html=(root/'dist'/page).read_text()
+ assert 'Content-Security-Policy' in html,(page,'missing CSP meta')
+ assert '<style' not in html and ' style="' not in html and not re.search(r'<script(?![^>]*\bsrc=)',html),(page,'inline style or script would break the CSP')
 print(f'Site checks passed: {len(apps)} records, unique IDs, added dates, preserved exclusions, clean URLs, sponsor and site config, and complete assets.')
