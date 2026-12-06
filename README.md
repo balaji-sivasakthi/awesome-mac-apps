@@ -2,7 +2,7 @@
 
 Mac apps for everyday work, creative projects, and development — collected in one place by [Balaji Sivasakthi](https://github.com/balaji-sivasakthi).
 
-[Submit your app](CONTRIBUTING.md#submit-your-app) · [Suggest an app](https://github.com/balaji-sivasakthi/awesome-mac-apps/issues/new?template=app-suggestion.yml) · [Developer guidelines](CONTRIBUTING.md) · [Run the marketplace locally](marketplace/README.md) · [Command-line apps](command-line-apps.md) · [Editor plugins](editor-plugin.md) · [Sponsor](https://github.com/sponsors/balaji-sivasakthi)
+[Submit your app](CONTRIBUTING.md#submit-your-app) · [Suggest an app](https://github.com/balaji-sivasakthi/curated-mac-apps/issues/new?template=app-suggestion.yml) · [Developer guidelines](CONTRIBUTING.md) · [Run the marketplace locally](marketplace/README.md) · [Command-line apps](command-line-apps.md) · [Editor plugins](editor-plugin.md) · [Sponsor](https://github.com/sponsors/balaji-sivasakthi)
 
 [![Sponsor balaji-sivasakthi](https://img.shields.io/badge/Sponsor-%E2%9D%A4-ea4aaa?logo=githubsponsors&logoColor=white&style=for-the-badge)](https://github.com/sponsors/balaji-sivasakthi)
 
@@ -3120,7 +3120,7 @@ Tools for backing up files, syncing preferences, and restoring data.
 
 ## Third Party App Markets
 
-Choose official downloads and support the people building the apps. If a listing points to pirated software or an unofficial download, [report it here](https://github.com/balaji-sivasakthi/awesome-mac-apps/issues/new?template=correction.yml).
+Choose official downloads and support the people building the apps. If a listing points to pirated software or an unofficial download, [report it here](https://github.com/balaji-sivasakthi/curated-mac-apps/issues/new?template=correction.yml).
 
 ### Package Managers
 
@@ -3168,7 +3168,7 @@ Choose official downloads and support the people building the apps. If a listing
 
 ## Contributing
 
-Built an app, tool, or plugin for Mac? I'd like to hear about it. Read the [submission guide](CONTRIBUTING.md), [suggest an app](https://github.com/balaji-sivasakthi/awesome-mac-apps/issues/new?template=app-suggestion.yml), or send a pull request. Keep the description short, explain what’s free or paid, and let me know if you’re involved with the project. List changes also need a rebuilt [marketplace catalog](marketplace/README.md#refresh-the-app-catalog) in the same pull request, or the website will not show the new entry.
+Built an app, tool, or plugin for Mac? I'd like to hear about it. Read the [submission guide](CONTRIBUTING.md), [suggest an app](https://github.com/balaji-sivasakthi/curated-mac-apps/issues/new?template=app-suggestion.yml), or send a pull request. Keep the description short, explain what’s free or paid, and let me know if you’re involved with the project. List changes also need a rebuilt [marketplace catalog](marketplace/README.md#refresh-the-app-catalog) in the same pull request, or the website will not show the new entry.
 
 ## License
 
