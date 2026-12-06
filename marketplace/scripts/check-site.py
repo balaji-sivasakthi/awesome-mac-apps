@@ -2,6 +2,7 @@ from pathlib import Path
 import json,re
 import hashlib
 from urllib.parse import urlsplit
+import xml.etree.ElementTree as ET
 root=Path(__file__).resolve().parents[1]
 data=json.loads((root/'dist/catalog.json').read_text())
 apps=data['apps']
@@ -17,6 +18,18 @@ assert icon_manifest.get('schemaVersion')==1
 icon_records=icon_manifest.get('icons',{})
 website_favicon_ids=set(icon_manifest.get('websiteFaviconScanned',[]))
 def logo_dimensions(data):
+ if data.lstrip().startswith((b'<svg',b'<?xml')):
+  try:root=ET.fromstring(data)
+  except ET.ParseError:return None
+  if root.tag.rsplit('}',1)[-1]!='svg':return None
+  values=re.split(r'[ ,]+',root.get('viewBox','').strip())
+  if len(values)==4:
+   try:return float(values[2]),float(values[3])
+   except ValueError:return None
+  def number(value):
+   match=re.match(r'\s*(\d+(?:\.\d+)?)',value or '')
+   return float(match.group(1)) if match else 0
+  return number(root.get('width')),number(root.get('height'))
  if data.startswith(b'\x89PNG\r\n\x1a\n'):return int.from_bytes(data[16:20],'big'),int.from_bytes(data[20:24],'big')
  if data.startswith(b'RIFF') and data[8:12]==b'WEBP' and data[12:16]==b'VP8X':return int.from_bytes(data[24:27],'little')+1,int.from_bytes(data[27:30],'little')+1
  if data.startswith(b'\xff\xd8\xff'):
@@ -52,11 +65,13 @@ for app in apps:
  assert icon.is_relative_to((root/'dist').resolve()) and icon.is_file(),('missing or unsafe icon path',app['name'])
  data_bytes=icon.read_bytes()
  assert hashlib.sha256(data_bytes).hexdigest()==record['sha256'],('icon checksum mismatch',app['name'])
- assert data_bytes.startswith(b'\x89PNG\r\n\x1a\n') or data_bytes.startswith(b'\xff\xd8\xff') or (data_bytes.startswith(b'RIFF') and data_bytes[8:12]==b'WEBP') or data_bytes.startswith(b'\x00\x00\x01\x00'),('invalid icon image',app['name'])
+ is_svg=data_bytes.lstrip().startswith((b'<svg',b'<?xml')) and logo_dimensions(data_bytes)
+ assert data_bytes.startswith(b'\x89PNG\r\n\x1a\n') or data_bytes.startswith(b'\xff\xd8\xff') or (data_bytes.startswith(b'RIFF') and data_bytes[8:12]==b'WEBP') or data_bytes.startswith(b'\x00\x00\x01\x00') or is_svg,('invalid icon image',app['name'])
  if record.get('method') in {'website-site-logo','website-site-image'}:
   dimensions=logo_dimensions(data_bytes)
   max_ratio=2.0 if record.get('method')=='website-site-logo' else 1.35
-  assert dimensions and min(dimensions)>=128 and max(dimensions)/min(dimensions)<=max_ratio,('site image must be high resolution and app-like',app['name'])
+  min_size=24 if is_svg else 128
+  assert dimensions and min(dimensions)>=min_size and max(dimensions)/min(dimensions)<=max_ratio,('site image must be high resolution and app-like',app['name'])
 for app in apps:
  assert app['name'] and app['description'] and app['category']
  assert urlsplit(app['url']).scheme in ('https','http')

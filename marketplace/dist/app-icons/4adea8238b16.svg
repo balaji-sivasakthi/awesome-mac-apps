@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="512" height="421.941" viewBox="0 0 307 253">
+    <title>icon_alone</title>
+    <defs>
+        <rect id="path-2" x="0" y="0" width="250" height="253" rx="53" />
+        <rect id="path-4" x="0" y="0" width="219" height="223" rx="42" />
+        <rect id="path-6" x="-16" y="-8" width="246" height="78" />
+        <path d="M125.172755,124.613832 C114.973934,123.60747 95.2040484,135.113987 65.8630983,159.133383 C89.21774,133.154388 100.895061,113.489513 100.895061,100.138758 C100.895061,86.7880031 85.4802524,63.089513 54.6506354,29.0432879 C90.6156582,60.1235522 114.123031,75.6636843 125.172755,75.6636843 C136.222479,75.6636843 153.566395,66.570251 177.204503,48.3833845 C158.701801,70.4805246 149.450449,87.7323159 149.450449,100.138758 C149.450449,112.545201 164.865258,136.243691 195.694875,171.234228 C158.87895,141.160326 135.371576,125.620194 125.172755,124.613832 Z" id="path-8" />
+        <path d="M77.8507283,213.042773 C72.464834,212.511324 62.0245573,218.587799 46.5298983,231.272199 C58.8632484,217.552955 65.0299235,207.168133 65.0299235,200.117734 C65.0299235,193.067336 56.889519,180.552403 40.60871,162.572936 C59.6014749,178.986109 72.015481,187.192695 77.8507283,187.192695 C83.6859756,187.192695 92.8451224,182.390545 105.328168,172.786245 C95.5570782,184.455521 90.6715331,193.566018 90.6715331,200.117734 C90.6715331,206.669451 98.8119376,219.184384 115.092747,237.662533 C95.6506287,221.78081 83.2366226,213.574223 77.8507283,213.042773 Z" id="path-10" />
+        <path d="M35.4423695,143.941129 C31.8326744,143.584945 24.8354676,147.657476 14.4507493,156.158723 C22.7167181,146.96391 26.8497024,140.00387 26.8497024,135.278603 C26.8497024,130.553336 21.3938994,122.165668 10.4822934,110.1156 C23.2114869,121.115918 31.5315122,126.616077 35.4423695,126.616077 C39.3532267,126.616077 45.4918038,123.397615 53.8581006,116.96069 C47.3093912,124.781588 44.0350365,130.887559 44.0350365,135.278603 C44.0350365,139.669647 49.4908396,148.057315 60.4024456,160.441607 C47.37209,149.797473 39.0520646,144.297314 35.4423695,143.941129 Z" id="path-12" />
+        </defs>
+    <g id="icon_alone" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Group-4" transform="translate(0.000000, 0.285026)">
+            <mask id="mask-3" fill="white">
+                <use ns1:href="#path-2" />
+            </mask>
+            <use id="Rectangle-Copy-3" fill="#FFFFFF" ns1:href="#path-2" />
+            <g id="Group-3" mask="url(#mask-3)">
+                <g transform="translate(15.000000, 14.714974)">
+                    <mask id="mask-5" fill="white">
+                        <use ns1:href="#path-4" />
+                    </mask>
+                    <use id="Rectangle" stroke="none" fill="#0495F7" fill-rule="evenodd" ns1:href="#path-4" />
+                    <g id="Rectangle" stroke="none" fill="none" mask="url(#mask-5)">
+                        <use fill="black" fill-opacity="1" ns1:href="#path-6" />
+                        <use fill-opacity="0.739483173" fill="#FFFFFF" fill-rule="evenodd" ns1:href="#path-6" />
+                    </g>
+                    <rect id="Rectangle-Copy-4" stroke="none" fill-opacity="0.387128497" fill="#FFFFFF" fill-rule="evenodd" mask="url(#mask-5)" x="141" y="70" width="7" height="154" />
+                    <rect id="Rectangle-Copy-6" stroke="none" fill-opacity="0.387128497" fill="#FFFFFF" fill-rule="evenodd" mask="url(#mask-5)" x="0" y="119" width="219" height="7" />
+                    <rect id="Rectangle-Copy-7" stroke="none" fill-opacity="0.387128497" fill="#FFFFFF" fill-rule="evenodd" mask="url(#mask-5)" x="0" y="168" width="219" height="7" />
+                    <rect id="Rectangle-Copy-5" stroke="none" fill-opacity="0.387128497" fill="#FFFFFF" fill-rule="evenodd" mask="url(#mask-5)" x="71" y="70" width="7" height="154" />
+                </g>
+            </g>
+        </g>
+        <g id="stars" transform="translate(82.000000, 0.000000)">
+            <g id="Star" transform="translate(125.172755, 100.138758) rotate(45.000000) translate(-125.172755, -100.138758) ">
+                <use fill="black" fill-opacity="1" ns1:href="#path-8" />
+                <use fill-opacity="0.936407343" fill="#FFE67E" fill-rule="evenodd" ns1:href="#path-8" />
+            </g>
+            <g id="Star-Copy" transform="translate(77.850728, 200.117734) rotate(45.000000) translate(-77.850728, -200.117734) ">
+                <use fill="black" fill-opacity="1" ns1:href="#path-10" />
+                <use fill-opacity="0.894012238" fill="#FFE67E" fill-rule="evenodd" ns1:href="#path-10" />
+            </g>
+            <g id="Star-Copy-2" transform="translate(35.442369, 135.278603) rotate(45.000000) translate(-35.442369, -135.278603) ">
+                <use fill="black" fill-opacity="1" ns1:href="#path-12" />
+                <use fill-opacity="0.899721372" fill="#FFE67E" fill-rule="evenodd" ns1:href="#path-12" />
+            </g>
+        </g>
+    </g>
+</svg>

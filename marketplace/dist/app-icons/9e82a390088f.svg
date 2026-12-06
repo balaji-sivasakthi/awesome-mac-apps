@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="391.529" viewBox="0 0 34 26">
+    <title>contact-us-icon</title>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="contact-us-icon" transform="translate(1.4545, 1.5455)" stroke="#5576EA" stroke-width="2">
+            <g id="mail">
+                <path d="M0,2 L0,20.9090909 C1.3527075e-16,22.0136604 0.8954305,22.9090909 2,22.9090909 L29.0909091,22.9090909 C30.1954786,22.9090909 31.0909091,22.0136604 31.0909091,20.9090909 L31.0909091,2 C31.0909091,0.8954305 30.1954786,-2.02906125e-16 29.0909091,0 L2,0 C0.8954305,2.02906125e-16 -1.3527075e-16,0.8954305 0,2 Z" id="Path-31" />
+                <path d="M3.27272727,3.27272727 L12.7170274,12.7170274 C14.2791246,14.2791246 16.8117845,14.2791246 18.3738817,12.7170274 L27.8181818,3.27272727 L27.8181818,3.27272727" id="Path-82" stroke-linecap="round" stroke-linejoin="round" />
+                <line x1="3.27272727" y1="15.5454545" x2="9" y2="9.81818182" id="Path-83" fill="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M27.8181818,15.5454545 L22.0909091,9.81818182" id="Path-83-Copy" fill="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+        </g>
+    </g>
+</svg>

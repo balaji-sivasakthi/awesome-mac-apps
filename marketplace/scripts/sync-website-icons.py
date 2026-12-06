@@ -13,11 +13,14 @@ from threading import Lock
 from urllib.error import HTTPError, URLError
 from urllib.parse import urljoin, urlsplit
 from urllib.request import Request, urlopen
+from xml.sax.saxutils import escape, quoteattr
+import base64
 import hashlib
 import json
 import re
 import sys
 import time
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 DIST = ROOT / 'marketplace' / 'dist'
@@ -64,9 +67,36 @@ class PageMetadata(HTMLParser):
         self.links = []
         self.images = []
         self.meta_images = []
+        self.anchors = []
+        self.anchor_stack = []
+        self.inline_svgs = []
+        self.svg_depth = 0
+        self.svg_parts = []
+        self.svg_label = ''
+        self.header_depth = 0
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if not self.svg_depth and tag in {'header','nav'}:
+            self.header_depth += 1
+        if self.svg_depth:
+            tag = SVG_TAG_CASE.get(tag.lower(), tag)
+            attrs = {SVG_ATTR_CASE.get(key.lower(), key): value for key, value in attrs.items()}
+            self.svg_parts.append(self._svg_open_tag(tag, attrs))
+            if tag == 'svg':
+                self.svg_depth += 1
+            return
+        if tag == 'svg':
+            self.svg_depth = 1
+            attrs = {SVG_ATTR_CASE.get(key.lower(), key): value for key, value in attrs.items()}
+            self.svg_parts = [self._svg_open_tag(tag, attrs)]
+            inherited = ' '.join(anchor[1] + ' ' + anchor[2] for anchor in self.anchor_stack)
+            self.svg_label = ' '.join(str(attrs.get(key) or '') for key in ('aria-label','class','id','role')) + ' ' + inherited
+            if self.header_depth:
+                self.svg_label += ' headernav'
+            return
+        if tag == 'a' and attrs.get('href'):
+            self.anchor_stack.append([attrs['href'], '', (attrs.get('aria-label') or '') + ' ' + (attrs.get('class') or '')])
         if tag == 'title':
             self.in_title = True
         if tag == 'link':
@@ -83,11 +113,12 @@ class PageMetadata(HTMLParser):
                 self.links.append((0, href, 'apple-touch-icon'))
             elif 'manifest' in rel:
                 self.links.append((1, href, 'manifest'))
-            elif 'icon' in rel and 'svg' not in (attrs.get('type') or '').lower():
-                large = max(sizes or [0]) >= 128
+            elif 'icon' in rel:
+                large = max(sizes or [0]) >= 128 or 'svg' in (attrs.get('type') or '').lower()
                 self.links.append((2 if large else 3, href, 'large-site-icon' if large else 'favicon'))
         if tag == 'img' and attrs.get('src'):
             label = ' '.join(str(attrs.get(key) or '') for key in ('alt', 'class', 'id'))
+            label += ' ' + ' '.join(anchor[1] + ' ' + anchor[2] for anchor in self.anchor_stack)
             self.images.append((attrs.get('src'), attrs.get('srcset', ''), label))
         if tag == 'meta':
             key = (attrs.get('property') or attrs.get('name') or '').lower()
@@ -96,12 +127,72 @@ class PageMetadata(HTMLParser):
                 self.meta_images.append((value, key))
 
     def handle_endtag(self, tag):
+        if self.svg_depth:
+            tag = SVG_TAG_CASE.get(tag.lower(), tag)
+            self.svg_parts.append(f'</{tag}>')
+            if tag == 'svg':
+                self.svg_depth -= 1
+                if self.svg_depth == 0:
+                    self.inline_svgs.append((''.join(self.svg_parts), self.svg_label))
+                    self.svg_parts = []
+            return
         if tag == 'title':
             self.in_title = False
+        if tag == 'a' and self.anchor_stack:
+            self.anchors.append(tuple(self.anchor_stack.pop()))
+        if tag in {'header','nav'} and self.header_depth:
+            self.header_depth -= 1
 
     def handle_data(self, data):
+        if self.svg_depth:
+            self.svg_parts.append(escape(data))
+            return
         if self.in_title:
             self.title += data
+        for anchor in self.anchor_stack:
+            anchor[1] += data
+
+    @staticmethod
+    def _svg_open_tag(tag, attrs):
+        rendered = ''.join(f' {key}={quoteattr(str(value))}' for key, value in attrs.items() if value is not None)
+        return f'<{tag}{rendered}>'
+
+
+def same_site(host, base_host):
+    host = (host or '').lower().removeprefix('www.')
+    base_host = (base_host or '').lower().removeprefix('www.')
+    return bool(host and base_host and (host == base_host or host.endswith('.' + base_host)))
+
+
+def docs_link_candidates(page_url, metadata):
+    """Select a few documentation/help links from the official homepage."""
+    hints = re.compile(r'\b(docs?|documentation|guides?|manuals?|help|support|reference|tutorials?|wiki|getting[- ]started|developer)\b', re.I)
+    candidates = []
+    base_host = urlsplit(page_url).hostname
+    for href, label, attrs in metadata.anchors:
+        absolute = urljoin(page_url, href.strip())
+        parsed = urlsplit(absolute)
+        if parsed.scheme != 'https' or not same_site(parsed.hostname, base_host):
+            continue
+        text = (label + ' ' + attrs + ' ' + parsed.path).strip()
+        match = hints.search(text)
+        if not match:
+            continue
+        score = 0 if re.search(r'\b(documentation|docs?)\b', text, re.I) else 1
+        candidates.append((score, absolute))
+    return [url for _, url in sorted(set(candidates))[:2]]
+
+
+def guessed_doc_candidates(page_url):
+    """Probe a few standard docs routes when the homepage hides its navigation."""
+    parsed = urlsplit(page_url)
+    base_host = (parsed.hostname or '').removeprefix('www.')
+    origin = f'{parsed.scheme}://{parsed.netloc}'
+    candidates = [urljoin(origin, path) for path in ('/docs/', '/documentation/', '/help/')]
+    candidates.append(urljoin(page_url.rstrip('/') + '/', 'docs/'))
+    if base_host and not base_host.startswith('docs.'):
+        candidates.append(f'{parsed.scheme}://docs.{base_host}/')
+    return candidates
 
 
 def polite_request(url, accept, timeout=8, limit=MAX_PAGE_BYTES):
@@ -186,7 +277,13 @@ def page_icon_candidates(page_url, metadata, allow_favicons=False):
 
 
 def fetch_icon(url):
-    data, content_type, _ = polite_request(url, 'image/png, image/jpeg, image/webp, image/x-icon, image/vnd.microsoft.icon', timeout=4, limit=MAX_ICON_BYTES)
+    prefix = 'data:image/svg+xml;base64,'
+    if url.startswith(prefix):
+        try:
+            return sanitize_svg(base64.b64decode(url[len(prefix):], validate=True)), 'svg'
+        except (ValueError, base64.binascii.Error) as exc:
+            raise ValueError('Invalid inline SVG logo') from exc
+    data, content_type, _ = polite_request(url, 'image/png, image/jpeg, image/webp, image/svg+xml, image/x-icon, image/vnd.microsoft.icon', timeout=4, limit=MAX_ICON_BYTES)
     if content_type == 'image/png' and data.startswith(b'\x89PNG\r\n\x1a\n'):
         return data, 'png'
     if content_type in {'image/jpeg', 'image/jpg'} and data.startswith(b'\xff\xd8\xff'):
@@ -195,10 +292,83 @@ def fetch_icon(url):
         return data, 'webp'
     if content_type in {'image/x-icon', 'image/vnd.microsoft.icon', 'image/ico', 'application/octet-stream'} and data.startswith(b'\x00\x00\x01\x00'):
         return data, 'ico'
+    if 'svg' in content_type or data.lstrip().startswith((b'<svg', b'<?xml')):
+        return sanitize_svg(data), 'svg'
     raise ValueError(f'Unsupported or invalid app icon format: {content_type}')
 
 
+SVG_NS = 'http://www.w3.org/2000/svg'
+ET.register_namespace('', SVG_NS)
+SVG_TAGS = {'svg','g','path','rect','circle','ellipse','line','polyline','polygon','defs','symbol','linearGradient','radialGradient','stop','clipPath','mask','use','title','desc','text','tspan'}
+SVG_ATTRS = {'xmlns','viewBox','width','height','fill','fill-rule','fill-opacity','stroke','stroke-width','stroke-linecap','stroke-linejoin','stroke-dasharray','stroke-dashoffset','stroke-opacity','opacity','transform','d','x','y','x1','y1','x2','y2','cx','cy','r','rx','ry','points','offset','stop-color','stop-opacity','gradientUnits','gradientTransform','preserveAspectRatio','id','class','clip-path','clip-rule','mask','role','aria-label','focusable','shape-rendering','vector-effect','href','style','font-size','font-family','font-weight','text-anchor','dominant-baseline','letter-spacing'}
+SVG_TAG_CASE = {tag.lower(): tag for tag in SVG_TAGS}
+SVG_ATTR_CASE = {name.lower(): name for name in SVG_ATTRS}
+
+
+def svg_dimensions(data):
+    try:
+        root = ET.fromstring(data)
+    except ET.ParseError as exc:
+        raise ValueError('Invalid SVG') from exc
+    if root.tag.rsplit('}', 1)[-1] != 'svg':
+        raise ValueError('SVG root element is missing')
+    view_box = re.split(r'[ ,]+', root.get('viewBox', '').strip())
+    if len(view_box) == 4:
+        try:
+            width, height = float(view_box[2]), float(view_box[3])
+        except ValueError as exc:
+            raise ValueError('Invalid SVG viewBox') from exc
+    else:
+        def number(value):
+            match = re.match(r'\s*(\d+(?:\.\d+)?)', value or '')
+            return float(match.group(1)) if match else 0
+        width, height = number(root.get('width')), number(root.get('height'))
+    if width <= 0 or height <= 0:
+        raise ValueError('SVG has no usable dimensions')
+    return width, height
+
+
+def sanitize_svg(data):
+    """Keep only local, inert vector artwork before serving SVG through an img."""
+    if re.search(br'<!DOCTYPE|<!ENTITY', data, re.I):
+        raise ValueError('SVG declarations are not accepted')
+    width, height = svg_dimensions(data)
+    root = ET.fromstring(data)
+    def clean(element, is_root=False):
+        tag = element.tag.rsplit('}', 1)[-1]
+        if tag not in SVG_TAGS:
+            return False
+        for child in list(element):
+            if not clean(child):
+                element.remove(child)
+        for key, value in list(element.attrib.items()):
+            name = key.rsplit('}', 1)[-1]
+            if name not in SVG_ATTRS:
+                del element.attrib[key]; continue
+            if name == 'href' and not value.startswith('#'):
+                del element.attrib[key]; continue
+            if re.search(r'url\((?!\s*[\'"]?#)[^)]*\)', value, re.I):
+                del element.attrib[key]; continue
+            if name == 'style' and re.search(r'@|expression\s*\(|javascript:|https?://', value, re.I):
+                del element.attrib[key]
+        return True
+    if not clean(root, True):
+        raise ValueError('Unsupported SVG content')
+    if not root.get('viewBox'):
+        root.set('viewBox', f'0 0 {width:g} {height:g}')
+    if root.tag == 'svg' and not root.get('xmlns'):
+        root.set('xmlns', SVG_NS)
+    # Normalize an intrinsic size so browsers render the viewBox predictably.
+    root.set('width', '512')
+    root.set('height', f'{512 * height / width:.3f}')
+    clean_data = ET.tostring(root, encoding='utf-8', xml_declaration=True)
+    return clean_data
+
+
 def image_dimensions(data, extension):
+    if extension == 'svg':
+        width, height = svg_dimensions(data)
+        return int(round(width)), int(round(height))
     if extension == 'png' and data.startswith(b'\x89PNG\r\n\x1a\n'):
         return int.from_bytes(data[16:20], 'big'), int.from_bytes(data[20:24], 'big')
     if extension == 'webp' and data[12:16] == b'VP8X':
@@ -222,9 +392,6 @@ def large_logo_candidates(page_url, metadata, app_name, broad=False):
     candidates = []
     for src, srcset, label in metadata.images:
         label_key = title_key(label)
-        named_logo = any(word in label_key for word in ('logo', 'icon', 'appicon'))
-        if not named_logo and not broad:
-            continue
         choices = [(src, 0)]
         for item in srcset.split(','):
             fields = item.strip().split()
@@ -234,7 +401,11 @@ def large_logo_candidates(page_url, metadata, app_name, broad=False):
         for url, size in choices:
             absolute = urljoin(page_url, url)
             if urlsplit(absolute).scheme == 'https':
-                named_app = app_key in label_key or app_key in title_key(urlsplit(absolute).path)
+                path_key = title_key(urlsplit(absolute).path)
+                named_logo = any(word in label_key + path_key for word in ('logo', 'icon', 'appicon', 'brand'))
+                if not named_logo and app_key not in label_key + path_key and not broad:
+                    continue
+                named_app = app_key in label_key or app_key in path_key
                 priority = 0 if named_app or 'appicon' in label_key else 1 if named_logo else 5
                 candidates.append((priority, -size, absolute, 'site-logo' if named_logo else 'site-image'))
     if broad:
@@ -242,12 +413,19 @@ def large_logo_candidates(page_url, metadata, app_name, broad=False):
             absolute = urljoin(page_url, url)
             if urlsplit(absolute).scheme == 'https':
                 candidates.append((2 + index, 0, absolute, 'site-image'))
+    for inline_svg, label in metadata.inline_svgs:
+        label_key = title_key(label)
+        if any(word in label_key for word in ('logo', 'brand', 'icon')) or app_key in label_key or ('headernav' in label_key and len(inline_svg) >= 200):
+            encoded = base64.b64encode(inline_svg.encode('utf-8')).decode('ascii')
+            priority = 0 if app_key in label_key else 1 if any(word in label_key for word in ('logo','brand','icon')) else 4
+            candidates.append((priority, 0, 'data:image/svg+xml;base64,' + encoded, 'site-logo'))
     for priority, absolute, method in page_icon_candidates(page_url, metadata):
         candidates.append((2 + priority, 0, absolute, method))
-    return [(url, method) for _, _, url, method in sorted(set(candidates))[:8]]
+    limit = 8 if broad else 4
+    return [(url, method) for _, _, url, method in sorted(set(candidates))[:limit]]
 
 
-def save_manifest(icons, scanned=None, favicon_scanned=None, logo_scanned=None):
+def save_manifest(icons, scanned=None, favicon_scanned=None, logo_scanned=None, docs_scanned=None):
     current = json.loads(MANIFEST.read_text())
     if scanned is not None:
         current['websiteScanned'] = sorted(scanned)
@@ -255,6 +433,8 @@ def save_manifest(icons, scanned=None, favicon_scanned=None, logo_scanned=None):
         current['websiteFaviconScanned'] = sorted(favicon_scanned)
     if logo_scanned is not None:
         current['websiteLogoScanned'] = sorted(logo_scanned)
+    if docs_scanned is not None:
+        current['websiteDocsScanned'] = sorted(docs_scanned)
     current['icons'] = icons
     temporary = MANIFEST.with_suffix('.json.tmp')
     temporary.write_text(json.dumps(current, ensure_ascii=False, indent=2) + '\n')
@@ -268,16 +448,21 @@ def main():
     allow_favicons = '--favicons' in sys.argv
     allow_logos = '--logos' in sys.argv
     allow_smart = '--smart' in sys.argv
+    allow_docs = '--docs' in sys.argv
+    requested_ids = next((set(arg.partition('=')[2].split(',')) for arg in sys.argv if arg.startswith('--ids=')), None)
     scanned = set(manifest.get('websiteScanned', []))
     favicon_scanned = set(manifest.get('websiteFaviconScanned', []))
     logo_scanned = set(manifest.get('websiteLogoScanned', []))
-    page_scanned = favicon_scanned if allow_favicons else logo_scanned if (allow_logos or allow_smart) else scanned
+    docs_scanned = set(manifest.get('websiteDocsScanned', []))
+    page_scanned = docs_scanned if allow_docs else favicon_scanned if allow_favicons else logo_scanned if (allow_logos or allow_smart) else scanned
     candidates = [
         app for app in apps
-        if (app['id'] not in icons or
-            (allow_logos and icons[app['id']].get('method') == 'website-favicon') or
-            (allow_smart and icons[app['id']].get('method') in {'website-site-logo', 'website-site-image'}))
+        if ((app['id'] not in icons) if allow_docs else
+            (app['id'] not in icons or
+             (allow_logos and icons[app['id']].get('method') == 'website-favicon') or
+             (allow_smart and icons[app['id']].get('method') in {'website-site-logo', 'website-site-image'})))
         and app['id'] not in page_scanned and not ignored_host(urlsplit(app.get('url') or '').hostname)
+        and (requested_ids is None or app['id'] in requested_ids)
     ]
     total_existing_bytes = sum(
         (DIST / entry['path']).stat().st_size
@@ -292,7 +477,7 @@ def main():
         nonlocal new_bytes
         page_url = app.get('url') or ''
         parsed_url = urlsplit(page_url)
-        if (allow_favicons or allow_logos or allow_smart) and parsed_url.scheme == 'http':
+        if (allow_favicons or allow_logos or allow_smart or allow_docs) and parsed_url.scheme == 'http':
             page_url = parsed_url._replace(scheme='https').geturl()
             parsed_url = urlsplit(page_url)
         if parsed_url.scheme != 'https' or ignored_host(parsed_url.hostname):
@@ -305,57 +490,86 @@ def main():
                 return ('skip', app['name'], 'website did not return HTML', app['id'])
             final_host = (urlsplit(final_url).hostname or '').lower()
             initial_host = (parsed_url.hostname or '').lower()
-            if final_host != initial_host and final_host.removeprefix('www.') != initial_host.removeprefix('www.'):
+            if not same_site(final_host, initial_host):
                 return ('skip', app['name'], 'website redirected to another organization', app['id'])
             metadata = PageMetadata()
             metadata.feed(html.decode('utf-8', 'replace'))
-            if not allow_favicons and not title_matches(app['name'], metadata.title.strip()):
+            if not (allow_favicons or allow_docs) and not title_matches(app['name'], metadata.title.strip()):
                 return ('skip', app['name'], f'page title not verified: {metadata.title.strip()[:80]!r}', app['id'])
-            icon_candidates = (
-                large_logo_candidates(final_url, metadata, app['name'], broad=allow_smart) if (allow_logos or allow_smart) else
-                page_icon_candidates(final_url, metadata, allow_favicons)
-            )
-            for candidate in icon_candidates:
-                image_url, method = candidate if (allow_logos or allow_smart) else (candidate[1], candidate[2])
-                try:
-                    image, extension = fetch_icon(image_url)
-                    if allow_logos or allow_smart:
-                        dimensions = image_dimensions(image, extension)
-                        if not dimensions or min(dimensions) < 128 or max(dimensions) / min(dimensions) > 2.0:
+            def page_sources():
+                yield final_url, metadata
+                if not allow_docs:
+                    return
+                linked_docs = docs_link_candidates(final_url, metadata)
+                seen = set(linked_docs)
+                for docs_url in linked_docs + [url for url in guessed_doc_candidates(final_url) if url not in seen]:
+                    seen.add(docs_url)
+                    try:
+                        docs_html, docs_type, docs_final = polite_request(
+                            docs_url, 'text/html,application/xhtml+xml', timeout=4, limit=MAX_PAGE_BYTES
+                        )
+                        if docs_type not in {'text/html', 'application/xhtml+xml'} or not same_site(urlsplit(docs_final).hostname, initial_host):
                             continue
-                        if allow_smart and method == 'site-image' and max(dimensions) / min(dimensions) > 1.35:
-                            continue
-                except (HTTPError, URLError, TimeoutError, OSError, ValueError, RuntimeError):
-                    continue
-                with budget_lock:
-                    if new_bytes + len(image) > MAX_NEW_ASSET_BYTES:
-                        return ('skip', app['name'], 'website icon asset budget reached', app['id'])
-                    relative = f'app-icons/{app["id"]}.{extension}'
-                    ICON_DIR.mkdir(parents=True, exist_ok=True)
-                    (DIST / relative).write_bytes(image)
-                    previous_entry = icons.get(app['id'])
-                    if previous_entry and previous_entry.get('path') != relative:
-                        previous_path = DIST / previous_entry.get('path', '')
-                        if previous_path.is_file():
-                            previous_path.unlink()
-                    record = {
-                        'path': relative,
-                        'source': app['url'],
-                        'iconUrl': image_url,
-                        'method': 'website-' + method,
-                        'pageTitle': metadata.title.strip(),
-                        'sha256': hashlib.sha256(image).hexdigest(),
-                    }
-                    icons[app['id']] = record
-                    new_bytes += len(image)
-                    with manifest_lock:
-                        if allow_favicons:
-                            save_manifest(icons, favicon_scanned=favicon_scanned)
-                        elif allow_logos or allow_smart:
-                            save_manifest(icons, logo_scanned=logo_scanned)
-                        else:
-                            save_manifest(icons, scanned)
-                return ('added', app['name'], method, app['id'])
+                        docs_metadata = PageMetadata()
+                        docs_metadata.feed(docs_html.decode('utf-8', 'replace'))
+                        yield docs_final, docs_metadata
+                    except (HTTPError, URLError, TimeoutError, OSError, ValueError, RuntimeError):
+                        continue
+            for source_page, source_metadata in page_sources():
+                icon_candidates = (
+                    large_logo_candidates(source_page, source_metadata, app['name'], broad=allow_smart)
+                    if (allow_logos or allow_smart or allow_docs) else
+                    page_icon_candidates(source_page, source_metadata, allow_favicons)
+                )
+                for candidate in icon_candidates:
+                    image_url, method = candidate if (allow_logos or allow_smart or allow_docs) else (candidate[1], candidate[2])
+                    icon_source_url = image_url
+                    try:
+                        image, extension = fetch_icon(image_url)
+                        if image_url.startswith('data:image/svg+xml;base64,'):
+                            icon_source_url = source_page + '#inline-svg-logo'
+                        if allow_logos or allow_smart or allow_docs:
+                            dimensions = image_dimensions(image, extension)
+                            min_size = 24 if extension == 'svg' else 128
+                            if not dimensions or min(dimensions) < min_size or max(dimensions) / min(dimensions) > 2.0:
+                                continue
+                            if (allow_smart or allow_docs) and method == 'site-image' and max(dimensions) / min(dimensions) > 1.35:
+                                continue
+                    except (HTTPError, URLError, TimeoutError, OSError, ValueError, RuntimeError):
+                        continue
+                    with budget_lock:
+                        if new_bytes + len(image) > MAX_NEW_ASSET_BYTES:
+                            return ('skip', app['name'], 'website icon asset budget reached', app['id'])
+                        relative = f'app-icons/{app["id"]}.{extension}'
+                        ICON_DIR.mkdir(parents=True, exist_ok=True)
+                        (DIST / relative).write_bytes(image)
+                        previous_entry = icons.get(app['id'])
+                        if previous_entry and previous_entry.get('path') != relative:
+                            previous_path = DIST / previous_entry.get('path', '')
+                            if previous_path.is_file():
+                                previous_path.unlink()
+                        record = {
+                            'path': relative,
+                            'source': app['url'],
+                            'iconUrl': icon_source_url,
+                            'method': 'website-' + method,
+                            'pageTitle': source_metadata.title.strip() or app['name'],
+                            'sha256': hashlib.sha256(image).hexdigest(),
+                        }
+                        if source_page != final_url:
+                            record['pageUrl'] = source_page
+                        icons[app['id']] = record
+                        new_bytes += len(image)
+                        with manifest_lock:
+                            if allow_favicons:
+                                save_manifest(icons, favicon_scanned=favicon_scanned)
+                            elif allow_docs:
+                                save_manifest(icons, docs_scanned=docs_scanned)
+                            elif allow_logos or allow_smart:
+                                save_manifest(icons, logo_scanned=logo_scanned)
+                            else:
+                                save_manifest(icons, scanned)
+                    return ('added', app['name'], method, app['id'])
             return ('skip', app['name'], 'no usable website icon', app['id'])
         except (HTTPError, URLError, TimeoutError, OSError, ValueError, RuntimeError) as exc:
             return ('failed', app['name'], str(exc)[:120], app['id'])
@@ -385,6 +599,8 @@ def main():
                 with budget_lock, manifest_lock:
                     if allow_favicons:
                         save_manifest(icons, favicon_scanned=favicon_scanned)
+                    elif allow_docs:
+                        save_manifest(icons, docs_scanned=docs_scanned)
                     elif allow_logos or allow_smart:
                         save_manifest(icons, logo_scanned=logo_scanned)
                     else:
@@ -394,6 +610,8 @@ def main():
     with budget_lock, manifest_lock:
         if allow_favicons:
             save_manifest(icons, favicon_scanned=favicon_scanned)
+        elif allow_docs:
+            save_manifest(icons, docs_scanned=docs_scanned)
         elif allow_logos or allow_smart:
             save_manifest(icons, logo_scanned=logo_scanned)
         else:
