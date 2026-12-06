@@ -3172,4 +3172,4 @@ Built an app, tool, or plugin for Mac? I'd like to hear about it. Read the [subm
 
 ## License
 
-Catalog text is shared under [CC BY 4.0](LICENSES/CATALOG.md); see the [license notices](ATTRIBUTION.md). Repository tooling and original contribution documentation use the [MIT license](LICENSE). Listed apps retain their own licenses and trademarks.
+Catalog text is shared under [CC BY 4.0](LICENSES/CATALOG.md); see the [license notices](ATTRIBUTION.md). Repository tooling and original contribution documentation use the [MIT license](LICENSE). Listed apps retain their own licenses and trademarks. Public copies of the marketplace site should use their own name and logo; see [TRADEMARK.md](TRADEMARK.md). Sponsored spots on the site never change these lists; see [Advertise](marketplace/dist/advertise.html).

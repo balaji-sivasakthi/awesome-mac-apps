@@ -1,0 +1,13 @@
+{
+  "spotlight": {
+    "app": "NotchDude",
+    "label": "In the spotlight",
+    "disclosure": "house",
+    "tagline": "Stop switching apps for the little things.",
+    "image": "notchdude-app.jpg",
+    "imageAlt": "NotchDude Home panel under a MacBook notch, with music, clipboard, calendar, focus timer and AI limits tiles",
+    "icon": "notchdude-logo.webp",
+    "until": null
+  },
+  "featured": []
+}

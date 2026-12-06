@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advertise — Awesome Mac</title>
+<meta name="description" content="Put your Mac app in front of people looking for their next favorite app. Sponsored spots on the Awesome Mac app collection.">
+<meta name="theme-color" content="#f7f8fc">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+<style>
+.ad-page{max-width:980px;margin:0 auto;padding:36px 16px 60px}
+.ad-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:48px}
+.ad-top .brand{padding:0;font-size:19px}
+.ad-top .brandmark{width:36px;height:36px;border-radius:11px}
+.ad-top .brandmark svg{width:23px;height:23px}
+.ad-hero h1{font:800 clamp(30px,5vw,46px)/1.08 'Manrope',sans-serif;letter-spacing:-1.6px;margin:12px 0 16px}
+.ad-hero h1 span{color:var(--purple)}
+.ad-hero p{font-size:15px;line-height:1.7;color:#6f7283;max-width:620px;margin:0}
+.ad-stats{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 46px}
+.ad-stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;min-width:150px}
+.ad-stat strong{display:block;font:750 22px 'Manrope',sans-serif;letter-spacing:-.6px}
+.ad-stat span{font-size:12px;color:var(--muted)}
+.ad-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.ad-plan{background:#fff;border:1px solid #e8e9f0;border-radius:14px;padding:22px 20px;display:flex;flex-direction:column}
+.ad-plan h2{font:750 18px 'Manrope',sans-serif;letter-spacing:-.5px;margin:0 0 8px}
+.ad-plan>p{font-size:13px;line-height:1.6;color:#6f7283;margin:0 0 14px}
+.ad-plan ul{list-style:none;padding:0;margin:0 0 20px;font-size:13px;color:#4c4f60;display:grid;gap:8px}
+.ad-plan li::before{content:"✓";color:var(--purple);font-weight:700;margin-right:8px}
+.ad-price{font:750 24px 'Manrope',sans-serif;letter-spacing:-.6px;margin:auto 0 14px}
+.ad-price small{font:500 12px 'DM Sans',sans-serif;color:var(--muted);letter-spacing:0}
+.ad-plan .button{width:100%;font-size:13px}
+.ad-rules{margin-top:46px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 22px 8px}
+.ad-rules h2{font:750 17px 'Manrope',sans-serif;margin:0 0 12px}
+.ad-rules li{font-size:13px;line-height:1.7;color:#5c5f70;margin-bottom:8px}
+.ad-foot{margin-top:30px;font-size:12px;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
+.ad-foot a{color:var(--purple)}
+</style>
+</head>
+<body>
+<div class="ad-page">
+<header class="ad-top"><a class="brand" href="./" aria-label="Awesome Mac home"><span class="brandmark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17.5 13v9m-4.5-4.5h9"/></svg></span><span>awesome mac<span class="brand-dot">.</span></span></a><a class="button" href="./">← Back to apps</a></header>
+<section class="ad-hero"><div class="section-eyebrow">ADVERTISE</div><h1>Put your Mac app in front of people <span>looking for one.</span></h1><p>Everyone here is browsing for their next Mac app. Sponsored spots put yours at the top of the page, clearly labelled, next to an open collection that developers and Mac users already trust.</p></section>
+<div class="ad-stats"><div class="ad-stat"><strong id="stat-apps">2,800+</strong><span>apps in the collection</span></div><div class="ad-stat"><strong id="stat-cats">13</strong><span>categories</span></div><div class="ad-stat"><strong>Open</strong><span>data on GitHub, CC BY 4.0</span></div></div>
+<section class="ad-plans" id="plans" aria-label="Sponsorship options"></section>
+<section class="ad-rules"><h2>How sponsorship works</h2><ul>
+<li>Every paid placement is labelled <strong>Sponsored</strong> on the site.</li>
+<li>Paying never adds, removes, reorders, or edits entries in the open lists on GitHub. Your app must already be listed, or meet the <a href="https://github.com/balaji-sivasakthi/awesome-mac-apps/blob/main/CONTRIBUTING.md">submission guidelines</a>, before it can be sponsored.</li>
+<li>Placements are public in <a href="https://github.com/balaji-sivasakthi/awesome-mac-apps/blob/main/marketplace/dist/sponsors.json">sponsors.json</a>, with their end date.</li>
+<li>Click counts are cookie-free and contain no personal data. Sponsors can ask for the numbers for their placement.</li>
+<li>Misleading, unsafe, or off-topic apps aren't accepted.</li>
+</ul></section>
+<p class="ad-foot"><span>Questions? <a id="contact-link" href="https://github.com/balaji-sivasakthi/awesome-mac-apps/issues/new?template=sponsorship.yml">Open a sponsorship request</a></span><a href="./">Browse the apps</a></p>
+</div>
+<script src="advertise.js" defer></script>
+</body></html>
