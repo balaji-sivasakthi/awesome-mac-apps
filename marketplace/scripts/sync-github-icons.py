@@ -161,9 +161,16 @@ def fetch_icon(url):
 
 
 def save_manifest(icons, scanned):
+    current = json.loads(MANIFEST.read_text())
     temporary = MANIFEST.with_suffix('.json.tmp')
     temporary.write_text(json.dumps(
-        {'schemaVersion': 1, 'icons': icons, 'websiteScanned': json.loads(MANIFEST.read_text()).get('websiteScanned', []), 'githubScanned': sorted(scanned)},
+        {
+            'schemaVersion': 1,
+            'icons': icons,
+            'websiteScanned': current.get('websiteScanned', []),
+            'websiteFaviconScanned': current.get('websiteFaviconScanned', []),
+            'githubScanned': sorted(scanned),
+        },
         ensure_ascii=False, indent=2,
     ) + '\n')
     temporary.replace(MANIFEST)

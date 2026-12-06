@@ -81,8 +81,9 @@ class PageMetadata(HTMLParser):
                 self.links.append((0, href, 'apple-touch-icon'))
             elif 'manifest' in rel:
                 self.links.append((1, href, 'manifest'))
-            elif 'icon' in rel and max(sizes or [0]) >= 128 and 'svg' not in (attrs.get('type') or '').lower():
-                self.links.append((2, href, 'large-site-icon'))
+            elif 'icon' in rel and 'svg' not in (attrs.get('type') or '').lower():
+                large = max(sizes or [0]) >= 128
+                self.links.append((2 if large else 3, href, 'large-site-icon' if large else 'favicon'))
 
     def handle_endtag(self, tag):
         if tag == 'title':
@@ -135,7 +136,7 @@ def polite_request(url, accept, timeout=8, limit=MAX_PAGE_BYTES):
     return data, content_type, final_url
 
 
-def page_icon_candidates(page_url, metadata):
+def page_icon_candidates(page_url, metadata, allow_favicons=False):
     candidates = []
     for priority, href, method in sorted(metadata.links, key=lambda item: item[0]):
         absolute = urljoin(page_url, href)
@@ -157,30 +158,45 @@ def page_icon_candidates(page_url, metadata):
                     match = re.fullmatch(r'(\d+)x(\d+)', size)
                     if match:
                         sizes.append(min(int(match.group(1)), int(match.group(2))))
-                if max(sizes or [0]) >= 128:
+                if allow_favicons or max(sizes or [0]) >= 128:
                     absolute = urljoin(final_url, icon.get('src', ''))
                     if urlsplit(absolute).scheme == 'https':
-                        candidates.append((1, absolute, 'web-manifest-icon'))
+                        candidates.append((1 if max(sizes or [0]) >= 128 else 3, absolute, 'web-manifest-icon'))
         except (HTTPError, URLError, TimeoutError, OSError, ValueError, RuntimeError, json.JSONDecodeError):
             continue
     # A manifest reference is metadata, not an image candidate.
-    return [item for item in sorted(candidates, key=lambda item: item[0]) if item[2] != 'manifest']
+    candidates = [item for item in sorted(candidates, key=lambda item: item[0]) if item[2] != 'manifest']
+    if allow_favicons:
+        candidates.extend([
+            (4, urljoin(page_url, '/favicon.ico'), 'favicon'),
+            (5, urljoin(page_url, '/favicon.png'), 'favicon'),
+        ])
+        return candidates
+    return [item for item in candidates if item[2] != 'favicon']
 
 
 def fetch_icon(url):
-    data, content_type, _ = polite_request(url, 'image/png, image/jpeg, image/webp', timeout=15, limit=MAX_ICON_BYTES)
+    data, content_type, _ = polite_request(url, 'image/png, image/jpeg, image/webp, image/x-icon, image/vnd.microsoft.icon', timeout=15, limit=MAX_ICON_BYTES)
     if content_type == 'image/png' and data.startswith(b'\x89PNG\r\n\x1a\n'):
         return data, 'png'
     if content_type in {'image/jpeg', 'image/jpg'} and data.startswith(b'\xff\xd8\xff'):
         return data, 'jpg'
     if content_type == 'image/webp' and data.startswith(b'RIFF') and data[8:12] == b'WEBP':
         return data, 'webp'
+    if content_type in {'image/x-icon', 'image/vnd.microsoft.icon', 'image/ico', 'application/octet-stream'} and data.startswith(b'\x00\x00\x01\x00'):
+        return data, 'ico'
     raise ValueError(f'Unsupported or invalid app icon format: {content_type}')
 
 
-def save_manifest(icons, scanned):
+def save_manifest(icons, scanned=None, favicon_scanned=None):
+    current = json.loads(MANIFEST.read_text())
+    if scanned is not None:
+        current['websiteScanned'] = sorted(scanned)
+    if favicon_scanned is not None:
+        current['websiteFaviconScanned'] = sorted(favicon_scanned)
+    current['icons'] = icons
     temporary = MANIFEST.with_suffix('.json.tmp')
-    temporary.write_text(json.dumps({'schemaVersion': 1, 'icons': icons, 'websiteScanned': sorted(scanned)}, ensure_ascii=False, indent=2) + '\n')
+    temporary.write_text(json.dumps(current, ensure_ascii=False, indent=2) + '\n')
     temporary.replace(MANIFEST)
 
 
@@ -188,10 +204,13 @@ def main():
     apps = json.loads(CATALOG.read_text()).get('apps', [])
     manifest = json.loads(MANIFEST.read_text())
     icons = manifest.get('icons', {})
+    allow_favicons = '--favicons' in sys.argv
     scanned = set(manifest.get('websiteScanned', []))
+    favicon_scanned = set(manifest.get('websiteFaviconScanned', []))
+    page_scanned = favicon_scanned if allow_favicons else scanned
     candidates = [
         app for app in apps
-        if app['id'] not in icons and app['id'] not in scanned and not ignored_host(urlsplit(app.get('url') or '').hostname)
+        if app['id'] not in icons and app['id'] not in page_scanned and not ignored_host(urlsplit(app.get('url') or '').hostname)
     ]
     total_existing_bytes = sum(
         (DIST / entry['path']).stat().st_size
@@ -206,6 +225,9 @@ def main():
         nonlocal new_bytes
         page_url = app.get('url') or ''
         parsed_url = urlsplit(page_url)
+        if allow_favicons and parsed_url.scheme == 'http':
+            page_url = parsed_url._replace(scheme='https').geturl()
+            parsed_url = urlsplit(page_url)
         if parsed_url.scheme != 'https' or ignored_host(parsed_url.hostname):
             return ('skip', app['name'], 'not an app website', app['id'])
         try:
@@ -220,9 +242,9 @@ def main():
                 return ('skip', app['name'], 'website redirected to another organization', app['id'])
             metadata = PageMetadata()
             metadata.feed(html.decode('utf-8', 'replace'))
-            if not title_matches(app['name'], metadata.title.strip()):
+            if not allow_favicons and not title_matches(app['name'], metadata.title.strip()):
                 return ('skip', app['name'], f'page title not verified: {metadata.title.strip()[:80]!r}', app['id'])
-            for _, image_url, method in page_icon_candidates(final_url, metadata):
+            for _, image_url, method in page_icon_candidates(final_url, metadata, allow_favicons):
                 try:
                     image, extension = fetch_icon(image_url)
                 except (HTTPError, URLError, TimeoutError, OSError, ValueError, RuntimeError):
@@ -244,9 +266,12 @@ def main():
                     icons[app['id']] = record
                     new_bytes += len(image)
                     with manifest_lock:
-                        save_manifest(icons, scanned)
+                        if allow_favicons:
+                            save_manifest(icons, favicon_scanned=favicon_scanned)
+                        else:
+                            save_manifest(icons, scanned)
                 return ('added', app['name'], method, app['id'])
-            return ('skip', app['name'], 'no verified app icon', app['id'])
+            return ('skip', app['name'], 'no usable website icon', app['id'])
         except (HTTPError, URLError, TimeoutError, OSError, ValueError, RuntimeError) as exc:
             return ('failed', app['name'], str(exc)[:120], app['id'])
 
@@ -269,15 +294,21 @@ def main():
                 skipped += 1
             if status != 'failed':
                 with manifest_lock:
-                    scanned.add(app_id)
+                    page_scanned.add(app_id)
             completed += 1
             if completed % 20 == 0:
                 with budget_lock, manifest_lock:
-                    save_manifest(icons, scanned)
+                    if allow_favicons:
+                        save_manifest(icons, favicon_scanned=favicon_scanned)
+                    else:
+                        save_manifest(icons, scanned)
                 print(f'Progress: {downloaded} website icons cached; {completed}/{len(candidates)} pages reviewed.', flush=True)
 
     with budget_lock, manifest_lock:
-        save_manifest(icons, scanned)
+        if allow_favicons:
+            save_manifest(icons, favicon_scanned=favicon_scanned)
+        else:
+            save_manifest(icons, scanned)
     print(
         f'Website icon sync complete: {downloaded} added, {len(icons)} total cached, '
         f'{len(candidates) - downloaded} kept on fallback, {failed} pages failed, {new_bytes:,} bytes added '

@@ -22,6 +22,7 @@ The site lists whatever is in `marketplace/dist/catalog.json`. After editing `RE
 python3 marketplace/scripts/build-catalog.py
 python3 marketplace/scripts/sync-app-icons.py
 python3 marketplace/scripts/sync-website-icons.py
+python3 marketplace/scripts/sync-website-icons.py --favicons
 python3 marketplace/scripts/sync-github-icons.py
 python3 marketplace/scripts/check-site.py
 node --check marketplace/dist/app.js
@@ -32,6 +33,8 @@ Commit the updated `marketplace/dist/catalog.json` with the list changes. Deploy
 The icon sync downloads artwork only for catalog entries with a direct Mac App Store link and ID. It verifies Apple's returned app ID and title, records the listing and image checksum in `marketplace/icon-manifest.json`, and stores the image in `marketplace/dist/app-icons/`. Apps without a confident match keep the generated letter-and-color fallback. Re-run it after rebuilding the catalog to add icons for new store-linked apps.
 
 The website icon sync checks the remaining entries' listed official websites. It accepts only high-resolution `apple-touch-icon` images or icons declared in a web app manifest, and requires the page title to match the app name. Generic favicons, social preview images, GitHub/GitLab repository pages, mismatched titles, and failed downloads remain on the existing fallback. Website icon downloads have a 100 MB total size cap.
+
+Run the website sync with `--favicons` to use a remaining site's declared favicon or its `/favicon.ico` as the app's site logo. This pass records its own page checkpoints in the icon manifest and keeps the fallback for sites it cannot reach or whose icon format is unsupported.
 
 The repository icon sync uses the repository explicitly listed in an app's `Source` link. It requires the repository README title to match the app and an image whose filename identifies it as an app icon. It ignores social cards, screenshots, badges, and repository logos, and resumes from the checked-page IDs recorded in the icon manifest.
 

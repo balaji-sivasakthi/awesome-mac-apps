@@ -73,8 +73,11 @@ def fetch_bytes(url):
 
 
 def save_manifest(icons):
+    current = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {'schemaVersion': 1}
+    current['schemaVersion'] = 1
+    current['icons'] = icons
     temporary = MANIFEST.with_suffix('.json.tmp')
-    temporary.write_text(json.dumps({'schemaVersion': 1, 'icons': icons}, ensure_ascii=False, indent=2) + '\n')
+    temporary.write_text(json.dumps(current, ensure_ascii=False, indent=2) + '\n')
     temporary.replace(MANIFEST)
 
 

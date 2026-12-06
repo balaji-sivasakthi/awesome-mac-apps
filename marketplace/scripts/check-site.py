@@ -15,6 +15,7 @@ assert not excluded.intersection(a['name'] for a in apps)
 icon_manifest=json.loads((root/'icon-manifest.json').read_text())
 assert icon_manifest.get('schemaVersion')==1
 icon_records=icon_manifest.get('icons',{})
+website_favicon_ids=set(icon_manifest.get('websiteFaviconScanned',[]))
 assert len({a['id'] for a in apps if a.get('icon')})==sum(bool(a.get('icon')) for a in apps)
 for app in apps:
  if not app.get('icon'):continue
@@ -23,8 +24,13 @@ for app in apps:
  if record.get('method')=='app-store' or (record.get('appleId') and record.get('appleTitle')):
   assert record.get('appleId') and record.get('appleTitle'),('incomplete App Store provenance',app['name'])
   assert (record.get('source') or '').startswith('https://apps.apple.com/'),('icon source must be an App Store listing',app['name'])
+ elif record.get('method')=='website-favicon':
+  assert record.get('iconUrl'),('missing website favicon URL',app['name'])
+  assert record.get('source')==app['url'],('website icon must come from the listed official site',app['name'])
  elif (record.get('method') or '').startswith('website-'):
-  assert record.get('iconUrl') and record.get('pageTitle'),('incomplete website icon provenance',app['name'])
+  assert record.get('iconUrl'),('missing website icon URL',app['name'])
+  if app['id'] not in website_favicon_ids:
+   assert record.get('pageTitle'),('missing website title provenance',app['name'])
   assert record.get('source')==app['url'],('website icon must come from the listed official site',app['name'])
  elif record.get('method')=='github-readme-icon':
   assert record.get('iconUrl') and record.get('pageTitle'),('incomplete repository icon provenance',app['name'])
@@ -35,7 +41,7 @@ for app in apps:
  assert icon.is_relative_to((root/'dist').resolve()) and icon.is_file(),('missing or unsafe icon path',app['name'])
  data_bytes=icon.read_bytes()
  assert hashlib.sha256(data_bytes).hexdigest()==record['sha256'],('icon checksum mismatch',app['name'])
- assert data_bytes.startswith(b'\x89PNG\r\n\x1a\n') or data_bytes.startswith(b'\xff\xd8\xff') or (data_bytes.startswith(b'RIFF') and data_bytes[8:12]==b'WEBP'),('invalid icon image',app['name'])
+ assert data_bytes.startswith(b'\x89PNG\r\n\x1a\n') or data_bytes.startswith(b'\xff\xd8\xff') or (data_bytes.startswith(b'RIFF') and data_bytes[8:12]==b'WEBP') or data_bytes.startswith(b'\x00\x00\x01\x00'),('invalid icon image',app['name'])
 for app in apps:
  assert app['name'] and app['description'] and app['category']
  assert urlsplit(app['url']).scheme in ('https','http')
