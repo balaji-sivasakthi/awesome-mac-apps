@@ -16,6 +16,17 @@ icon_manifest=json.loads((root/'icon-manifest.json').read_text())
 assert icon_manifest.get('schemaVersion')==1
 icon_records=icon_manifest.get('icons',{})
 website_favicon_ids=set(icon_manifest.get('websiteFaviconScanned',[]))
+def logo_dimensions(data):
+ if data.startswith(b'\x89PNG\r\n\x1a\n'):return int.from_bytes(data[16:20],'big'),int.from_bytes(data[20:24],'big')
+ if data.startswith(b'RIFF') and data[8:12]==b'WEBP' and data[12:16]==b'VP8X':return int.from_bytes(data[24:27],'little')+1,int.from_bytes(data[27:30],'little')+1
+ if data.startswith(b'\xff\xd8\xff'):
+  i=2
+  while i+4<len(data):
+   if data[i]!=255:i+=1;continue
+   marker=data[i+1];i+=2
+   if marker in {192,193,194,195,197,198,199,201,202,203,205,206,207}:return int.from_bytes(data[i+5:i+7],'big'),int.from_bytes(data[i+3:i+5],'big')
+   i+=max(int.from_bytes(data[i:i+2],'big'),2)
+ return None
 assert len({a['id'] for a in apps if a.get('icon')})==sum(bool(a.get('icon')) for a in apps)
 for app in apps:
  if not app.get('icon'):continue
@@ -42,6 +53,9 @@ for app in apps:
  data_bytes=icon.read_bytes()
  assert hashlib.sha256(data_bytes).hexdigest()==record['sha256'],('icon checksum mismatch',app['name'])
  assert data_bytes.startswith(b'\x89PNG\r\n\x1a\n') or data_bytes.startswith(b'\xff\xd8\xff') or (data_bytes.startswith(b'RIFF') and data_bytes[8:12]==b'WEBP') or data_bytes.startswith(b'\x00\x00\x01\x00'),('invalid icon image',app['name'])
+ if record.get('method')=='website-site-logo':
+  dimensions=logo_dimensions(data_bytes)
+  assert dimensions and min(dimensions)>=128,('site logo must be high resolution',app['name'])
 for app in apps:
  assert app['name'] and app['description'] and app['category']
  assert urlsplit(app['url']).scheme in ('https','http')
