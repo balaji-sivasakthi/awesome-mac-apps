@@ -1,6 +1,6 @@
 # Developer submission guide
 
-Thanks for helping grow Awesome Mac Apps. I’m Balaji, and I maintain this collection. If you’ve built something useful for Mac, you’re welcome to submit it — free, open source, or paid.
+Thanks for helping grow Curated Mac Apps. I’m Balaji, and I maintain this collection. If you’ve built something useful for Mac, you’re welcome to submit it — free, open source, or paid.
 
 Send a pull request or use the [app suggestion form](https://github.com/balaji-sivasakthi/curated-mac-apps/issues/new?template=app-suggestion.yml). There’s no fee to submit an app. I review suggestions for usefulness, accuracy, and fit with the list.
 
