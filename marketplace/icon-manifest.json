@@ -8059,6 +8059,23 @@
       "method": "website-site-image",
       "pageTitle": "The Logfile Navigator | The Logfile Navigator, lnav for short, is an advanced log file viewer for the small-scale.",
       "sha256": "945267a3beea69d8bb39ed6bf66cd2ed935f93eb3cc5eed6ac01e370c0fb7255"
+    },
+    "1668e9146832": {
+      "path": "app-icons/1668e9146832.png",
+      "source": "https://hannes-software.com/lowend-forge/",
+      "iconUrl": "https://images.hannes-software.com/assets/lowend-forge/icons/icon.svg?v=20260803",
+      "method": "website-site-logo",
+      "pageTitle": "LowEnd Forge",
+      "sha256": "c245fd85793990c4e6b28f057c887f722be7ece48606898f1b41e770e22a208f"
+    },
+    "db76028ceef4": {
+      "path": "app-icons/db76028ceef4.png",
+      "source": "https://ghostty.org/",
+      "iconUrl": "https://ghostty.org/_next/static/media/ghostty-wordmark.815bf882.svg",
+      "method": "website-site-logo",
+      "pageTitle": "Ghostty Docs",
+      "sha256": "4767770021a7caf206d7b8a262c697946dbdd9d6e0523213f206177958707acd",
+      "pageUrl": "https://ghostty.org/docs"
     }
   },
   "websiteScanned": [
