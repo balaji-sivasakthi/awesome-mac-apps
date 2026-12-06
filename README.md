@@ -6,7 +6,7 @@ Mac apps for everyday work, creative projects, and development — collected in 
 
 [![Sponsor balaji-sivasakthi](https://img.shields.io/badge/Sponsor-%E2%9D%A4-ea4aaa?logo=githubsponsors&logoColor=white&style=for-the-badge)](https://github.com/sponsors/balaji-sivasakthi)
 
-Browse **2,846 listings** across Mac apps, terminal tools, and editor plugins. I'm building this collection to make useful Mac software easier to find. Browse by what you want to do, explore a few options, and follow the official links to learn more. Free apps, open-source projects, and paid tools all have a place here.
+Browse **2,847 listings** across Mac apps, terminal tools, and editor plugins. I'm building this collection to make useful Mac software easier to find. Browse by what you want to do, explore a few options, and follow the official links to learn more. Free apps, open-source projects, and paid tools all have a place here.
 
 Built something for Mac? [Submit your app](CONTRIBUTING.md#submit-your-app). Found a broken link or an app worth adding? Open an issue or send a pull request.
 
@@ -2109,6 +2109,7 @@ Tools for backing up files, syncing preferences, and restoring data.
 | [LidAwake](https://github.com/Vladimir-Podgornyi/LidAwake) | Menu bar app that keeps your Mac awake, even with the lid closed. | See website | [Website](https://github.com/Vladimir-Podgornyi/LidAwake) · [Source](https://github.com/Vladimir-Podgornyi/LidAwake) |
 | [Lidless](https://github.com/nghialuong/Lidless) | Keeps your laptop awake with the lid closed, built for coding agents and long-running tasks. | See website | [Website](https://github.com/nghialuong/Lidless) · [Source](https://github.com/nghialuong/Lidless) |
 | [LidOn](https://github.com/jayden0903/LidOn) | Keeps your laptop running with the lid closed — no external display, charger, or sudo needed. | See website | [Website](https://github.com/jayden0903/LidOn) · [Source](https://github.com/jayden0903/LidOn) |
+| [Little Notch](https://littlenotch.app/) | Turns the MacBook notch into a Dynamic Island for music, timers, files, clipboard history, meetings and Claude Code alerts. | Paid once | [Website](https://littlenotch.app/) |
 | [Lunavect](https://github.com/lovach/Lunavect) | Menu bar app and desktop widgets showing which Claude Code or Codex session is working, waiting for input, or done, with usage limits and activity. | Free option | [Website](https://github.com/lovach/Lunavect) · [Source](https://github.com/lovach/Lunavect) · Native |
 | [LuxShot](https://github.com/lukebuild/LuxShot) | Native and privacy-first menu bar OCR tool. | Free option | [Website](https://github.com/lukebuild/LuxShot) · [Source](https://github.com/lukebuild/LuxShot) |
 | [Mac Ninja](https://macninjaa.com/) | Puts idle browser tabs to sleep and lowers the CPU priority of busy background apps, with a menu bar dashboard of the changes. | Trial | [Website](https://macninjaa.com/) |
