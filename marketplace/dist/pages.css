@@ -4,33 +4,37 @@
 .ad-top .brand{padding:0;font-size:19px}
 .ad-top .brandmark{width:36px;height:36px;border-radius:11px}
 .ad-top .brandmark svg{width:23px;height:23px}
-.ad-hero h1{font:800 clamp(30px,5vw,46px)/1.08 'Manrope',sans-serif;letter-spacing:-1.6px;margin:12px 0 16px}
-.ad-hero h1 span{color:var(--purple)}
-.ad-hero p{font-size:15px;line-height:1.7;color:#6f7283;max-width:620px;margin:0}
+.ad-hero h1{font:700 clamp(30px,5vw,46px)/1.08 inherit;letter-spacing:-1px;margin:12px 0 16px}
+.ad-hero h1 span{color:var(--accent)}
+.ad-hero p{font-size:15px;line-height:1.7;color:var(--ink-2);max-width:620px;margin:0}
 .ad-stats{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 46px}
-.ad-stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;min-width:150px}
-.ad-stat strong{display:block;font:750 22px 'Manrope',sans-serif;letter-spacing:-.6px}
+.ad-stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;min-width:150px}
+.ad-stat strong{display:block;font:750 22px inherit;letter-spacing:-.6px}
 .ad-stat span{font-size:12px;color:var(--muted)}
 .ad-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.ad-plan{background:#fff;border:1px solid #e8e9f0;border-radius:14px;padding:22px 20px;display:flex;flex-direction:column}
-.ad-plan h2{font:750 18px 'Manrope',sans-serif;letter-spacing:-.5px;margin:0 0 8px}
-.ad-plan>p{font-size:13px;line-height:1.6;color:#6f7283;margin:0 0 14px}
-.ad-plan ul{list-style:none;padding:0;margin:0 0 20px;font-size:13px;color:#4c4f60;display:grid;gap:8px}
-.ad-plan li::before{content:"✓";color:var(--purple);font-weight:700;margin-right:8px}
-.ad-price{font:750 24px 'Manrope',sans-serif;letter-spacing:-.6px;margin:auto 0 14px}
-.ad-price small{font:500 12px 'DM Sans',sans-serif;color:var(--muted);letter-spacing:0}
+.ad-plan{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 20px;display:flex;flex-direction:column}
+.ad-plan h2{font:750 18px inherit;letter-spacing:-.5px;margin:0 0 8px}
+.ad-plan>p{font-size:13px;line-height:1.6;color:var(--ink-2);margin:0 0 14px}
+.ad-plan ul{list-style:none;padding:0;margin:0 0 20px;font-size:13px;color:var(--ink);display:grid;gap:8px}
+.ad-plan li::before{content:"✓";color:var(--accent);font-weight:700;margin-right:8px}
+.ad-price{font:750 24px inherit;letter-spacing:-.6px;margin:auto 0 14px}
+.ad-price small{font:500 12px inherit;color:var(--muted);letter-spacing:0}
 .ad-plan .button{width:100%;font-size:13px}
-.ad-rules{margin-top:46px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 22px 8px}
-.ad-rules h2{font:750 17px 'Manrope',sans-serif;margin:0 0 12px}
-.ad-rules li{font-size:13px;line-height:1.7;color:#5c5f70;margin-bottom:8px}
+.ad-rules{margin-top:46px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 22px 8px}
+.ad-rules h2{font:750 17px inherit;margin:0 0 12px}
+.ad-rules li{font-size:13px;line-height:1.7;color:var(--ink);margin-bottom:8px}
 .ad-foot{margin-top:30px;font-size:12px;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
-.ad-foot a{color:var(--purple)}
+.ad-foot a{color:var(--accent)}
 .doc{max-width:720px}
-.doc h2{font:750 19px 'Manrope',sans-serif;letter-spacing:-.4px;margin:34px 0 10px}
-.doc p,.doc li{font-size:14px;line-height:1.75;color:#4c4f60}
+.doc h2{font:750 19px inherit;letter-spacing:-.4px;margin:34px 0 10px}
+.doc p,.doc li{font-size:14px;line-height:1.75;color:var(--ink)}
 .doc ul{padding-left:20px}
-.doc a,.ad-rules a{color:var(--purple)}
+.doc a,.ad-rules a{color:var(--accent)}
 .doc .updated{font-size:12px;color:var(--muted)}
-.doc-title{font:800 clamp(28px,4.5vw,40px)/1.1 'Manrope',sans-serif;letter-spacing:-1.3px;margin:10px 0 6px}
-.ad-note{font-size:13px;line-height:1.7;color:#6f7283;margin:18px 0 0;max-width:720px}
-.ad-note a{color:var(--purple)}
+.doc-title{font:700 clamp(28px,4.5vw,40px)/1.1 inherit;letter-spacing:-.8px;margin:10px 0 6px}
+.ad-note{font-size:13px;line-height:1.7;color:var(--ink-2);margin:18px 0 0;max-width:720px}
+.ad-note a{color:var(--accent)}
+.ad-top .brandmark{width:32px;height:32px;border-radius:8px}
+.ad-top .brandmark svg{width:20px;height:20px}
+.ad-plan{box-shadow:var(--shadow)}
+.ad-page{color:var(--ink)}
