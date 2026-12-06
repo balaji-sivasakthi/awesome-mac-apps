@@ -2,7 +2,7 @@
 // Renders sponsorship plans from site.json. A plan without a checkout link opens an email to advertise.email, or the GitHub sponsorship form when no email is set.
 (async()=>{
 const $=id=>document.getElementById(id);
-const fallback='https://github.com/balaji-sivasakthi/awesome-mac-apps/issues/new?template=sponsorship.yml';
+const fallback='https://github.com/balaji-sivasakthi/curated-mac-apps/issues/new?template=sponsorship.yml';
 const get=async path=>{try{const r=await fetch(path);return r.ok?await r.json():null}catch{return null}};
 const [site,catalog]=await Promise.all([get('site.json'),get('catalog.json')]);
 if(catalog&&Array.isArray(catalog.apps)){$('stat-apps').textContent=catalog.apps.length.toLocaleString();$('stat-cats').textContent=new Set(catalog.apps.map(a=>a.category)).size}

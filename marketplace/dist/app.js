@@ -30,7 +30,7 @@ const icon=name=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[name]||IC
 document.querySelectorAll('[data-icon]').forEach(node=>node.innerHTML=icon(node.dataset.icon));
 
 const $=id=>document.getElementById(id);
-const REPO='https://github.com/balaji-sivasakthi/awesome-mac-apps';
+const REPO='https://github.com/balaji-sivasakthi/curated-mac-apps';
 const PAGE=30;
 const palettes=[['#5e9eff','#1f6fe5'],['#ff7a6b','#e5463c'],['#4cd7a0','#1fa874'],['#ffb340','#f08a00'],['#b28dff','#7c4dff'],['#5ad1e6','#1a9fc2'],['#ff86b4','#e2477f'],['#9aa3ad','#5f6873'],['#7fd35a','#3f9e2a'],['#6b7cff','#3a45d6']];
 const specialIcons={'Raycast':['↗','#ff6b63','#e2373b'],'Obsidian':['◆','#a98bf5','#6a3fd1'],'Ghostty':['👻','#6f9ef0','#2f5fbf'],'IINA':['▶','#7fc4ff','#3a8de0'],'Maccy':['⌘','#b8bcc8','#80869a'],'Alfred':['⌘','#b98bff','#7444cf'],'Homebrew':['🍺','#ffc76b','#e8962b'],'Figma':['◉','#ff7b72','#e04d5f'],'Bitwarden':['▣','#5d93ff','#1f5fdd'],'Keka':['▤','#c4a888','#8f7457'],'Rectangle':['▥','#a7a3ff','#6a63e8'],'Zed':['Z','#5c6370','#2b2f36'],'Blender':['◐','#ffa64d','#e5701a']};

@@ -119,7 +119,7 @@ Terminal tools for development, databases, media, and everyday tasks. Browse by 
 
 ## Contributing
 
-Built an app, tool, or plugin for Mac? I'd like to hear about it. Read the [submission guide](CONTRIBUTING.md), [suggest an app](https://github.com/balaji-sivasakthi/awesome-mac-apps/issues/new?template=app-suggestion.yml), or send a pull request. Keep the description short, explain what’s free or paid, and let me know if you’re involved with the project.
+Built an app, tool, or plugin for Mac? I'd like to hear about it. Read the [submission guide](CONTRIBUTING.md), [suggest an app](https://github.com/balaji-sivasakthi/curated-mac-apps/issues/new?template=app-suggestion.yml), or send a pull request. Keep the description short, explain what’s free or paid, and let me know if you’re involved with the project.
 
 ## License
 

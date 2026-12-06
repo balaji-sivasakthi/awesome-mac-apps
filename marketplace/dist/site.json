@@ -5,7 +5,7 @@
   "newWindowDays": 14,
   "advertise": {
     "email": "hello@junglebirds.in",
-    "contact": "https://github.com/balaji-sivasakthi/awesome-mac-apps/issues/new?template=sponsorship.yml",
+    "contact": "https://github.com/balaji-sivasakthi/curated-mac-apps/issues/new?template=sponsorship.yml",
     "plans": [
       {
         "id": "spotlight",
